@@ -1,0 +1,32 @@
+[
+  {
+    "incident_id": "b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290",
+    "incident_number": "INC-BB7FEEF6-D8A4-4A62-B1C9-509B3BE79E28",
+    "root_cause": "Insufficient consumer processing capacity due to single replica handling high message load, leading to lag accumulation and increased HTTP error rate, as seen in historical incidents with similar symptoms.",
+    "resolution": "Dry-run remediation and simulated verification passed; real recovery is unverified.",
+    "successful_remediation": "[{\"id\": \"7660ad16-bb39-46ca-9238-49dbd1f39f60\", \"steps\": [{\"id\": \"ddabe01a-7e5f-496c-bfd8-2ddab7bd7c7a\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"RESTART_CONSUMER\", \"parameters\": {\"consumer\": \"orders-consumer\"}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"d99e5b60-7318-4289-9f15-a266c0150dc9\", \"incidentId\": \"b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]",
+    "resolved_at": "2026-09-15T19:15:35.950+00:00",
+    "simulated": true,
+    "similarity_score": 0.9324291348457336
+  },
+  {
+    "incident_id": "5eb39663-5c0b-442b-b85a-78df614dc8a9",
+    "incident_number": "INC-2379B72F-9C46-4DC9-9472-9F60CC3277F3",
+    "root_cause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+    "resolution": "Prometheus measured recovery within the configured window. Execution was dry-run; this does not establish that the recommended action caused recovery.",
+    "successful_remediation": "[{\"id\": \"520cda02-a849-411a-92eb-7b7586c0197b\", \"steps\": [{\"id\": \"f6f14725-5b93-4101-a724-a2bc88489b00\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"NO_ACTION\", \"parameters\": {}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"faba6890-d1bb-4c01-84d7-89703454ebbe\", \"incidentId\": \"5eb39663-5c0b-442b-b85a-78df614dc8a9\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]",
+    "resolved_at": "2026-09-15T19:58:29.691+00:00",
+    "simulated": true,
+    "similarity_score": 0.9184057213776509
+  },
+  {
+    "incident_id": "7f6ce011-f51b-4168-b56d-238682c8ef6e",
+    "incident_number": "INC-B930B962-F5D8-4CDF-A379-11657D0D4A2E",
+    "root_cause": "Single consumer replica handling 6 partitions at high message throughput, resulting in processing capacity exhaustion and lag accumulation.",
+    "resolution": "Dry-run remediation and simulated verification passed; real recovery is unverified.",
+    "successful_remediation": "[{\"id\": \"fb4b306c-a49c-4535-9737-5767a60e6837\", \"steps\": [{\"id\": \"42ca67a1-a572-4af1-b323-8116ac55a72c\", \"target\": \"orders-consumer\", \"stepOrder\": 1, \"actionType\": \"SCALE_DEPLOYMENT\", \"parameters\": {\"replicas\": \"3\", \"namespace\": \"dev\", \"deployment\": \"orders-consumer\"}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"SCALE_DEPLOYMENT\", \"parameters\": {\"replicas\": \"1\", \"namespace\": \"dev\", \"deployment\": \"orders-consumer\"}}}], \"title\": \"Human-reviewed consumer capacity dry run\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"e45827b1-9dc4-498c-9163-ff027d800041\", \"incidentId\": \"7f6ce011-f51b-4168-b56d-238682c8ef6e\", \"description\": \"Synthetic demonstration only\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Simulated capacity restoration; no infrastructure changes\", \"requiresApproval\": true}]",
+    "resolved_at": "2026-09-11T18:39:53.628+00:00",
+    "simulated": true,
+    "similarity_score": 0.7418336694937289
+  }
+]

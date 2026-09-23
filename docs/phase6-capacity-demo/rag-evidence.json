@@ -1,0 +1,122 @@
+{
+  "historicalIncidentContext": {
+    "approvedRunbooks": [],
+    "similarIncidents": [
+      {
+        "simulated": true,
+        "resolution": "Prometheus measured recovery within the configured window. Execution was dry-run; this does not establish that the recommended action caused recovery.",
+        "root_cause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+        "incident_id": "5eb39663-5c0b-442b-b85a-78df614dc8a9",
+        "resolved_at": "2026-09-15T19:58:29.691+00:00",
+        "incident_number": "INC-2379B72F-9C46-4DC9-9472-9F60CC3277F3",
+        "similarity_score": 0.8431040486899012,
+        "successful_remediation": "[{\"id\": \"520cda02-a849-411a-92eb-7b7586c0197b\", \"steps\": [{\"id\": \"f6f14725-5b93-4101-a724-a2bc88489b00\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"NO_ACTION\", \"parameters\": {}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"faba6890-d1bb-4c01-84d7-89703454ebbe\", \"incidentId\": \"5eb39663-5c0b-442b-b85a-78df614dc8a9\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]"
+      },
+      {
+        "simulated": true,
+        "resolution": "Prometheus measured recovery within the configured window. Execution was dry-run; this does not establish that the recommended action caused recovery.",
+        "root_cause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+        "incident_id": "26258dc7-b181-4256-9541-f6104fad3a45",
+        "resolved_at": "2026-09-15T20:00:50.677+00:00",
+        "incident_number": "INC-6A74E5F0-18F9-40E2-A5F0-637455E170A8",
+        "similarity_score": 0.8268902897835718,
+        "successful_remediation": "[{\"id\": \"1b730881-040a-4a9a-a005-a2ccc395b28e\", \"steps\": [{\"id\": \"ec368b3a-e075-4c49-88c0-388005d5748c\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"RESTART_SERVICE\", \"parameters\": {\"service\": \"incident-demo\"}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"b805eeed-f51c-4d33-a14c-0c53e3d41a12\", \"incidentId\": \"26258dc7-b181-4256-9541-f6104fad3a45\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]"
+      },
+      {
+        "simulated": true,
+        "resolution": "Dry-run remediation and simulated verification passed; real recovery is unverified.",
+        "root_cause": "Insufficient consumer processing capacity due to single replica handling high message load, leading to lag accumulation and increased HTTP error rate, as seen in historical incidents with similar symptoms.",
+        "incident_id": "b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290",
+        "resolved_at": "2026-09-15T19:15:35.950+00:00",
+        "incident_number": "INC-BB7FEEF6-D8A4-4A62-B1C9-509B3BE79E28",
+        "similarity_score": 0.8264345940507661,
+        "successful_remediation": "[{\"id\": \"7660ad16-bb39-46ca-9238-49dbd1f39f60\", \"steps\": [{\"id\": \"ddabe01a-7e5f-496c-bfd8-2ddab7bd7c7a\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"RESTART_CONSUMER\", \"parameters\": {\"consumer\": \"orders-consumer\"}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"d99e5b60-7318-4289-9f15-a266c0150dc9\", \"incidentId\": \"b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]"
+      }
+    ]
+  },
+  "operationalContext": {
+    "dependencies": [],
+    "monitoringStatus": "QUERIED",
+    "operationalEvidence": [
+      {
+        "unit": "ratio",
+        "value": 0.0,
+        "metric": "http-error-rate",
+        "source": "prometheus",
+        "status": "HEALTHY",
+        "samples": 7,
+        "threshold": 0.01,
+        "windowEnd": "2026-09-17T15:21:50.372231Z",
+        "observedAt": "2026-09-17T15:21:50.386947Z",
+        "explanation": "Maximum value across every series/sample in the window",
+        "windowStart": "2026-09-17T15:21:20.372231Z"
+      },
+      {
+        "unit": "seconds",
+        "value": 0.047544468715868315,
+        "metric": "latency",
+        "source": "prometheus",
+        "status": "HEALTHY",
+        "samples": 7,
+        "threshold": 0.5,
+        "windowEnd": "2026-09-17T15:21:50.372231Z",
+        "observedAt": "2026-09-17T15:21:50.400619Z",
+        "explanation": "Maximum value across every series/sample in the window",
+        "windowStart": "2026-09-17T15:21:20.372231Z"
+      },
+      {
+        "unit": "count",
+        "value": null,
+        "metric": "pod-restarts",
+        "source": "prometheus",
+        "status": "INSUFFICIENT_DATA",
+        "samples": 0,
+        "threshold": 0.0,
+        "windowEnd": "2026-09-17T15:21:50.372231Z",
+        "observedAt": "2026-09-17T15:21:50.408036Z",
+        "explanation": "No valid range evidence",
+        "windowStart": "2026-09-17T15:21:20.372231Z"
+      },
+      {
+        "unit": "ratio",
+        "value": 0.884024798346777,
+        "metric": "cpu",
+        "source": "prometheus",
+        "status": "BREACHED",
+        "samples": 7,
+        "threshold": 0.85,
+        "windowEnd": "2026-09-17T15:21:50.372231Z",
+        "observedAt": "2026-09-17T15:21:50.414588Z",
+        "explanation": "Maximum value across every series/sample in the window",
+        "windowStart": "2026-09-17T15:21:20.372231Z"
+      },
+      {
+        "unit": "ratio",
+        "value": 0.17120361328125,
+        "metric": "memory",
+        "source": "prometheus",
+        "status": "HEALTHY",
+        "samples": 7,
+        "threshold": 0.9,
+        "windowEnd": "2026-09-17T15:21:50.372231Z",
+        "observedAt": "2026-09-17T15:21:50.418720Z",
+        "explanation": "Maximum value across every series/sample in the window",
+        "windowStart": "2026-09-17T15:21:20.372231Z"
+      },
+      {
+        "unit": "records",
+        "value": null,
+        "metric": "kafka-lag",
+        "source": "prometheus",
+        "status": "INSUFFICIENT_DATA",
+        "samples": 0,
+        "threshold": 1000.0,
+        "windowEnd": "2026-09-17T15:21:50.372231Z",
+        "observedAt": "2026-09-17T15:21:50.423650Z",
+        "explanation": "No valid range evidence",
+        "windowStart": "2026-09-17T15:21:20.372231Z"
+      }
+    ],
+    "recentDeploymentChanges": []
+  }
+}

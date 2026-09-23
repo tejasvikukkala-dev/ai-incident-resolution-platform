@@ -1,0 +1,23 @@
+{
+  "id": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+  "incidentId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+  "remediationPlanId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+  "status": "APPROVED",
+  "requestedBy": "fe851f46-9696-407f-8262-dc48ca5e3a26",
+  "approverUserId": "fe851f46-9696-407f-8262-dc48ca5e3a26",
+  "comments": "Human approval by the authenticated operator for this exact immutable OPERATOR_INITIATED_LOCAL_TEST, plan f5dcf9ee-774c-4690-b783-bb4e55dd1792 version 1. SCALE_DEPLOYMENT incident-demo/demo-service from 1 to 2 on docker-desktop using incident-remediator, current bound deployment generation, unchanged parameters/idempotency and rollback to 1 with Prometheus verification. This records consent only. Do not dispatch or enable execution.",
+  "requestedAt": "2026-09-18T18:11:40.385854Z",
+  "resolvedAt": "2026-09-18T14:12:31.650464-04:00",
+  "workflowSnapshot": {
+    "mode": "KUBERNETES",
+    "source": "OPERATOR_INITIATED_LOCAL_TEST",
+    "renewedBy": "devadmin",
+    "riskLevel": "MEDIUM",
+    "bindingHash": "fc8726a77b3fb5e3476a486f779c7f8d441c68fa39464242391d51cf4d192bf6",
+    "planVersion": 1,
+    "requestedBy": "devadmin",
+    "bindingVersion": 2,
+    "approvalExpiresAt": "2026-09-18T18:16:40.353917Z",
+    "decidedBy": "devadmin"
+  }
+}

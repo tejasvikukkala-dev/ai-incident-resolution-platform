@@ -1,0 +1,17 @@
+{
+  "id": "c12d69a4-102a-43cd-bd84-42dcec85d6d9",
+  "service_id": "bbe4ede6-a029-4102-9d96-bd11356f2f2a",
+  "version": "demo-2fdbd813",
+  "environment": "dev",
+  "deployed_at": "2026-09-15T19:58:39.223+00:00",
+  "commit_sha": "abc1234",
+  "pipeline_id": "phase5-local-demo",
+  "deployed_by": "devadmin",
+  "status": "SUCCEEDED",
+  "metadata": {
+    "type": "jsonb",
+    "value": "{\"synthetic\": \"true\"}",
+    "null": false
+  },
+  "created_at": "2026-09-15T19:58:41.432+00:00"
+}

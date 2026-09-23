@@ -1,0 +1,87 @@
+{
+  "at": "2026-09-17T16:57:25.905848+00:00",
+  "metrics": {
+    "incident:http_error_ratio": [
+      {
+        "metric": {
+          "__name__": "incident:http_error_ratio",
+          "environment": "local",
+          "service": "demo-service"
+        },
+        "value": [
+          1789664245.907,
+          "0"
+        ]
+      }
+    ],
+    "incident:http_latency_p95_seconds": [
+      {
+        "metric": {
+          "__name__": "incident:http_latency_p95_seconds",
+          "environment": "local",
+          "service": "demo-service"
+        },
+        "value": [
+          1789664245.909,
+          "0.0475"
+        ]
+      }
+    ],
+    "incident:cpu_utilization_ratio": [
+      {
+        "metric": {
+          "__name__": "incident:cpu_utilization_ratio",
+          "cluster": "docker-desktop",
+          "deployment": "demo-service",
+          "environment": "local",
+          "instance": "host.docker.internal:18091",
+          "job": "kubernetes-demo-service",
+          "namespace": "incident-demo",
+          "pod": "demo-service-58d4d9b6db-tksjr",
+          "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+          "service": "demo-service"
+        },
+        "value": [
+          1789664245.91,
+          "0.850541502766855"
+        ]
+      }
+    ],
+    "incident:memory_utilization_ratio": [
+      {
+        "metric": {
+          "__name__": "incident:memory_utilization_ratio",
+          "cluster": "docker-desktop",
+          "deployment": "demo-service",
+          "environment": "local",
+          "instance": "host.docker.internal:18091",
+          "job": "kubernetes-demo-service",
+          "namespace": "incident-demo",
+          "pod": "demo-service-58d4d9b6db-tksjr",
+          "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+          "service": "demo-service"
+        },
+        "value": [
+          1789664245.913,
+          "0.1683349609375"
+        ]
+      }
+    ],
+    "incident_demo_ready_pods": [
+      {
+        "metric": {
+          "__name__": "incident_demo_ready_pods",
+          "cluster": "docker-desktop",
+          "environment": "local",
+          "instance": "host.docker.internal:18091",
+          "job": "kubernetes-demo-service",
+          "service": "demo-service"
+        },
+        "value": [
+          1789664245.915,
+          "1"
+        ]
+      }
+    ]
+  }
+}

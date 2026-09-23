@@ -1,0 +1,13 @@
+{
+  "oldRcaUnchanged": true,
+  "preservedFilesUnchanged": 46,
+  "control": {
+    "configurationEnabled": false,
+    "productionEnabled": false,
+    "realExecutionEnabled": false,
+    "emergencyStop": true,
+    "provider": "kubernetes"
+  },
+  "health": "UP",
+  "realRemediationExecuted": false
+}

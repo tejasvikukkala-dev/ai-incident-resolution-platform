@@ -1,0 +1,33 @@
+{
+  "Name": "ReviewApiRateBudget",
+  "Priority": 10,
+  "Statement": {
+    "RateBasedStatement": {
+      "Limit": 1000,
+      "AggregateKeyType": "IP",
+      "ScopeDownStatement": {
+        "ByteMatchStatement": {
+          "SearchString": "/api/",
+          "FieldToMatch": {
+            "UriPath": {}
+          },
+          "TextTransformations": [
+            {
+              "Priority": 0,
+              "Type": "NONE"
+            }
+          ],
+          "PositionalConstraint": "STARTS_WITH"
+        }
+      }
+    }
+  },
+  "Action": {
+    "Block": {}
+  },
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": false,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "IncidentApiRateBudget"
+  }
+}

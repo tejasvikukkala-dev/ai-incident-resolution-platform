@@ -1,0 +1,85 @@
+{
+  "dependencies": [],
+  "recentDeploymentChanges": [],
+  "monitoringStatus": "QUERIED",
+  "operationalEvidence": [
+    {
+      "metric": "http-error-rate",
+      "value": 0.0,
+      "unit": "ratio",
+      "windowStart": "2026-09-17T16:56:59.869400Z",
+      "windowEnd": "2026-09-17T16:57:29.869400Z",
+      "observedAt": "2026-09-17T16:57:29.950283Z",
+      "source": "prometheus",
+      "threshold": 0.01,
+      "status": "HEALTHY",
+      "samples": 7,
+      "explanation": "Maximum value across every series/sample in the window"
+    },
+    {
+      "metric": "latency",
+      "value": 0.04750000000000001,
+      "unit": "seconds",
+      "windowStart": "2026-09-17T16:56:59.869400Z",
+      "windowEnd": "2026-09-17T16:57:29.869400Z",
+      "observedAt": "2026-09-17T16:57:29.954627Z",
+      "source": "prometheus",
+      "threshold": 0.5,
+      "status": "HEALTHY",
+      "samples": 7,
+      "explanation": "Maximum value across every series/sample in the window"
+    },
+    {
+      "metric": "pod-restarts",
+      "value": null,
+      "unit": "count",
+      "windowStart": "2026-09-17T16:56:59.869400Z",
+      "windowEnd": "2026-09-17T16:57:29.869400Z",
+      "observedAt": "2026-09-17T16:57:29.956870Z",
+      "source": "prometheus",
+      "threshold": 0.0,
+      "status": "INSUFFICIENT_DATA",
+      "samples": 0,
+      "explanation": "No valid range evidence"
+    },
+    {
+      "metric": "cpu",
+      "value": 0.850541502766855,
+      "unit": "ratio",
+      "windowStart": "2026-09-17T16:56:59.869400Z",
+      "windowEnd": "2026-09-17T16:57:29.869400Z",
+      "observedAt": "2026-09-17T16:57:29.964286Z",
+      "source": "prometheus",
+      "threshold": 0.85,
+      "status": "BREACHED",
+      "samples": 7,
+      "explanation": "Maximum value across every series/sample in the window"
+    },
+    {
+      "metric": "memory",
+      "value": 0.16925048828125,
+      "unit": "ratio",
+      "windowStart": "2026-09-17T16:56:59.869400Z",
+      "windowEnd": "2026-09-17T16:57:29.869400Z",
+      "observedAt": "2026-09-17T16:57:29.966453Z",
+      "source": "prometheus",
+      "threshold": 0.9,
+      "status": "HEALTHY",
+      "samples": 7,
+      "explanation": "Maximum value across every series/sample in the window"
+    },
+    {
+      "metric": "kafka-lag",
+      "value": null,
+      "unit": "records",
+      "windowStart": "2026-09-17T16:56:59.869400Z",
+      "windowEnd": "2026-09-17T16:57:29.869400Z",
+      "observedAt": "2026-09-17T16:57:29.969377Z",
+      "source": "prometheus",
+      "threshold": 1000.0,
+      "status": "INSUFFICIENT_DATA",
+      "samples": 0,
+      "explanation": "No valid range evidence"
+    }
+  ]
+}

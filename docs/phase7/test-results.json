@@ -1,0 +1,25 @@
+{
+  "surefire-reports": {
+    "tests": 176,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "failsafe-reports": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backendBuild": "clean verify passed; Spring Boot 3.5.16; Java release 17 (local test runtime Java 18.0.1)",
+  "frontend": {
+    "tests": 19,
+    "passed": 19,
+    "build": "passed",
+    "warning": "Main chunk exceeds 500 kB"
+  },
+  "containerBuilds": "backend/frontend passed",
+  "helm": "lint/default + CSI/HTTPS ingress rendering passed",
+  "liveKubernetesActions": 0,
+  "awsResourcesCreated": 0
+}

@@ -1,0 +1,7 @@
+{
+  "configurationEnabled": false,
+  "productionEnabled": false,
+  "realExecutionEnabled": false,
+  "emergencyStop": true,
+  "provider": "kubernetes"
+}

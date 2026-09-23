@@ -1,0 +1,371 @@
+[
+  {
+    "id": "cd0ebfb5-3c3a-4f3a-8de3-1d9077cd43ae",
+    "incidentId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+    "status": "SUCCEEDED",
+    "context": {
+      "incident": {
+        "id": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+        "title": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+        "alerts": [
+          {
+            "id": "af45dc11-7597-457b-9c7e-558c71b4e111",
+            "pod": null,
+            "host": null,
+            "source": "operator-local-test",
+            "message": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+            "dedupKey": "b3eaed01fbb72b83909cfcc7716f9616e4ed5c6bfe0a3685c4fa3314097dfb42",
+            "severity": "INFO",
+            "createdAt": "2026-09-17T01:17:39.627322Z",
+            "serviceId": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+            "detectedAt": "2026-09-17T01:17:38.223716Z",
+            "externalId": "phase6-preparation-112ca518-032f-4209-b03a-d8c3c75b9c9f",
+            "metricName": null,
+            "environment": "local",
+            "metricValue": null
+          }
+        ],
+        "status": "AI_ANALYZING",
+        "service": {
+          "id": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+          "name": "demo-service"
+        },
+        "severity": "LOW",
+        "timeline": [
+          {
+            "id": "3048b6e4-6662-4a41-b2fd-0988df527d08",
+            "payload": {
+              "actor": "system:correlation",
+              "detail": {
+                "alertId": "af45dc11-7597-457b-9c7e-558c71b4e111"
+              },
+              "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+            },
+            "newState": "OPEN",
+            "createdAt": "2026-09-17T01:17:40.928393Z",
+            "entryType": "incident.created",
+            "previousState": null
+          },
+          {
+            "id": "432595e6-8349-4a3b-b52a-edfacc0a3819",
+            "payload": {
+              "actor": "system:correlation",
+              "detail": {
+                "alertId": "af45dc11-7597-457b-9c7e-558c71b4e111"
+              },
+              "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+            },
+            "newState": null,
+            "createdAt": "2026-09-17T01:17:40.957443Z",
+            "entryType": "alert.attached",
+            "previousState": null
+          },
+          {
+            "id": "bfd32dcb-6a87-4aaf-ac6a-a5d94237fd1c",
+            "payload": {
+              "actor": "devadmin",
+              "detail": {
+                "reason": "AI analysis requested"
+              },
+              "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+            },
+            "newState": "AI_ANALYZING",
+            "createdAt": "2026-09-16T21:18:35.680385-04:00",
+            "entryType": "status.changed",
+            "previousState": "OPEN"
+          },
+          {
+            "id": "666b60c0-41ef-4161-be7f-aab9179a9d0c",
+            "payload": {
+              "actor": "devadmin",
+              "detail": {
+                "provider": "ollama"
+              },
+              "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+            },
+            "newState": null,
+            "createdAt": "2026-09-16T21:18:35.702425-04:00",
+            "entryType": "analysis.requested",
+            "previousState": null
+          }
+        ],
+        "detectedAt": "2026-09-17T01:17:38.223716Z",
+        "resolvedAt": null,
+        "description": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+        "environment": "local",
+        "assignedTeam": null,
+        "assignedUserId": null,
+        "correlationKey": "40b34d701a71dccabe0ac92927bee21eb4308ccfba7c3882d2c1c583695bd155",
+        "incidentNumber": "INC-7FAA7918-3BD1-4E99-A6B3-444679B36739"
+      },
+      "capturedAt": "2026-09-16T21:18:35.703258-04:00",
+      "schemaVersion": 1
+    },
+    "report": {
+      "id": "8aacc504-2bb8-4004-a725-47a174066bef",
+      "summary": "No fault detected. Current workload is healthy. All metrics within thresholds. No evidence of capacity shortage or failure. Operator-initiated scale test is non-critical and execution is disabled pending human approval.",
+      "probableRootCause": "Undetermined. No current evidence of failure or performance degradation. Historical similarities do not constitute current cause due to absence of observed metrics or events.",
+      "confidenceScore": 0.2,
+      "supportingEvidence": [
+        "metric:http-error-rate:2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+        "metric:latency:2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+        "metric:cpu:2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+        "metric:memory:2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+        "alert:af45dc11-7597-457b-9c7e-558c71b4e111"
+      ],
+      "recommendedActions": [
+        {
+          "reason": "No fault observed. All metrics healthy. No evidence of capacity shortage or failure. Execution disabled by design for test preparation only.",
+          "actionType": "NO_ACTION",
+          "parameters": {}
+        }
+      ],
+      "provider": "ollama",
+      "model": "qwen3:4b-instruct",
+      "structuredResult": {
+        "riskAssessment": "LOW. No operational impact. Incident is a test preparation event with no real-world service disruption.",
+        "confidenceScore": 0.2,
+        "incidentSummary": "No fault detected. Current workload is healthy. All metrics within thresholds. No evidence of capacity shortage or failure. Operator-initiated scale test is non-critical and execution is disabled pending human approval.",
+        "reasoningSummary": "All current metrics are healthy. Pod restarts and Kafka lag data are unavailable (INSUFFICIENT_DATA). No deployment changes observed. Alert indicates test preparation only. No fault symptoms present. Historical incidents are not current evidence.",
+        "probableRootCause": "Undetermined. No current evidence of failure or performance degradation. Historical similarities do not constitute current cause due to absence of observed metrics or events.",
+        "recommendedActions": [
+          {
+            "reason": "No fault observed. All metrics healthy. No evidence of capacity shortage or failure. Execution disabled by design for test preparation only.",
+            "actionType": "NO_ACTION",
+            "parameters": {}
+          }
+        ],
+        "supportingEvidence": [
+          "metric:http-error-rate:2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+          "metric:latency:2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+          "metric:cpu:2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+          "metric:memory:2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+          "alert:af45dc11-7597-457b-9c7e-558c71b4e111"
+        ],
+        "additionalDataRequired": [
+          "Current Kafka lag metrics for the demo-service in the local environment",
+          "Recent pod restart logs for the demo-service pod",
+          "Operator confirmation of the intended scale test timeline and expected load"
+        ]
+      },
+      "evidenceContext": {
+        "incidentId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+        "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+        "evidenceCatalog": {
+          "alert:af45dc11-7597-457b-9c7e-558c71b4e111": "Supplied current alert",
+          "changes:2a38feeb-f4a6-4af7-bdc0-984bb934aad0": "Recent correlated deployment changes; causality unproven",
+          "history:26258dc7-b181-4256-9541-f6104fad3a45": "Historical similarity; not proof; simulation flag is authoritative",
+          "history:5eb39663-5c0b-442b-b85a-78df614dc8a9": "Historical similarity; not proof; simulation flag is authoritative",
+          "history:b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290": "Historical similarity; not proof; simulation flag is authoritative",
+          "incident:2a38feeb-f4a6-4af7-bdc0-984bb934aad0": "Current incident fields and service/environment",
+          "timeline:3048b6e4-6662-4a41-b2fd-0988df527d08": "Stored current timeline event",
+          "timeline:432595e6-8349-4a3b-b52a-edfacc0a3819": "Stored current timeline event",
+          "timeline:666b60c0-41ef-4161-be7f-aab9179a9d0c": "Stored current timeline event",
+          "timeline:bfd32dcb-6a87-4aaf-ac6a-a5d94237fd1c": "Stored current timeline event",
+          "metric:cpu:2a38feeb-f4a6-4af7-bdc0-984bb934aad0": "Measured metric; use supplied unit, window and source",
+          "dependencies:2a38feeb-f4a6-4af7-bdc0-984bb934aad0": "Declared immediate dependencies, not observed failures",
+          "metric:memory:2a38feeb-f4a6-4af7-bdc0-984bb934aad0": "Measured metric; use supplied unit, window and source",
+          "metric:latency:2a38feeb-f4a6-4af7-bdc0-984bb934aad0": "Measured metric; use supplied unit, window and source",
+          "metric:http-error-rate:2a38feeb-f4a6-4af7-bdc0-984bb934aad0": "Measured metric; use supplied unit, window and source"
+        },
+        "currentIncidentEvidence": {
+          "incident": {
+            "id": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+            "title": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+            "alerts": [
+              {
+                "id": "af45dc11-7597-457b-9c7e-558c71b4e111",
+                "pod": null,
+                "host": null,
+                "source": "operator-local-test",
+                "message": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+                "dedupKey": "b3eaed01fbb72b83909cfcc7716f9616e4ed5c6bfe0a3685c4fa3314097dfb42",
+                "severity": "INFO",
+                "createdAt": "2026-09-17T01:17:39.627322Z",
+                "serviceId": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+                "detectedAt": "2026-09-17T01:17:38.223716Z",
+                "externalId": "phase6-preparation-112ca518-032f-4209-b03a-d8c3c75b9c9f",
+                "metricName": null,
+                "environment": "local",
+                "metricValue": null
+              }
+            ],
+            "status": "AI_ANALYZING",
+            "service": {
+              "id": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+              "name": "demo-service"
+            },
+            "severity": "LOW",
+            "timeline": [
+              {
+                "at": "2026-09-17T01:17:40.928393Z",
+                "id": "3048b6e4-6662-4a41-b2fd-0988df527d08",
+                "to": "OPEN",
+                "from": null,
+                "type": "incident.created"
+              },
+              {
+                "at": "2026-09-17T01:17:40.957443Z",
+                "id": "432595e6-8349-4a3b-b52a-edfacc0a3819",
+                "to": null,
+                "from": null,
+                "type": "alert.attached"
+              },
+              {
+                "at": "2026-09-17T01:18:35.680385Z",
+                "id": "bfd32dcb-6a87-4aaf-ac6a-a5d94237fd1c",
+                "to": "AI_ANALYZING",
+                "from": "OPEN",
+                "type": "status.changed"
+              },
+              {
+                "at": "2026-09-17T01:18:35.702425Z",
+                "id": "666b60c0-41ef-4161-be7f-aab9179a9d0c",
+                "to": null,
+                "from": null,
+                "type": "analysis.requested"
+              }
+            ],
+            "detectedAt": "2026-09-17T01:17:38.223716Z",
+            "resolvedAt": null,
+            "description": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+            "environment": "local",
+            "assignedTeam": null,
+            "assignedUserId": null,
+            "correlationKey": "40b34d701a71dccabe0ac92927bee21eb4308ccfba7c3882d2c1c583695bd155",
+            "incidentNumber": "INC-7FAA7918-3BD1-4E99-A6B3-444679B36739"
+          },
+          "capturedAt": "2026-09-17T01:18:35.703258Z",
+          "executions": [],
+          "remediations": [],
+          "approvalRequired": true,
+          "operationalContext": {
+            "dependencies": [],
+            "monitoringStatus": "QUERIED",
+            "operationalEvidence": [
+              {
+                "unit": "ratio",
+                "value": 0.0,
+                "metric": "http-error-rate",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.01,
+                "windowEnd": "2026-09-17T01:18:36.036795Z",
+                "observedAt": "2026-09-17T01:18:36.117029Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-17T01:18:06.036795Z"
+              },
+              {
+                "unit": "seconds",
+                "value": 0.0475,
+                "metric": "latency",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.5,
+                "windowEnd": "2026-09-17T01:18:36.036795Z",
+                "observedAt": "2026-09-17T01:18:36.121269Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-17T01:18:06.036795Z"
+              },
+              {
+                "unit": "count",
+                "value": null,
+                "metric": "pod-restarts",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 0.0,
+                "windowEnd": "2026-09-17T01:18:36.036795Z",
+                "observedAt": "2026-09-17T01:18:36.122992Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-17T01:18:06.036795Z"
+              },
+              {
+                "unit": "ratio",
+                "value": 0.044383605464845086,
+                "metric": "cpu",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.85,
+                "windowEnd": "2026-09-17T01:18:36.036795Z",
+                "observedAt": "2026-09-17T01:18:36.126723Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-17T01:18:06.036795Z"
+              },
+              {
+                "unit": "ratio",
+                "value": 0.17071533203125,
+                "metric": "memory",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.9,
+                "windowEnd": "2026-09-17T01:18:36.036795Z",
+                "observedAt": "2026-09-17T01:18:36.128790Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-17T01:18:06.036795Z"
+              },
+              {
+                "unit": "records",
+                "value": null,
+                "metric": "kafka-lag",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 1000.0,
+                "windowEnd": "2026-09-17T01:18:36.036795Z",
+                "observedAt": "2026-09-17T01:18:36.135989Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-17T01:18:06.036795Z"
+              }
+            ],
+            "recentDeploymentChanges": []
+          },
+          "previousRcaReports": []
+        },
+        "historicalIncidentContext": {
+          "approvedRunbooks": [],
+          "similarIncidents": [
+            {
+              "simulated": true,
+              "resolution": "Dry-run remediation and simulated verification passed; real recovery is unverified.",
+              "root_cause": "Insufficient consumer processing capacity due to single replica handling high message load, leading to lag accumulation and increased HTTP error rate, as seen in historical incidents with similar symptoms.",
+              "incident_id": "b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290",
+              "resolved_at": "2026-09-15T19:15:35.950+00:00",
+              "incident_number": "INC-BB7FEEF6-D8A4-4A62-B1C9-509B3BE79E28",
+              "similarity_score": 0.786952580576833,
+              "successful_remediation": "[{\"id\": \"7660ad16-bb39-46ca-9238-49dbd1f39f60\", \"steps\": [{\"id\": \"ddabe01a-7e5f-496c-bfd8-2ddab7bd7c7a\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"RESTART_CONSUMER\", \"parameters\": {\"consumer\": \"orders-consumer\"}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"d99e5b60-7318-4289-9f15-a266c0150dc9\", \"incidentId\": \"b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]"
+            },
+            {
+              "simulated": true,
+              "resolution": "Prometheus measured recovery within the configured window. Execution was dry-run; this does not establish that the recommended action caused recovery.",
+              "root_cause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+              "incident_id": "26258dc7-b181-4256-9541-f6104fad3a45",
+              "resolved_at": "2026-09-15T20:00:50.677+00:00",
+              "incident_number": "INC-6A74E5F0-18F9-40E2-A5F0-637455E170A8",
+              "similarity_score": 0.7837452630693535,
+              "successful_remediation": "[{\"id\": \"1b730881-040a-4a9a-a005-a2ccc395b28e\", \"steps\": [{\"id\": \"ec368b3a-e075-4c49-88c0-388005d5748c\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"RESTART_SERVICE\", \"parameters\": {\"service\": \"incident-demo\"}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"b805eeed-f51c-4d33-a14c-0c53e3d41a12\", \"incidentId\": \"26258dc7-b181-4256-9541-f6104fad3a45\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]"
+            },
+            {
+              "simulated": true,
+              "resolution": "Prometheus measured recovery within the configured window. Execution was dry-run; this does not establish that the recommended action caused recovery.",
+              "root_cause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+              "incident_id": "5eb39663-5c0b-442b-b85a-78df614dc8a9",
+              "resolved_at": "2026-09-15T19:58:29.691+00:00",
+              "incident_number": "INC-2379B72F-9C46-4DC9-9472-9F60CC3277F3",
+              "similarity_score": 0.7814867421420235,
+              "successful_remediation": "[{\"id\": \"520cda02-a849-411a-92eb-7b7586c0197b\", \"steps\": [{\"id\": \"f6f14725-5b93-4101-a724-a2bc88489b00\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"NO_ACTION\", \"parameters\": {}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"faba6890-d1bb-4c01-84d7-89703454ebbe\", \"incidentId\": \"5eb39663-5c0b-442b-b85a-78df614dc8a9\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]"
+            }
+          ]
+        }
+      }
+    },
+    "diagnostics": {
+      "confidenceLevel": "LOW",
+      "humanReviewRequired": true
+    }
+  }
+]

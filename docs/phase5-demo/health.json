@@ -1,0 +1,18 @@
+{
+  "springBoot": "UP",
+  "postgresql": "UP",
+  "redis": "UP",
+  "kafka": "UP",
+  "aiModel": "qwen3:4b-instruct",
+  "embeddingModel": "nomic-embed-text:v1.5",
+  "verificationProvider": "prometheus",
+  "executionMode": "DRY_RUN",
+  "ollama": "UP",
+  "aiModelAvailable": true,
+  "embeddingModelAvailable": true,
+  "prometheus": "UP",
+  "grafana": "UP",
+  "grafanaUrl": "http://127.0.0.1:3000",
+  "overall": "UP",
+  "checkedAt": "2026-09-15T19:56:16.738927Z"
+}

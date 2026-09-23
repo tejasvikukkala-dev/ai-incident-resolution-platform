@@ -1,0 +1,13 @@
+{
+  "context": "docker-desktop",
+  "endpoint": "https://127.0.0.1:50540",
+  "identity": "system:serviceaccount:incident-demo:incident-remediator",
+  "namespace": "incident-demo",
+  "deployment": "demo-service",
+  "uid": "34d8085f-1cde-4a8f-aede-49433f669ff4",
+  "generation": 1,
+  "resourceVersion": "11630",
+  "rolloutRevision": "1",
+  "replicas": 1,
+  "readyReplicas": 1
+}

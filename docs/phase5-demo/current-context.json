@@ -1,0 +1,118 @@
+{
+  "dependencies": [
+    {
+      "id": "8086c417-805f-4323-967e-55ed9e01c78a",
+      "source": "incident-demo",
+      "target": "demo-declared-database",
+      "dependency_type": "DATABASE",
+      "direction": "DOWNSTREAM"
+    }
+  ],
+  "recentDeploymentChanges": [
+    {
+      "id": "c12d69a4-102a-43cd-bd84-42dcec85d6d9",
+      "version": "demo-2fdbd813",
+      "environment": "dev",
+      "deployed_at": "2026-09-15T19:58:39.223+00:00",
+      "commit_sha": "abc1234",
+      "pipeline_id": "phase5-local-demo",
+      "status": "SUCCEEDED",
+      "service": "incident-demo",
+      "seconds_before_incident": 29.858819,
+      "relationship": "Recent correlated change; causality is not established"
+    },
+    {
+      "id": "02ecf0e6-c1f7-48e4-8ebe-e586633c6a08",
+      "version": "demo-cc31bff0",
+      "environment": "dev",
+      "deployed_at": "2026-09-15T19:56:15.983+00:00",
+      "commit_sha": "abc1234",
+      "pipeline_id": "phase5-local-demo",
+      "status": "SUCCEEDED",
+      "service": "incident-demo",
+      "seconds_before_incident": 173.098779,
+      "relationship": "Recent correlated change; causality is not established"
+    }
+  ],
+  "monitoringStatus": "QUERIED",
+  "operationalEvidence": [
+    {
+      "metric": "http-error-rate",
+      "value": 0.33333333333333337,
+      "unit": "ratio",
+      "windowStart": "2026-09-15T19:58:42.743124Z",
+      "windowEnd": "2026-09-15T19:59:12.743124Z",
+      "observedAt": "2026-09-15T19:59:12.761606Z",
+      "source": "prometheus",
+      "threshold": 0.01,
+      "status": "BREACHED",
+      "samples": 7,
+      "explanation": "Maximum value across every series/sample in the window"
+    },
+    {
+      "metric": "latency",
+      "value": 0.24250000000000002,
+      "unit": "seconds",
+      "windowStart": "2026-09-15T19:58:42.743124Z",
+      "windowEnd": "2026-09-15T19:59:12.743124Z",
+      "observedAt": "2026-09-15T19:59:12.767283Z",
+      "source": "prometheus",
+      "threshold": 0.5,
+      "status": "HEALTHY",
+      "samples": 7,
+      "explanation": "Maximum value across every series/sample in the window"
+    },
+    {
+      "metric": "pod-restarts",
+      "value": null,
+      "unit": "count",
+      "windowStart": "2026-09-15T19:58:42.743124Z",
+      "windowEnd": "2026-09-15T19:59:12.743124Z",
+      "observedAt": "2026-09-15T19:59:12.771288Z",
+      "source": "prometheus",
+      "threshold": 0.0,
+      "status": "INSUFFICIENT_DATA",
+      "samples": 0,
+      "explanation": "No valid range evidence"
+    },
+    {
+      "metric": "cpu",
+      "value": 0.011880717428990138,
+      "unit": "ratio",
+      "windowStart": "2026-09-15T19:58:42.743124Z",
+      "windowEnd": "2026-09-15T19:59:12.743124Z",
+      "observedAt": "2026-09-15T19:59:12.774193Z",
+      "source": "prometheus",
+      "threshold": 0.85,
+      "status": "HEALTHY",
+      "samples": 7,
+      "explanation": "Maximum value across every series/sample in the window"
+    },
+    {
+      "metric": "memory",
+      "value": 0.18096923828125,
+      "unit": "ratio",
+      "windowStart": "2026-09-15T19:58:42.743124Z",
+      "windowEnd": "2026-09-15T19:59:12.743124Z",
+      "observedAt": "2026-09-15T19:59:12.777148Z",
+      "source": "prometheus",
+      "threshold": 0.9,
+      "status": "HEALTHY",
+      "samples": 7,
+      "explanation": "Maximum value across every series/sample in the window"
+    },
+    {
+      "metric": "kafka-lag",
+      "value": null,
+      "unit": "records",
+      "windowStart": "2026-09-15T19:58:42.743124Z",
+      "windowEnd": "2026-09-15T19:59:12.743124Z",
+      "observedAt": "2026-09-15T19:59:12.779360Z",
+      "source": "prometheus",
+      "threshold": 1000.0,
+      "status": "INSUFFICIENT_DATA",
+      "samples": 0,
+      "explanation": "No valid range evidence"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "NO_ELIGIBLE_SCALE_RECOMMENDATION",
+  "recommendedActions": [
+    {
+      "reason": "No observable metric breach beyond CPU utilization. No evidence of consumer lag or message processing failure. No deployment changes. Current evidence does not justify scaling or restart actions.",
+      "actionType": "NO_ACTION",
+      "parameters": {}
+    }
+  ],
+  "confidence": 0.3,
+  "policyGate": "KILL_SWITCH_DISABLED",
+  "approvalCreated": false,
+  "executionPerformed": false
+}

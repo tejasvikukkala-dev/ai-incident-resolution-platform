@@ -1,0 +1,29 @@
+{"elapsed": 10, "counts": {"200": 965}}
+{"elapsed": 20, "counts": {"200": 1964}}
+{"elapsed": 30, "counts": {"200": 2956}}
+{"elapsed": 40, "counts": {"200": 4923}}
+{"elapsed": 50, "counts": {"200": 6830}}
+{"elapsed": 60, "counts": {"200": 8757}}
+{"elapsed": 70, "counts": {"200": 13039}}
+{"elapsed": 80, "counts": {"200": 17840}}
+{"elapsed": 90, "counts": {"200": 22533}}
+{"elapsed": 100, "counts": {"200": 25682, "transport-error": 2}}
+{"elapsed": 110, "counts": {"200": 28976, "transport-error": 4}}
+{"elapsed": 120, "counts": {"200": 32400, "transport-error": 5}}
+{"elapsed": 130, "counts": {"200": 35295, "transport-error": 7}}
+{"elapsed": 140, "counts": {"200": 38380, "transport-error": 8}}
+{"elapsed": 150, "counts": {"200": 41769, "transport-error": 13}}
+{"elapsed": 160, "counts": {"200": 45452, "transport-error": 13}}
+{"elapsed": 170, "counts": {"200": 49313, "transport-error": 13}}
+{"elapsed": 180, "counts": {"200": 53048, "transport-error": 14}}
+{"elapsed": 190, "counts": {"200": 56800, "transport-error": 19}}
+{"elapsed": 200, "counts": {"200": 60446, "transport-error": 21}}
+{"elapsed": 210, "counts": {"200": 64226, "transport-error": 21}}
+{"elapsed": 220, "counts": {"200": 68293, "transport-error": 22}}
+{"elapsed": 230, "counts": {"200": 71962, "transport-error": 23}}
+{"elapsed": 240, "counts": {"200": 76139, "transport-error": 24}}
+{"elapsed": 250, "counts": {"200": 80950, "transport-error": 24}}
+{"elapsed": 260, "counts": {"200": 84863, "transport-error": 24}}
+{"elapsed": 270, "counts": {"200": 87954, "transport-error": 24}}
+{"elapsed": 280, "counts": {"200": 91391, "transport-error": 27}}
+{"elapsed": 290, "counts": {"200": 95232, "transport-error": 27}}

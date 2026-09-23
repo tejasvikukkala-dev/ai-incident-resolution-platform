@@ -1,0 +1,12 @@
+[
+  {
+    "provider": "ollama",
+    "model": "qwen3:4b-instruct",
+    "capability": "analysis",
+    "success": true,
+    "error_code": null,
+    "input_tokens": 5637,
+    "output_tokens": 835,
+    "latency_ms": 49666
+  }
+]

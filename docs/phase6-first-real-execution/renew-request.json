@@ -1,0 +1,4 @@
+{
+  "confirmedBinding": "fc8726a77b3fb5e3476a486f779c7f8d441c68fa39464242391d51cf4d192bf6",
+  "comments": "Explicit human request to renew the expired approval for the unchanged OPERATOR_INITIATED_LOCAL_TEST plan f5dcf9ee-774c-4690-b783-bb4e55dd1792. Bound target docker-desktop incident-demo/demo-service SCALE_DEPLOYMENT 1 to 2, unchanged revision, parameters, idempotency key and rollback to 1. Approval only: REMEDIATION_ENABLED remains false; no dispatch or execution is authorized by this operation."
+}

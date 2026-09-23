@@ -1,0 +1,55 @@
+name: approved-image-publication
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # No AWS calls until an operator explicitly configures publishing and approves the release environment.
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_IMAGE_PUBLISH == 'true'
+    environment: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions: {contents: read, id-token: write}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with: {distribution: temurin, java-version: '17', cache: maven}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: ./mvnw -B -ntp -Pintegration verify
+      - run: npm ci --ignore-scripts && npm test && npm run build && npm audit --audit-level=high
+        working-directory: frontend
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with: {context: '.', file: Dockerfile, load: true, tags: 'incident-backend:release', push: false}
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: frontend/Dockerfile
+          load: true
+          tags: incident-frontend:release
+          push: false
+          build-args: |
+            VITE_OIDC_AUTHORITY=${{ vars.OIDC_AUTHORITY }}
+            VITE_OIDC_CLIENT_ID=${{ vars.OIDC_CLIENT_ID }}
+            VITE_OIDC_SCOPE=${{ vars.OIDC_SCOPE }}
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with: {image-ref: 'incident-backend:release', severity: 'HIGH,CRITICAL', exit-code: '1'}
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with: {image-ref: 'incident-frontend:release', severity: 'HIGH,CRITICAL', exit-code: '1'}
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with: {role-to-assume: '${{ vars.RELEASE_ROLE_ARN }}', aws-region: '${{ vars.AWS_REGION }}'}
+      - uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2
+        id: ecr
+      - name: Publish tested images only
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          REVISION: ${{ github.sha }}
+        run: |
+          docker tag incident-backend:release "$REGISTRY/incident-backend:$REVISION"
+          docker tag incident-frontend:release "$REGISTRY/incident-frontend:$REVISION"
+          docker push "$REGISTRY/incident-backend:$REVISION"
+          docker push "$REGISTRY/incident-frontend:$REVISION"
+      # Publishing is not deployment. No infrastructure provisioning or cluster operation follows.

@@ -1,0 +1,11 @@
+{
+  "stoppedAt": "2026-09-17T14:12:19.571173+00:00",
+  "durationSeconds": 112.353727375,
+  "requestCounts": {
+    "200": 1715
+  },
+  "kubernetesMutations": false,
+  "maxClients": 16,
+  "maxRequestsPerSecond": 400,
+  "maxDurationSeconds": 300
+}

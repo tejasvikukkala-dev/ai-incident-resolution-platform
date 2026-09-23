@@ -1,0 +1,74 @@
+[
+  {
+    "unit": "ratio",
+    "value": 0.850541502766855,
+    "metric": "cpu",
+    "source": "prometheus",
+    "required": true,
+    "threshold": 0.85,
+    "windowEnd": "2026-09-17T16:57:31.027981Z",
+    "observedAt": "2026-09-17T16:57:31.045741Z",
+    "windowStart": "2026-09-17T16:57:01.027981Z",
+    "availability": true
+  },
+  {
+    "unit": "ratio",
+    "value": 0,
+    "metric": "http-error-rate",
+    "source": "prometheus",
+    "required": true,
+    "threshold": 0.01,
+    "windowEnd": "2026-09-17T16:57:31.027981Z",
+    "observedAt": "2026-09-17T16:57:31.034535Z",
+    "windowStart": "2026-09-17T16:57:01.027981Z",
+    "availability": true
+  },
+  {
+    "unit": "records",
+    "value": null,
+    "metric": "kafka-lag",
+    "source": "prometheus",
+    "required": false,
+    "threshold": 1000,
+    "windowEnd": "2026-09-17T16:57:31.027981Z",
+    "observedAt": "2026-09-17T16:57:31.050226Z",
+    "windowStart": "2026-09-17T16:57:01.027981Z",
+    "availability": false
+  },
+  {
+    "unit": "seconds",
+    "value": 0.0475,
+    "metric": "latency",
+    "source": "prometheus",
+    "required": true,
+    "threshold": 0.5,
+    "windowEnd": "2026-09-17T16:57:31.027981Z",
+    "observedAt": "2026-09-17T16:57:31.037437Z",
+    "windowStart": "2026-09-17T16:57:01.027981Z",
+    "availability": true
+  },
+  {
+    "unit": "ratio",
+    "value": 0.16925048828125,
+    "metric": "memory",
+    "source": "prometheus",
+    "required": true,
+    "threshold": 0.9,
+    "windowEnd": "2026-09-17T16:57:31.027981Z",
+    "observedAt": "2026-09-17T16:57:31.048328Z",
+    "windowStart": "2026-09-17T16:57:01.027981Z",
+    "availability": true
+  },
+  {
+    "unit": "count",
+    "value": null,
+    "metric": "pod-restarts",
+    "source": "prometheus",
+    "required": false,
+    "threshold": 0,
+    "windowEnd": "2026-09-17T16:57:31.027981Z",
+    "observedAt": "2026-09-17T16:57:31.043141Z",
+    "windowStart": "2026-09-17T16:57:01.027981Z",
+    "availability": false
+  }
+]

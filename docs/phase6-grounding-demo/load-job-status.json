@@ -1,0 +1,118 @@
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "creationTimestamp": "2026-09-17T16:55:57Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/managed-by": "incident-platform-local-demo"
+        },
+        "name": "phase6-grounding-load",
+        "namespace": "incident-demo",
+        "resourceVersion": "50800",
+        "uid": "421d3784-9c86-413e-b336-c4817f716707"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 300,
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "421d3784-9c86-413e-b336-c4817f716707"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "phase6-capacity-load",
+                    "batch.kubernetes.io/controller-uid": "421d3784-9c86-413e-b336-c4817f716707",
+                    "batch.kubernetes.io/job-name": "phase6-grounding-load",
+                    "controller-uid": "421d3784-9c86-413e-b336-c4817f716707",
+                    "job-name": "phase6-grounding-load"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "command": [
+                            "python",
+                            "-B",
+                            "-u",
+                            "-c",
+                            "import http.client,threading,time,json\nstop=threading.Event();lock=threading.Lock();counts={};start=time.monotonic()\ndef client():\n while not stop.is_set():\n  begin=time.monotonic();elapsed=begin-start;rate=100 if elapsed\u003c30 else 200 if elapsed\u003c60 else 600;status='transport-error'\n  try:\n   c=http.client.HTTPConnection('demo-service.incident-demo.svc.cluster.local',8090,timeout=2);c.request('GET','/work');r=c.getresponse();r.read();status=str(r.status);c.close()\n  except Exception:pass\n  with lock:counts[status]=counts.get(status,0)+1\n  stop.wait(max(0,16/rate-(time.monotonic()-begin)))\nthreads=[threading.Thread(target=client,daemon=True) for _ in range(16)]\nfor t in threads:t.start()\ntry:\n for i in range(29):time.sleep(10);print(json.dumps({'elapsed':round(time.monotonic()-start),'counts':dict(counts)}),flush=True)\nfinally:stop.set()\n"
+                        ],
+                        "image": "python:3.12.10-alpine",
+                        "imagePullPolicy": "Never",
+                        "name": "load",
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "64Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "16Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "runAsGroup": 65534,
+                    "runAsNonRoot": true,
+                    "runAsUser": 65534,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "terminationGracePeriodSeconds": 30
+            }
+        },
+        "ttlSecondsAfterFinished": 600
+    },
+    "status": {
+        "completionTime": "2026-09-17T17:00:50Z",
+        "conditions": [
+            {
+                "lastProbeTime": "2026-09-17T17:00:50Z",
+                "lastTransitionTime": "2026-09-17T17:00:50Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "SuccessCriteriaMet"
+            },
+            {
+                "lastProbeTime": "2026-09-17T17:00:50Z",
+                "lastTransitionTime": "2026-09-17T17:00:50Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "Complete"
+            }
+        ],
+        "ready": 0,
+        "startTime": "2026-09-17T16:55:57Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+    }
+}

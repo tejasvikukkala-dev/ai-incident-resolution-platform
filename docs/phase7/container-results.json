@@ -1,0 +1,10 @@
+{
+  "incident-backend:phase7": {
+    "user": "65532:65532"
+  },
+  "incident-frontend:phase7": {
+    "user": "101:101"
+  },
+  "backendMissingSecrets": "Failed closed as expected before any external connection",
+  "frontendReadOnlyConfiguration": "nginx -t passed as non-root with read-only filesystem"
+}

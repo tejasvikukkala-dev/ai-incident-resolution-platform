@@ -1,0 +1,105 @@
+{
+  "id": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+  "incidentNumber": "LOCAL-TEST-90ab0fce-931b-43d8-9896-42777b74ad52",
+  "title": "OPERATOR_INITIATED_LOCAL_TEST: demo-service scale 1 to 2",
+  "description": "Explicit OPERATOR_INITIATED_LOCAL_TEST requested by the operator to validate the restricted local Kubernetes execution subsystem on a healthy workload. This is not an AI recommendation, does not claim a capacity fault, and does not modify the prior NO_ACTION / 0.30 / DENY RCA. Prepare SCALE_DEPLOYMENT from 1 to 2 only; retain all safeguards, disabled remediation, and pending human approval.",
+  "severity": "LOW",
+  "status": "AWAITING_APPROVAL",
+  "service": {
+    "id": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+    "name": "demo-service"
+  },
+  "environment": "local",
+  "detectedAt": "2026-09-17T18:46:23.97992Z",
+  "resolvedAt": null,
+  "assignedUserId": null,
+  "assignedTeam": null,
+  "correlationKey": "operator-local-test:92cd6c68-a8ec-4eb1-bbc4-480151014dd2",
+  "alerts": [],
+  "timeline": [
+    {
+      "id": "ee9d2e03-c8d9-4dac-b9b7-ad3c1092c54e",
+      "entryType": "operator.local_test.created",
+      "previousState": null,
+      "newState": "AWAITING_APPROVAL",
+      "createdAt": "2026-09-17T18:46:24.016152Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "reason": "Explicit OPERATOR_INITIATED_LOCAL_TEST requested by the operator to validate the restricted local Kubernetes execution subsystem on a healthy workload. This is not an AI recommendation, does not claim a capacity fault, and does not modify the prior NO_ACTION / 0.30 / DENY RCA. Prepare SCALE_DEPLOYMENT from 1 to 2 only; retain all safeguards, disabled remediation, and pending human approval.",
+          "source": "OPERATOR_INITIATED_LOCAL_TEST",
+          "requestId": "92cd6c68-a8ec-4eb1-bbc4-480151014dd2"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "826294b1-0f4f-4d40-a2cf-2c9a30ca50ff",
+      "entryType": "remediation.control.policy_checked",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T18:46:27.051399Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "policy": {
+            "source": "OPERATOR_INITIATED_LOCAL_TEST",
+            "reasons": [
+              "KILL_SWITCH_DISABLED"
+            ],
+            "decision": "DENY"
+          }
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "77c3869c-bfba-4ce9-8746-76c81060959a",
+      "entryType": "remediation.control.awaiting_approval",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T18:46:27.060046Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "bindingHash": "3d04118fb4fdc07949150bac556353d72ed75e81b2e39ef4a948a39c0ac590e9"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "20216dc7-2ae4-4012-b66e-06cdd688ca18",
+      "entryType": "remediation.proposed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T18:46:27.083281Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "planId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "603c0555-6eff-4a25-a699-68c8f31378b1",
+      "entryType": "approval.requested",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T18:46:27.08652Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    }
+  ],
+  "source": "OPERATOR_INITIATED_LOCAL_TEST"
+}

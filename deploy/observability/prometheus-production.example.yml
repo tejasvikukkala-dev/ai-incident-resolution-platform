@@ -1,0 +1,17 @@
+# Configuration artifact only; OIDC machine identity must be provisioned with METRICS role.
+# Refresh credentials are mounted files, never source code. Review token endpoint/scope for your IdP.
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: incident-platform
+    metrics_path: /actuator/prometheus
+    scheme: http # Private cluster network; use service-mesh mTLS where required.
+    oauth2:
+      client_id: incident-metrics-scraper
+      client_secret_file: /run/secrets/metrics-client-secret
+      token_url: https://identity.example.invalid/realms/operations/protocol/openid-connect/token
+      scopes: [metrics]
+    static_configs:
+      - targets: [incident-backend.incident-platform.svc.cluster.local:8080]
+        labels: {service: incident-platform, environment: prod}
+# Add service-specific recording rules matching the required verification metrics. Never invent absent metrics.

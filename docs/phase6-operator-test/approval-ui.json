@@ -1,0 +1,29 @@
+{
+  "id": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+  "incidentId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+  "incidentNumber": "LOCAL-TEST-90ab0fce-931b-43d8-9896-42777b74ad52",
+  "title": "OPERATOR_INITIATED_LOCAL_TEST: controlled scale 1 to 2",
+  "riskLevel": "MEDIUM",
+  "reason": "Explicit OPERATOR_INITIATED_LOCAL_TEST requested by the operator to validate the restricted local Kubernetes execution subsystem on a healthy workload. This is not an AI recommendation, does not claim a capacity fault, and does not modify the prior NO_ACTION / 0.30 / DENY RCA. Prepare SCALE_DEPLOYMENT from 1 to 2 only; retain all safeguards, disabled remediation, and pending human approval.",
+  "requestedAt": "2026-09-17T14:46:24.137887-04:00",
+  "confidence": null,
+  "source": "OPERATOR_INITIATED_LOCAL_TEST",
+  "steps": [
+    {
+      "rollback": {
+        "actionType": "SCALE_DEPLOYMENT",
+        "parameters": {
+          "replicas": "1",
+          "namespace": "incident-demo",
+          "deployment": "demo-service"
+        }
+      },
+      "actionType": "SCALE_DEPLOYMENT",
+      "parameters": {
+        "replicas": "2",
+        "namespace": "incident-demo",
+        "deployment": "demo-service"
+      }
+    }
+  ]
+}

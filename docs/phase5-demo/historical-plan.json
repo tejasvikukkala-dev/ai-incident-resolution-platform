@@ -1,0 +1,26 @@
+{
+  "id": "520cda02-a849-411a-92eb-7b7586c0197b",
+  "incidentId": "5eb39663-5c0b-442b-b85a-78df614dc8a9",
+  "title": "Operator-reviewed local monitoring demo",
+  "description": "Dry run only; demo workload recovery is an explicit separate operator action",
+  "riskLevel": "HIGH",
+  "requiresApproval": true,
+  "status": "PENDING",
+  "expectedResult": "Observe recovery of the local synthetic workload; no production action",
+  "approvalId": "faba6890-d1bb-4c01-84d7-89703454ebbe",
+  "approvalStatus": "PENDING",
+  "steps": [
+    {
+      "id": "f6f14725-5b93-4101-a724-a2bc88489b00",
+      "stepOrder": 1,
+      "actionType": "NO_ACTION",
+      "target": "incident-demo",
+      "parameters": {},
+      "rollbackInformation": {
+        "actionType": "NO_ACTION",
+        "parameters": {}
+      },
+      "timeoutSeconds": 30
+    }
+  ]
+}

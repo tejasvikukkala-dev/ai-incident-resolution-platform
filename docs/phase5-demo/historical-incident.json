@@ -1,0 +1,284 @@
+{
+  "id": "5eb39663-5c0b-442b-b85a-78df614dc8a9",
+  "incidentNumber": "INC-2379B72F-9C46-4DC9-9472-9F60CC3277F3",
+  "title": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+  "description": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+  "severity": "MEDIUM",
+  "status": "RESOLVED",
+  "service": {
+    "id": "bbe4ede6-a029-4102-9d96-bd11356f2f2a",
+    "name": "incident-demo"
+  },
+  "environment": "dev",
+  "detectedAt": "2026-09-15T19:56:44.082Z",
+  "resolvedAt": "2026-09-15T19:58:29.691191Z",
+  "assignedUserId": null,
+  "assignedTeam": null,
+  "correlationKey": "8e2154d7da1542019426a549d543206ca3119d88bc27be4125186a115d42e206",
+  "alerts": [
+    {
+      "id": "74c73cca-89c5-45a8-858f-abc9be023bd9",
+      "source": "prometheus",
+      "externalId": "3c256ab07a05a0f776009318ff5e81418f0ac3c5dfe66cbe12b968c873191b20",
+      "serviceId": "bbe4ede6-a029-4102-9d96-bd11356f2f2a",
+      "environment": "dev",
+      "severity": "WARNING",
+      "message": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+      "detectedAt": "2026-09-15T19:56:44.082Z",
+      "dedupKey": "78c86f5c9d04e0d19273d98a79f9ecd2846aa572b1946c801dcffcf5d74508fb",
+      "createdAt": "2026-09-15T19:56:46.180959Z",
+      "host": null,
+      "pod": null,
+      "metricName": null,
+      "metricValue": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": "53f3a614-5587-4411-829f-0aaf26a5cf76",
+      "entryType": "incident.created",
+      "previousState": null,
+      "newState": "OPEN",
+      "createdAt": "2026-09-15T19:56:46.97613Z",
+      "payload": {
+        "actor": "system:correlation",
+        "detail": {
+          "alertId": "74c73cca-89c5-45a8-858f-abc9be023bd9"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "a4a2e002-e734-4b5b-96ad-a20491ec9f70",
+      "entryType": "alert.attached",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-15T19:56:46.999883Z",
+      "payload": {
+        "actor": "system:correlation",
+        "detail": {
+          "alertId": "74c73cca-89c5-45a8-858f-abc9be023bd9"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "9747996c-5e4d-4385-bc1d-b31505526288",
+      "entryType": "status.changed",
+      "previousState": "OPEN",
+      "newState": "AI_ANALYZING",
+      "createdAt": "2026-09-15T19:56:48.325876Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "reason": "AI analysis requested"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "30d5943d-f926-4dfa-b4b6-1510e1cf8785",
+      "entryType": "analysis.requested",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-15T19:56:48.333611Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "provider": "ollama"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "a4e1a38d-ce53-4aeb-aa60-83b6c1d938f3",
+      "entryType": "status.changed",
+      "previousState": "AI_ANALYZING",
+      "newState": "ROOT_CAUSE_IDENTIFIED",
+      "createdAt": "2026-09-15T19:57:26.656284Z",
+      "payload": {
+        "actor": "system:ai-analysis",
+        "detail": {
+          "reason": "Advisory RCA generated; human review required"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "fcb4691f-8289-4176-b9a7-d9ab78fcd313",
+      "entryType": "analysis.completed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-15T19:57:26.661879Z",
+      "payload": {
+        "actor": "system:ai-analysis",
+        "detail": {
+          "jobId": "e949d5e9-03f8-4ce0-8cc6-a1be55ac48bb",
+          "reportId": "ff6a53ea-0511-4d8c-8257-abdc8f0fd695",
+          "confidence": 0.4
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "2f76697a-e156-4dc6-a6d7-7d6c2c193488",
+      "entryType": "status.changed",
+      "previousState": "ROOT_CAUSE_IDENTIFIED",
+      "newState": "AWAITING_APPROVAL",
+      "createdAt": "2026-09-15T19:57:28.066014Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "reason": "Remediation proposed; all risks require approval"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "4779b8d3-52e7-455f-a3e4-cd471ba69fa4",
+      "entryType": "remediation.proposed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-15T19:57:28.070312Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "planId": "520cda02-a849-411a-92eb-7b7586c0197b"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "b8270020-72af-4a79-9679-0459796a9617",
+      "entryType": "approval.requested",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-15T19:57:28.07104Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "approvalId": "faba6890-d1bb-4c01-84d7-89703454ebbe"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "1305246b-7e20-47d4-a511-08ea918131f0",
+      "entryType": "remediation.approved",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-15T19:57:28.423947Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "planId": "520cda02-a849-411a-92eb-7b7586c0197b",
+          "comments": "Approved for local dry run. Operator will separately restore only the bounded demo workload.",
+          "approvalId": "faba6890-d1bb-4c01-84d7-89703454ebbe"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "0f6e2c17-33b8-482f-8b85-14b7bddf1d50",
+      "entryType": "status.changed",
+      "previousState": "AWAITING_APPROVAL",
+      "newState": "REMEDIATING",
+      "createdAt": "2026-09-15T19:57:28.534231Z",
+      "payload": {
+        "actor": "system:dry-run-executor",
+        "detail": {
+          "reason": "Approved dry-run execution"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "d04490bf-8c75-4294-8027-bcd062f7f213",
+      "entryType": "remediation.executed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-15T19:57:28.571341Z",
+      "payload": {
+        "actor": "system:dry-run-executor",
+        "detail": {
+          "simulated": true,
+          "executionId": "8092cf89-c032-4493-98fc-e01bfcc0d5c0"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "df59f8f9-0d0d-4416-bcbd-e28b02719854",
+      "entryType": "status.changed",
+      "previousState": "REMEDIATING",
+      "newState": "VERIFYING",
+      "createdAt": "2026-09-15T19:57:28.583455Z",
+      "payload": {
+        "actor": "system:dry-run-executor",
+        "detail": {
+          "reason": "Simulated execution completed"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "72a95cdd-33d0-4016-9675-c4a71397d587",
+      "entryType": "verification.completed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-15T19:58:29.679418Z",
+      "payload": {
+        "actor": "system:monitoring-verifier",
+        "detail": {
+          "passed": true,
+          "simulated": false,
+          "executionId": "8092cf89-c032-4493-98fc-e01bfcc0d5c0"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "a64b01e6-8727-42ab-8873-2a506a4acc66",
+      "entryType": "status.changed",
+      "previousState": "VERIFYING",
+      "newState": "RESOLVED",
+      "createdAt": "2026-09-15T19:58:29.691525Z",
+      "payload": {
+        "actor": "system:monitoring-verifier",
+        "detail": {
+          "reason": "Configured verification checks passed; execution was dry-run"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "233d307a-4d15-4d25-a611-a9cafb23c88a",
+      "entryType": "incident.resolved",
+      "previousState": null,
+      "newState": "RESOLVED",
+      "createdAt": "2026-09-15T19:58:29.699196Z",
+      "payload": {
+        "actor": "system:monitoring-verifier",
+        "detail": {
+          "simulated": true,
+          "executionId": "8092cf89-c032-4493-98fc-e01bfcc0d5c0"
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    },
+    {
+      "id": "51fb1fee-a174-45f6-a0a7-b22c43d6080c",
+      "entryType": "knowledge.captured",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-15T19:58:30.216524Z",
+      "payload": {
+        "actor": "system:incident-memory",
+        "detail": {
+          "simulated": true
+        },
+        "correlationId": "5eb39663-5c0b-442b-b85a-78df614dc8a9"
+      }
+    }
+  ]
+}

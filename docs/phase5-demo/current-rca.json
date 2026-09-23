@@ -1,0 +1,322 @@
+{
+  "id": "ab02c2de-2a54-449d-8d86-6c372f7e6645",
+  "summary": "Synthetic local demo HTTP error rate breached 10% threshold. No direct evidence of consumer lag or pod instability. Recent deployment change is correlated but causality unproven.",
+  "probableRootCause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+  "confidenceScore": 0.3,
+  "supportingEvidence": [
+    "metric:http-error-rate:26258dc7-b181-4256-9541-f6104fad3a45",
+    "changes:26258dc7-b181-4256-9541-f6104fad3a45",
+    "dependencies:26258dc7-b181-4256-9541-f6104fad3a45",
+    "alert:8086b67f-b7ec-4a70-9a82-4c665d9d8fe0",
+    "history:b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290"
+  ],
+  "recommendedActions": [
+    {
+      "reason": "Initiate service restart to refresh state; no other actionable metrics are available.",
+      "actionType": "RESTART_SERVICE",
+      "parameters": {
+        "service": "incident-demo"
+      }
+    },
+    {
+      "reason": "No actionable evidence exists to confirm consumer or pod-level failure. Current data is insufficient to justify scaling or consumer restart.",
+      "actionType": "NO_ACTION",
+      "parameters": {}
+    }
+  ],
+  "provider": "ollama",
+  "model": "qwen3:4b-instruct",
+  "structuredResult": {
+    "riskAssessment": "LOW. This is a synthetic demo environment with no production impact. No real infrastructure changes are expected.",
+    "confidenceScore": 0.3,
+    "incidentSummary": "Synthetic local demo HTTP error rate breached 10% threshold. No direct evidence of consumer lag or pod instability. Recent deployment change is correlated but causality unproven.",
+    "reasoningSummary": "HTTP error rate is breached, but no supporting metrics (kafka-lag, pod-restarts) are available. Recent deployment change is temporally close but lacks causal evidence. Historical incidents suggest consumer capacity issues, but no current data confirms this.",
+    "probableRootCause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+    "recommendedActions": [
+      {
+        "reason": "Initiate service restart to refresh state; no other actionable metrics are available.",
+        "actionType": "RESTART_SERVICE",
+        "parameters": {
+          "service": "incident-demo"
+        }
+      },
+      {
+        "reason": "No actionable evidence exists to confirm consumer or pod-level failure. Current data is insufficient to justify scaling or consumer restart.",
+        "actionType": "NO_ACTION",
+        "parameters": {}
+      }
+    ],
+    "supportingEvidence": [
+      "metric:http-error-rate:26258dc7-b181-4256-9541-f6104fad3a45",
+      "changes:26258dc7-b181-4256-9541-f6104fad3a45",
+      "dependencies:26258dc7-b181-4256-9541-f6104fad3a45",
+      "alert:8086b67f-b7ec-4a70-9a82-4c665d9d8fe0",
+      "history:b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290"
+    ],
+    "additionalDataRequired": [
+      "kafka-lag metric values during the incident window",
+      "pod restart logs for the incident-demo service",
+      "consumer processing throughput metrics for orders-consumer in dev environment"
+    ]
+  },
+  "evidenceContext": {
+    "incidentId": "26258dc7-b181-4256-9541-f6104fad3a45",
+    "correlationId": "26258dc7-b181-4256-9541-f6104fad3a45",
+    "evidenceCatalog": {
+      "alert:8086b67f-b7ec-4a70-9a82-4c665d9d8fe0": "Supplied current alert",
+      "changes:26258dc7-b181-4256-9541-f6104fad3a45": "Recent correlated deployment changes; causality unproven",
+      "history:5eb39663-5c0b-442b-b85a-78df614dc8a9": "Historical similarity; not proof; simulation flag is authoritative",
+      "history:7f6ce011-f51b-4168-b56d-238682c8ef6e": "Historical similarity; not proof; simulation flag is authoritative",
+      "history:b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290": "Historical similarity; not proof; simulation flag is authoritative",
+      "incident:26258dc7-b181-4256-9541-f6104fad3a45": "Current incident fields and service/environment",
+      "timeline:19ccd2ec-93af-4b23-acdb-3df3fc39758f": "Stored current timeline event",
+      "timeline:1e70929b-8b9f-4166-ad9c-243c892a2b59": "Stored current timeline event",
+      "timeline:4a5bfa4f-0507-4b48-83f8-c3e3cb78701f": "Stored current timeline event",
+      "timeline:c5a26558-88ac-41a2-84d7-2dc8b7f88807": "Stored current timeline event",
+      "metric:cpu:26258dc7-b181-4256-9541-f6104fad3a45": "Measured metric; use supplied unit, window and source",
+      "dependencies:26258dc7-b181-4256-9541-f6104fad3a45": "Declared immediate dependencies, not observed failures",
+      "metric:memory:26258dc7-b181-4256-9541-f6104fad3a45": "Measured metric; use supplied unit, window and source",
+      "metric:latency:26258dc7-b181-4256-9541-f6104fad3a45": "Measured metric; use supplied unit, window and source",
+      "metric:http-error-rate:26258dc7-b181-4256-9541-f6104fad3a45": "Measured metric; use supplied unit, window and source"
+    },
+    "currentIncidentEvidence": {
+      "incident": {
+        "id": "26258dc7-b181-4256-9541-f6104fad3a45",
+        "title": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+        "alerts": [
+          {
+            "id": "8086b67f-b7ec-4a70-9a82-4c665d9d8fe0",
+            "pod": null,
+            "host": null,
+            "source": "prometheus",
+            "message": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+            "dedupKey": "fdc16fb088d20d6438164fea6e6cea525ea1d21ade7d40d43b39434d26e148c3",
+            "severity": "WARNING",
+            "createdAt": "2026-09-15T19:59:10.821469Z",
+            "serviceId": "bbe4ede6-a029-4102-9d96-bd11356f2f2a",
+            "detectedAt": "2026-09-15T19:59:09.082Z",
+            "externalId": "6e77b8a65c337d0145f375f7b28d3dde5c7ec153a764177ade6794402e27b22e",
+            "metricName": null,
+            "environment": "dev",
+            "metricValue": null
+          }
+        ],
+        "status": "AI_ANALYZING",
+        "service": {
+          "id": "bbe4ede6-a029-4102-9d96-bd11356f2f2a",
+          "name": "incident-demo"
+        },
+        "severity": "MEDIUM",
+        "timeline": [
+          {
+            "at": "2026-09-15T19:59:11.406016Z",
+            "id": "1e70929b-8b9f-4166-ad9c-243c892a2b59",
+            "to": "OPEN",
+            "from": null,
+            "type": "incident.created"
+          },
+          {
+            "at": "2026-09-15T19:59:11.420927Z",
+            "id": "19ccd2ec-93af-4b23-acdb-3df3fc39758f",
+            "to": null,
+            "from": null,
+            "type": "alert.attached"
+          },
+          {
+            "at": "2026-09-15T19:59:13.127122Z",
+            "id": "4a5bfa4f-0507-4b48-83f8-c3e3cb78701f",
+            "to": "AI_ANALYZING",
+            "from": "OPEN",
+            "type": "status.changed"
+          },
+          {
+            "at": "2026-09-15T19:59:13.130757Z",
+            "id": "c5a26558-88ac-41a2-84d7-2dc8b7f88807",
+            "to": null,
+            "from": null,
+            "type": "analysis.requested"
+          }
+        ],
+        "detectedAt": "2026-09-15T19:59:09.082Z",
+        "resolvedAt": null,
+        "description": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+        "environment": "dev",
+        "assignedTeam": null,
+        "assignedUserId": null,
+        "correlationKey": "8e2154d7da1542019426a549d543206ca3119d88bc27be4125186a115d42e206",
+        "incidentNumber": "INC-6A74E5F0-18F9-40E2-A5F0-637455E170A8"
+      },
+      "capturedAt": "2026-09-15T19:59:13.131244Z",
+      "executions": [],
+      "remediations": [],
+      "approvalRequired": true,
+      "operationalContext": {
+        "dependencies": [
+          {
+            "id": "8086c417-805f-4323-967e-55ed9e01c78a",
+            "source": "incident-demo",
+            "target": "demo-declared-database",
+            "direction": "DOWNSTREAM",
+            "dependency_type": "DATABASE"
+          }
+        ],
+        "monitoringStatus": "QUERIED",
+        "operationalEvidence": [
+          {
+            "unit": "ratio",
+            "value": 0.33333333333333337,
+            "metric": "http-error-rate",
+            "source": "prometheus",
+            "status": "BREACHED",
+            "samples": 7,
+            "threshold": 0.01,
+            "windowEnd": "2026-09-15T19:59:13.498053Z",
+            "observedAt": "2026-09-15T19:59:13.506529Z",
+            "explanation": "Maximum value across every series/sample in the window",
+            "windowStart": "2026-09-15T19:58:43.498053Z"
+          },
+          {
+            "unit": "seconds",
+            "value": 0.24250000000000002,
+            "metric": "latency",
+            "source": "prometheus",
+            "status": "HEALTHY",
+            "samples": 7,
+            "threshold": 0.5,
+            "windowEnd": "2026-09-15T19:59:13.498053Z",
+            "observedAt": "2026-09-15T19:59:13.511272Z",
+            "explanation": "Maximum value across every series/sample in the window",
+            "windowStart": "2026-09-15T19:58:43.498053Z"
+          },
+          {
+            "unit": "count",
+            "value": null,
+            "metric": "pod-restarts",
+            "source": "prometheus",
+            "status": "INSUFFICIENT_DATA",
+            "samples": 0,
+            "threshold": 0.0,
+            "windowEnd": "2026-09-15T19:59:13.498053Z",
+            "observedAt": "2026-09-15T19:59:13.514016Z",
+            "explanation": "No valid range evidence",
+            "windowStart": "2026-09-15T19:58:43.498053Z"
+          },
+          {
+            "unit": "ratio",
+            "value": 0.011880717428990138,
+            "metric": "cpu",
+            "source": "prometheus",
+            "status": "HEALTHY",
+            "samples": 7,
+            "threshold": 0.85,
+            "windowEnd": "2026-09-15T19:59:13.498053Z",
+            "observedAt": "2026-09-15T19:59:13.522939Z",
+            "explanation": "Maximum value across every series/sample in the window",
+            "windowStart": "2026-09-15T19:58:43.498053Z"
+          },
+          {
+            "unit": "ratio",
+            "value": 0.18096923828125,
+            "metric": "memory",
+            "source": "prometheus",
+            "status": "HEALTHY",
+            "samples": 7,
+            "threshold": 0.9,
+            "windowEnd": "2026-09-15T19:59:13.498053Z",
+            "observedAt": "2026-09-15T19:59:13.530327Z",
+            "explanation": "Maximum value across every series/sample in the window",
+            "windowStart": "2026-09-15T19:58:43.498053Z"
+          },
+          {
+            "unit": "records",
+            "value": null,
+            "metric": "kafka-lag",
+            "source": "prometheus",
+            "status": "INSUFFICIENT_DATA",
+            "samples": 0,
+            "threshold": 1000.0,
+            "windowEnd": "2026-09-15T19:59:13.498053Z",
+            "observedAt": "2026-09-15T19:59:13.535784Z",
+            "explanation": "No valid range evidence",
+            "windowStart": "2026-09-15T19:58:43.498053Z"
+          }
+        ],
+        "recentDeploymentChanges": [
+          {
+            "id": "c12d69a4-102a-43cd-bd84-42dcec85d6d9",
+            "status": "SUCCEEDED",
+            "service": "incident-demo",
+            "version": "demo-2fdbd813",
+            "commit_sha": "abc1234",
+            "deployed_at": "2026-09-15T19:58:39.223+00:00",
+            "environment": "dev",
+            "pipeline_id": "phase5-local-demo",
+            "relationship": "Recent correlated change; causality is not established",
+            "seconds_before_incident": 29.858819
+          },
+          {
+            "id": "02ecf0e6-c1f7-48e4-8ebe-e586633c6a08",
+            "status": "SUCCEEDED",
+            "service": "incident-demo",
+            "version": "demo-cc31bff0",
+            "commit_sha": "abc1234",
+            "deployed_at": "2026-09-15T19:56:15.983+00:00",
+            "environment": "dev",
+            "pipeline_id": "phase5-local-demo",
+            "relationship": "Recent correlated change; causality is not established",
+            "seconds_before_incident": 173.098779
+          }
+        ]
+      },
+      "previousRcaReports": []
+    },
+    "historicalIncidentContext": {
+      "approvedRunbooks": [
+        {
+          "problem": "Kafka consumer lag has risen to 120,000 messages due to insufficient processing capacity.",
+          "rollback": "If scaling fails, revert to 1 replica via SCALE_DEPLOYMENT with replicas=1.",
+          "symptoms": "Consumer lag reached 120,000 messages; CPU utilization at 95%; incoming message rate (2000 msg/s) exceeds processing capacity (800 msg/s).",
+          "detection": "Alert detected at 18:38:55 UTC: Kafka consumer lag rose to 120,000 messages in dev environment; incoming message rate (2000 msg/s) exceeds processing capacity (800 msg/s).",
+          "rootCause": "Single consumer replica handling 6 partitions at high message throughput, resulting in processing capacity exhaustion and lag accumulation.",
+          "escalation": "No escalation required; issue identified and resolved within 1 minute via dry-run remediation.",
+          "safetyNotes": "This is a synthetic demo; no real infrastructure changes were made. Dry-run execution verified success without monitoring queries.",
+          "verification": "Dry-run simulation confirmed successful scaling; no monitoring system was queried; verification passed.",
+          "diagnosticSteps": "Analyzed incident timeline and alert data; confirmed consumer processing capacity exhaustion due to single replica handling 6 partitions at 95% CPU utilization.",
+          "resolutionSteps": "Scale the orders-consumer deployment in dev namespace from 1 to 3 replicas to increase processing capacity."
+        }
+      ],
+      "similarIncidents": [
+        {
+          "simulated": true,
+          "resolution": "Dry-run remediation and simulated verification passed; real recovery is unverified.",
+          "root_cause": "Insufficient consumer processing capacity due to single replica handling high message load, leading to lag accumulation and increased HTTP error rate, as seen in historical incidents with similar symptoms.",
+          "incident_id": "b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290",
+          "resolved_at": "2026-09-15T19:15:35.950+00:00",
+          "incident_number": "INC-BB7FEEF6-D8A4-4A62-B1C9-509B3BE79E28",
+          "similarity_score": 0.9324291348457336,
+          "successful_remediation": "[{\"id\": \"7660ad16-bb39-46ca-9238-49dbd1f39f60\", \"steps\": [{\"id\": \"ddabe01a-7e5f-496c-bfd8-2ddab7bd7c7a\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"RESTART_CONSUMER\", \"parameters\": {\"consumer\": \"orders-consumer\"}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"d99e5b60-7318-4289-9f15-a266c0150dc9\", \"incidentId\": \"b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]"
+        },
+        {
+          "simulated": true,
+          "resolution": "Prometheus measured recovery within the configured window. Execution was dry-run; this does not establish that the recommended action caused recovery.",
+          "root_cause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+          "incident_id": "5eb39663-5c0b-442b-b85a-78df614dc8a9",
+          "resolved_at": "2026-09-15T19:58:29.691+00:00",
+          "incident_number": "INC-2379B72F-9C46-4DC9-9472-9F60CC3277F3",
+          "similarity_score": 0.9184057213776509,
+          "successful_remediation": "[{\"id\": \"520cda02-a849-411a-92eb-7b7586c0197b\", \"steps\": [{\"id\": \"f6f14725-5b93-4101-a724-a2bc88489b00\", \"target\": \"incident-demo\", \"stepOrder\": 1, \"actionType\": \"NO_ACTION\", \"parameters\": {}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"NO_ACTION\", \"parameters\": {}}}], \"title\": \"Operator-reviewed local monitoring demo\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"faba6890-d1bb-4c01-84d7-89703454ebbe\", \"incidentId\": \"5eb39663-5c0b-442b-b85a-78df614dc8a9\", \"description\": \"Dry run only; demo workload recovery is an explicit separate operator action\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Observe recovery of the local synthetic workload; no production action\", \"requiresApproval\": true}]"
+        },
+        {
+          "simulated": true,
+          "resolution": "Dry-run remediation and simulated verification passed; real recovery is unverified.",
+          "root_cause": "Single consumer replica handling 6 partitions at high message throughput, resulting in processing capacity exhaustion and lag accumulation.",
+          "incident_id": "7f6ce011-f51b-4168-b56d-238682c8ef6e",
+          "resolved_at": "2026-09-11T18:39:53.628+00:00",
+          "incident_number": "INC-B930B962-F5D8-4CDF-A379-11657D0D4A2E",
+          "similarity_score": 0.7418336694937289,
+          "successful_remediation": "[{\"id\": \"fb4b306c-a49c-4535-9737-5767a60e6837\", \"steps\": [{\"id\": \"42ca67a1-a572-4af1-b323-8116ac55a72c\", \"target\": \"orders-consumer\", \"stepOrder\": 1, \"actionType\": \"SCALE_DEPLOYMENT\", \"parameters\": {\"replicas\": \"3\", \"namespace\": \"dev\", \"deployment\": \"orders-consumer\"}, \"timeoutSeconds\": 30, \"rollbackInformation\": {\"actionType\": \"SCALE_DEPLOYMENT\", \"parameters\": {\"replicas\": \"1\", \"namespace\": \"dev\", \"deployment\": \"orders-consumer\"}}}], \"title\": \"Human-reviewed consumer capacity dry run\", \"status\": \"COMPLETED\", \"riskLevel\": \"HIGH\", \"approvalId\": \"e45827b1-9dc4-498c-9163-ff027d800041\", \"incidentId\": \"7f6ce011-f51b-4168-b56d-238682c8ef6e\", \"description\": \"Synthetic demonstration only\", \"approvalStatus\": \"APPROVED\", \"expectedResult\": \"Simulated capacity restoration; no infrastructure changes\", \"requiresApproval\": true}]"
+        }
+      ]
+    }
+  }
+}

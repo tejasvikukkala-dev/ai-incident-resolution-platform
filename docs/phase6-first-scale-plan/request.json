@@ -1,0 +1,26 @@
+{
+  "title": "Local operator-requested demo-service scale test: 1 to 2",
+  "description": "Preparation only, explicitly requested by the operator. Workload currently healthy; this is not evidence of a capacity fault. Real action remains disabled and requires separate explicit human approval bound to the captured deployment generation and identity.",
+  "riskLevel": "MEDIUM",
+  "expectedResult": "After a separately approved test, two ready demo-service replicas; all four required Prometheus checks remain within existing thresholds. No execution authorized by creation of this plan.",
+  "steps": [
+    {
+      "actionType": "SCALE_DEPLOYMENT",
+      "target": "demo-service",
+      "parameters": {
+        "namespace": "incident-demo",
+        "deployment": "demo-service",
+        "replicas": "2"
+      },
+      "rollback": {
+        "actionType": "SCALE_DEPLOYMENT",
+        "parameters": {
+          "namespace": "incident-demo",
+          "deployment": "demo-service",
+          "replicas": "1"
+        }
+      },
+      "timeoutSeconds": 60
+    }
+  ]
+}

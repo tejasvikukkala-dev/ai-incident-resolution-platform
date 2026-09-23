@@ -1,0 +1,16 @@
+{
+  "id": "c89ab247-fb5e-4c19-8786-45923921366a",
+  "source": "phase6-local-load-prometheus",
+  "externalId": "6186ab46-f5c2-4131-9514-9d3d594dab9d",
+  "serviceId": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+  "environment": "local",
+  "severity": "WARNING",
+  "message": "Measured threshold breach during bounded external HTTP load on local demo-service: {\"incident:cpu_utilization_ratio\": 0.884024798346777}. One replica, CPU limit 0.25 cores, memory limit 128Mi. Load ramps 100/200/600 requests per second through the Service, max 16 clients and 300 seconds. Normal /work endpoint, no injected errors or degraded mode. No workload mutation. Determine cause and any justified action independently from current evidence; traffic is distributed through the Kubernetes Service; scaling benefit remains a hypothesis until tested.",
+  "detectedAt": "2026-09-17T15:21:47.591022Z",
+  "dedupKey": "fb7f93f6fbc1867a56747655fc903366ce449804b6b423b9f1cdc3e8d097e447",
+  "createdAt": "2026-09-17T11:21:47.937553-04:00",
+  "host": null,
+  "pod": null,
+  "metricName": null,
+  "metricValue": null
+}

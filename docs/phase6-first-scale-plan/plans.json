@@ -1,0 +1,36 @@
+[
+  {
+    "id": "b8d704e7-9999-4edc-8896-5e1de5d4caf2",
+    "incidentId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+    "title": "Local operator-requested demo-service scale test: 1 to 2",
+    "description": "Preparation only, explicitly requested by the operator. Workload currently healthy; this is not evidence of a capacity fault. Real action remains disabled and requires separate explicit human approval bound to the captured deployment generation and identity.",
+    "riskLevel": "MEDIUM",
+    "requiresApproval": true,
+    "status": "PENDING",
+    "expectedResult": "After a separately approved test, two ready demo-service replicas; all four required Prometheus checks remain within existing thresholds. No execution authorized by creation of this plan.",
+    "approvalId": "0f644779-6720-44c3-b8fd-347e7ffe0b88",
+    "approvalStatus": "PENDING",
+    "steps": [
+      {
+        "id": "84e80bf1-da6e-4c3c-ada9-81ae3cc0cd56",
+        "stepOrder": 1,
+        "actionType": "SCALE_DEPLOYMENT",
+        "target": "demo-service",
+        "parameters": {
+          "replicas": "2",
+          "namespace": "incident-demo",
+          "deployment": "demo-service"
+        },
+        "rollbackInformation": {
+          "actionType": "SCALE_DEPLOYMENT",
+          "parameters": {
+            "replicas": "1",
+            "namespace": "incident-demo",
+            "deployment": "demo-service"
+          }
+        },
+        "timeoutSeconds": 60
+      }
+    ]
+  }
+]

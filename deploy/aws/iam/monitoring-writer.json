@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:REGION:ACCOUNT:log-group:/incident-platform/prod:log-stream:*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "aps:RemoteWrite"
+      ],
+      "Resource": "arn:aws:aps:REGION:ACCOUNT:workspace/WORKSPACE_ID"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "submittedAt": "2026-09-17T18:59:05.031073+00:00",
+  "planId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+  "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+  "authenticatedActor": "devadmin",
+  "request": {
+    "comments": "Operator explicitly authorizes human approval only for existing OPERATOR_INITIATED_LOCAL_TEST plan f5dcf9ee-774c-4690-b783-bb4e55dd1792, docker-desktop incident-demo/demo-service SCALE_DEPLOYMENT 1 to 2, unchanged parameters/revision/idempotency and rollback to 1. Keep REMEDIATION_ENABLED=false. Do not execute. Submitted through the normal approval service; do not bypass expired binding validation.",
+    "confirmedBinding": "3d04118fb4fdc07949150bac556353d72ed75e81b2e39ef4a948a39c0ac590e9"
+  },
+  "httpStatus": 409,
+  "response": {
+    "type": "about:blank",
+    "title": "Conflict",
+    "status": 409,
+    "detail": "STALE_APPROVAL",
+    "instance": "/api/v1/approvals/a88efd40-924d-4402-b4b7-cc4f1d64b731/approve"
+  },
+  "approval": {
+    "id": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+    "incidentId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+    "remediationPlanId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+    "status": "PENDING",
+    "requestedBy": "fe851f46-9696-407f-8262-dc48ca5e3a26",
+    "approverUserId": null,
+    "comments": null,
+    "requestedAt": "2026-09-17T18:46:24.137887Z",
+    "resolvedAt": null,
+    "workflowSnapshot": {
+      "mode": "KUBERNETES",
+      "source": "OPERATOR_INITIATED_LOCAL_TEST",
+      "riskLevel": "MEDIUM",
+      "bindingHash": "3d04118fb4fdc07949150bac556353d72ed75e81b2e39ef4a948a39c0ac590e9",
+      "requestedBy": "devadmin",
+      "approvalExpiresAt": "2026-09-17T18:51:26.930147Z"
+    }
+  },
+  "executionState": "AWAITING_APPROVAL",
+  "executionId": null,
+  "operationStartedAt": null,
+  "killSwitch": {
+    "configurationEnabled": false,
+    "productionEnabled": false,
+    "realExecutionEnabled": false,
+    "emergencyStop": true,
+    "provider": "kubernetes"
+  }
+}

@@ -1,0 +1,25 @@
+src/main/resources/db/migration/V9__separate_approval_and_dispatch.sql
+src/main/java/com/incidentresolution/approval/controller/ApprovalController.java
+src/main/java/com/incidentresolution/approval/service/ApprovalService.java
+src/main/java/com/incidentresolution/approval/service/ApprovalServiceImpl.java
+src/main/java/com/incidentresolution/remediationexecution/control/ControlStore.java
+src/main/java/com/incidentresolution/remediationexecution/control/ControlledRemediationService.java
+src/main/java/com/incidentresolution/remediationexecution/control/ControlledExecutionWorker.java
+src/main/java/com/incidentresolution/remediationexecution/control/RemediationPolicyEngine.java
+src/main/java/com/incidentresolution/remediationexecution/control/ExecutionState.java
+src/main/java/com/incidentresolution/remediationexecution/control/RemediationControlController.java
+src/main/java/com/incidentresolution/remediationexecution/service/RemediationExecutionServiceImpl.java
+src/test/java/com/incidentresolution/FoundationIT.java
+src/test/java/com/incidentresolution/remediationexecution/control/ControlledRemediationIT.java
+src/test/java/com/incidentresolution/remediationexecution/control/RemediationControlWebTest.java
+frontend/src/api/remediationControl.ts
+frontend/src/components/ApprovalDecision.tsx
+frontend/src/components/ControlledRemediation.tsx
+frontend/src/components/ExecutionDispatch.tsx
+frontend/src/components/ExecutionTarget.tsx
+frontend/src/test/controlledRemediation.test.tsx
+scripts/phase6-renew-operator-approval.py
+docs/phase6-approval-renewal/ (new evidence/report artifacts)
+docs/phase6-monitoring/setup.json (read-only credential renewal report)
+.local/kubernetes/incident-remediator.token (private token renewed)
+.local/kubernetes-monitor/ (private read-only monitoring credential refreshed)

@@ -1,0 +1,84 @@
+{
+  "actuator": {
+    "status": "UP",
+    "components": {
+      "db": {
+        "status": "UP",
+        "details": {
+          "database": "PostgreSQL",
+          "validationQuery": "isValid()"
+        }
+      },
+      "diskSpace": {
+        "status": "UP",
+        "details": {
+          "total": 494384795648,
+          "free": 163621339136,
+          "threshold": 10485760,
+          "path": "/Users/tejasvikukkala/Documents/SpringBootCoding/test/.",
+          "exists": true
+        }
+      },
+      "kafka": {
+        "status": "UP",
+        "details": {
+          "brokers": 1
+        }
+      },
+      "livenessState": {
+        "status": "UP"
+      },
+      "ping": {
+        "status": "UP"
+      },
+      "readinessState": {
+        "status": "UP"
+      },
+      "redis": {
+        "status": "UP",
+        "details": {
+          "version": "7.2.5"
+        }
+      }
+    },
+    "groups": [
+      "liveness",
+      "readiness"
+    ]
+  },
+  "remediationControl": {
+    "configurationEnabled": false,
+    "productionEnabled": false,
+    "realExecutionEnabled": false,
+    "emergencyStop": true,
+    "provider": "simulated"
+  },
+  "systemHealth": {
+    "springBoot": "UP",
+    "postgresql": "UP",
+    "redis": "UP",
+    "kafka": "UP",
+    "aiModel": "qwen3:4b-instruct",
+    "embeddingModel": "nomic-embed-text:v1.5",
+    "verificationProvider": "prometheus",
+    "executionMode": "SIMULATED",
+    "remediationControl": {
+      "configurationEnabled": false,
+      "productionEnabled": false,
+      "realExecutionEnabled": false,
+      "emergencyStop": true,
+      "provider": "simulated"
+    },
+    "ollama": "UP",
+    "aiModelAvailable": true,
+    "embeddingModelAvailable": true,
+    "prometheus": "UP",
+    "grafana": "UP",
+    "grafanaUrl": "http://127.0.0.1:3000",
+    "overall": "UP",
+    "checkedAt": "2026-09-16T17:59:50.754560Z"
+  },
+  "kubernetesDemoMetrics": [],
+  "database": "{\"flywayVersion\" : \"6\", \"controlledExecutions\" : 0, \"emergencyStop\" : true}",
+  "currentContext": "docker-desktop"
+}

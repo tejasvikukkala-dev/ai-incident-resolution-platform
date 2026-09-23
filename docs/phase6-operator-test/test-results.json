@@ -1,0 +1,19 @@
+{
+  "surefire-reports": {
+    "tests": 155,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "failsafe-reports": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "passed": 14,
+    "failed": 0,
+    "productionBuild": "passed; existing chunk-size warning"
+  }
+}

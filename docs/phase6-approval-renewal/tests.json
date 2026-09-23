@@ -1,0 +1,14 @@
+{
+  "surefire-reports": {
+    "tests": 157,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "failsafe-reports": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

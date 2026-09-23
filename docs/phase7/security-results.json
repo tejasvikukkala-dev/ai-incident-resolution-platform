@@ -1,0 +1,14 @@
+{
+  "backend": {
+    "createdAt": "2026-09-23T17:21:40.126294551Z",
+    "high": 0,
+    "critical": 0,
+    "imageId": "sha256:f69bfbe9015cd86ab74d1c26dd5809cd41949e37642f8a3e4d5c33c3369bf48b"
+  },
+  "frontend": {
+    "createdAt": "2026-09-23T17:21:42.04981276Z",
+    "high": 0,
+    "critical": 0,
+    "imageId": "sha256:1499d29b899b98a14309cd4aafcc9abcfa799aa5ad2e195742e3dc08d028a7b5"
+  }
+}

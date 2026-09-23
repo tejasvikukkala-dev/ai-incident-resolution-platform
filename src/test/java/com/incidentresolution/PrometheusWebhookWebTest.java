@@ -1,0 +1,10 @@
+package com.incidentresolution;
+import com.incidentresolution.observability.PrometheusAlertController;import com.incidentresolution.alert.service.AlertService;import com.incidentresolution.common.config.SecurityConfig;import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;import org.springframework.context.annotation.Import;import org.springframework.boot.test.mock.mockito.MockBean;import org.springframework.beans.factory.annotation.Autowired;import org.springframework.test.web.servlet.MockMvc;import org.springframework.security.test.context.support.WithMockUser;import org.junit.jupiter.api.Test;import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;import static org.mockito.Mockito.*;
+@WebMvcTest(PrometheusAlertController.class) @Import(SecurityConfig.class)
+class PrometheusWebhookWebTest {
+ @Autowired MockMvc mvc;@MockBean AlertService alerts;
+ @Test @WithMockUser(roles="INGESTOR") void machineWebhookWorksWithoutBrowserCsrf()throws Exception{mvc.perform(post("/api/v1/integrations/prometheus/alerts").contentType("application/json").content("{\"alerts\":[{\"status\":\"firing\",\"labels\":{\"service\":\"demo\",\"environment\":\"dev\"},\"startsAt\":\"2025-01-01T00:00:00Z\"}]}" )).andExpect(status().isOk()).andExpect(jsonPath("$.created").value(1));verify(alerts).ingest(any(),any());}
+ @Test @WithMockUser(roles="ADMIN") void browserAccountCannotUseMachineWebhook()throws Exception{mvc.perform(post("/api/v1/integrations/prometheus/alerts").contentType("application/json").content("{}" )).andExpect(status().isForbidden());}
+ @Test @WithMockUser(roles="METRICS") void scrapeAccountCannotReadIncidents()throws Exception{mvc.perform(get("/api/v1/incidents")).andExpect(status().isForbidden());}
+ @Test @WithMockUser(roles="INGESTOR") void invalidWebhookFailsValidation()throws Exception{mvc.perform(post("/api/v1/integrations/prometheus/alerts").contentType("application/json").content("{\"alerts\":[]}" )).andExpect(status().isBadRequest());}
+}

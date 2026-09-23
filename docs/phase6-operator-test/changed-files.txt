@@ -1,0 +1,35 @@
+src/main/resources/db/migration/V8__operator_local_tests.sql
+src/main/java/com/incidentresolution/remediation/operator/OperatorIdentity.java
+src/main/java/com/incidentresolution/remediation/operator/OperatorTestRegistry.java
+src/main/java/com/incidentresolution/remediation/operator/OperatorLocalTestService.java
+src/main/java/com/incidentresolution/remediation/operator/OperatorLocalTestController.java
+src/main/java/com/incidentresolution/remediation/service/RemediationServiceImpl.java
+src/main/java/com/incidentresolution/remediation/dto/RemediationResponse.java
+src/main/java/com/incidentresolution/remediationexecution/control/RemediationPolicyEngine.java
+src/main/java/com/incidentresolution/remediationexecution/control/ControlledRemediationService.java
+src/main/java/com/incidentresolution/remediationexecution/control/ControlledExecutionWorker.java
+src/main/java/com/incidentresolution/remediationexecution/control/ControlStore.java
+src/main/java/com/incidentresolution/approval/service/ApprovalServiceImpl.java
+src/main/java/com/incidentresolution/audit/service/HistoryService.java
+src/main/java/com/incidentresolution/incident/dto/IncidentResponse.java
+src/main/java/com/incidentresolution/incident/mapper/IncidentMapper.java
+src/main/java/com/incidentresolution/analysis/service/AnalysisServiceImpl.java
+src/main/java/com/incidentresolution/knowledge/service/KnowledgeServiceImpl.java
+src/main/java/com/incidentresolution/operations/OperationsService.java
+src/test/java/com/incidentresolution/FoundationIT.java
+src/test/java/com/incidentresolution/remediationexecution/control/RemediationSafetyTest.java
+src/test/java/com/incidentresolution/remediationexecution/control/ControlledRemediationIT.java
+frontend/src/api/types.ts
+frontend/src/api/remediationControl.ts
+frontend/src/components/ControlledRemediation.tsx
+frontend/src/components/ApprovalDecision.tsx
+frontend/src/pages/Approvals.tsx
+frontend/src/pages/Audit.tsx
+frontend/src/pages/IncidentDetails.tsx
+frontend/src/test/controlledRemediation.test.tsx
+scripts/phase6-prepare-operator-test.py
+docs/phase6-operator-test/ (new evidence and report artifacts)
+docs/phase6-monitoring/baseline.json (refreshed read-only monitoring baseline)
+docs/phase6-monitoring/setup.json (restricted monitoring credential renewal report)
+.local/kubernetes/incident-remediator.token (private short-lived credential renewed; not published)
+.local/kubernetes/incident-monitor.token (private read-only monitoring credential renewed; not published)

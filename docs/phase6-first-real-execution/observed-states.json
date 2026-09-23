@@ -1,0 +1,18 @@
+[
+  {
+    "observedAt": "2026-09-18T18:22:26.844497+00:00",
+    "state": "APPROVED"
+  },
+  {
+    "observedAt": "2026-09-18T18:22:31.038789+00:00",
+    "state": "EXECUTING"
+  },
+  {
+    "observedAt": "2026-09-18T18:22:35.196030+00:00",
+    "state": "VERIFYING"
+  },
+  {
+    "observedAt": "2026-09-18T18:23:37.028831+00:00",
+    "state": "SUCCEEDED"
+  }
+]

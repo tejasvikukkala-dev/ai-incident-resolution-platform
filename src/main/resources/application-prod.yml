@@ -1,0 +1,67 @@
+# CSI mounts a required config tree; env vars can override its non-secret settings.
+spring:
+  config:
+    import: "configtree:/run/secrets/app/"
+  datasource:
+    url: ${DB_URL}
+  flyway:
+    enabled: false
+  data:
+    redis:
+      username: ${REDIS_USERNAME}
+      password: ${REDIS_PASSWORD}
+      ssl:
+        enabled: true
+  kafka:
+    admin:
+      auto-create: false
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: SCRAM-SHA-512
+      sasl.jaas.config: ${KAFKA_SASL_JAAS_CONFIG}
+      ssl.endpoint.identification.algorithm: https
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OIDC_ISSUER_URI}
+          jwk-set-uri: ${OIDC_JWK_SET_URI}
+server:
+  address: 0.0.0.0
+  forward-headers-strategy: none
+  servlet:
+    session:
+      cookie:
+        secure: true
+        http-only: true
+        same-site: strict
+app:
+  security:
+    mode: oidc
+    audience: ${OIDC_AUDIENCE}
+  events:
+    create-topics: false
+    partitions: ${KAFKA_TOPIC_PARTITIONS:3}
+    replicas: ${KAFKA_TOPIC_REPLICAS:3}
+  remediation:
+    provider: simulated
+    enabled: false
+    allowed-namespaces: []
+    allowed-deployments: []
+    allowed-services: []
+  verification:
+    provider: prometheus
+  ai:
+    base-url: ${OLLAMA_BASE_URL}
+management:
+  endpoint:
+    health:
+      show-details: never
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE_RATE:0.1}
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

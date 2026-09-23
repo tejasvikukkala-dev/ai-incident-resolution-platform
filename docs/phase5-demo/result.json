@@ -1,0 +1,11 @@
+{
+  "historicalIncidentId": "5eb39663-5c0b-442b-b85a-78df614dc8a9",
+  "incidentId": "26258dc7-b181-4256-9541-f6104fad3a45",
+  "status": "RESOLVED",
+  "verificationProvider": "prometheus",
+  "beforeErrorRatio": 0.33333333333333337,
+  "afterErrorRatio": 0.0,
+  "deploymentId": "c12d69a4-102a-43cd-bd84-42dcec85d6d9",
+  "executionMode": "DRY_RUN",
+  "recovery": "Explicit local demo mode change, not AI execution"
+}

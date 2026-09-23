@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-09-17T12:43:40.102635+00:00",
+  "currentContext": "docker-desktop",
+  "uid": "34d8085f-1cde-4a8f-aede-49433f669ff4",
+  "generation": 1,
+  "resourceVersion": "11630",
+  "rolloutRevision": "1",
+  "replicas": 1,
+  "availableReplicas": 1,
+  "readyReplicas": 1,
+  "approvalStatus": "PENDING",
+  "executionRecords": 0,
+  "remediationEnabled": false,
+  "emergencyStop": true,
+  "realExecutionEnabled": false,
+  "distributedLockKey": "remediation:workload:docker-desktop:incident-demo:demo-service",
+  "lockAcquired": false
+}

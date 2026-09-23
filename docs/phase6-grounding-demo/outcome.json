@@ -1,0 +1,14 @@
+{
+  "status": "GROUNDED_RCA_RETAINED",
+  "recommendedActions": [
+    {
+      "reason": "No actionable metric breach beyond CPU utilization. No evidence of pod instability, consumer lag, or service degradation. Kafka and pod restart data unavailable. Action not justified without further evidence.",
+      "actionType": "NO_ACTION",
+      "parameters": {}
+    }
+  ],
+  "confidence": 0.3,
+  "policyGate": "KILL_SWITCH_DISABLED",
+  "approvalCreated": false,
+  "executionPerformed": false
+}

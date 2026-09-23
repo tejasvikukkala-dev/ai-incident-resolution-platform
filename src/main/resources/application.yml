@@ -1,0 +1,174 @@
+spring:
+  profiles:
+    group:
+      local: [dev]
+  application:
+    name: incident-resolution
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      connection-timeout: 5000
+      validation-timeout: 2000
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    clean-disabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+      password: ${REDIS_PASSWORD:}
+      connect-timeout: 3s
+      timeout: 3s
+      repositories:
+        enabled: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    admin:
+      fail-fast: true
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 15000
+        request.timeout.ms: 5000
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: incident-resolution
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+      properties:
+        max.poll.interval.ms: 600000
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    template:
+      observation-enabled: true
+    listener:
+      observation-enabled: true
+      ack-mode: record
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  tracing:
+    sampling:
+      probability: ${TRACING_SAMPLE_RATE:1.0}
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:http://127.0.0.1:4318/v1/traces}
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+  observations:
+    key-values:
+      application: incident-resolution
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+      roles: ADMIN
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db,redis,kafka
+
+logging:
+  level:
+    root: INFO
+
+app:
+  remediation:
+    provider: ${REMEDIATION_PROVIDER:simulated}
+    enabled: ${REMEDIATION_ENABLED:false}
+    kubeconfig: ${REMEDIATION_KUBECONFIG:.local/kubernetes/incident-remediator.kubeconfig.json}
+    endpoint: ${REMEDIATION_KUBERNETES_ENDPOINT:https://127.0.0.1:50540}
+    allowed-namespaces: [incident-demo]
+    allowed-deployments: [demo-service]
+    allowed-services: [demo-service]
+    min-replicas: 1
+    max-replicas: 5
+    max-scale-delta: 2
+    max-attempts: 3
+    cooldown-seconds: 300
+    approval-seconds: 300
+    readiness-seconds: 60
+  observability:
+    evidence-enabled: ${OPERATIONAL_EVIDENCE_ENABLED:false}
+    deployment-lookback-minutes: ${DEPLOYMENT_LOOKBACK_MINUTES:30}
+    grafana-url: ${GRAFANA_URL:http://127.0.0.1:3000}
+  verification:
+    provider: ${VERIFICATION_PROVIDER:simulated}
+    base-url: ${PROMETHEUS_BASE_URL:http://127.0.0.1:9090}
+    bearer-token: ${PROMETHEUS_BEARER_TOKEN:}
+    window-seconds: ${VERIFICATION_WINDOW_SECONDS:30}
+    settling-seconds: ${VERIFICATION_SETTLING_SECONDS:30}
+    timeout-seconds: 2
+    max-age-seconds: 60
+    checks:
+      http-error-rate:
+        query: '${VERIFY_HTTP_QUERY:incident:http_error_ratio{service="{service}",environment="{environment}"}}'
+        threshold: ${VERIFY_HTTP_THRESHOLD:0.01}
+      latency:
+        unit: seconds
+        query: '${VERIFY_LATENCY_QUERY:incident:http_latency_p95_seconds{service="{service}",environment="{environment}"}}'
+        threshold: ${VERIFY_LATENCY_THRESHOLD:0.5}
+      pod-restarts:
+        unit: count
+        required: false
+        query: '${VERIFY_RESTARTS_QUERY:incident:pod_restarts_5m{service="{service}",environment="{environment}"}}'
+        threshold: ${VERIFY_RESTARTS_THRESHOLD:0}
+      cpu:
+        query: '${VERIFY_CPU_QUERY:incident:cpu_utilization_ratio{service="{service}",environment="{environment}"}}'
+        threshold: ${VERIFY_CPU_THRESHOLD:0.85}
+      memory:
+        query: '${VERIFY_MEMORY_QUERY:incident:memory_utilization_ratio{service="{service}",environment="{environment}"}}'
+        threshold: ${VERIFY_MEMORY_THRESHOLD:0.9}
+      kafka-lag:
+        unit: records
+        required: false
+        query: '${VERIFY_KAFKA_QUERY:incident:kafka_consumer_lag{service="{service}",environment="{environment}"}}'
+        threshold: ${VERIFY_KAFKA_THRESHOLD:1000}
+  ai:
+    provider: ${AI_PROVIDER:ollama}
+    model: ${AI_MODEL:qwen3:4b-instruct}
+    embedding-provider: ${EMBEDDING_PROVIDER:ollama}
+    embedding-model: ${EMBEDDING_MODEL:nomic-embed-text:v1.5}
+    base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+    dimensions: ${EMBEDDING_DIMENSIONS:768}
+    timeout: ${AI_TIMEOUT:PT90S}
+    attempts: ${AI_ATTEMPTS:2}
+    top-k: ${AI_TOP_K:3}
+    similarity-threshold: ${AI_SIMILARITY_THRESHOLD:0.65}
+  correlation:
+    window: PT5M
+  events:
+    poll-delay-ms: 500
+    partitions: ${KAFKA_TOPIC_PARTITIONS:1}
+    replicas: ${KAFKA_TOPIC_REPLICAS:1}
+    create-topics: ${KAFKA_CREATE_TOPICS:true}
+
+springdoc:
+  swagger-ui:
+    csrf:
+      enabled: false

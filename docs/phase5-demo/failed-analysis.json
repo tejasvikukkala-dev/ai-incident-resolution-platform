@@ -1,0 +1,293 @@
+[
+  {
+    "id": "b2d0674c-f791-4b0c-ae21-2c69c55187f8",
+    "incidentId": "984d1be6-f35f-4951-a0f0-10174cdcb3df",
+    "status": "FAILED",
+    "context": {
+      "incident": {
+        "id": "984d1be6-f35f-4951-a0f0-10174cdcb3df",
+        "title": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+        "alerts": [
+          {
+            "id": "864665f3-6b59-4381-bb4e-7c7430115d39",
+            "pod": null,
+            "host": null,
+            "source": "prometheus",
+            "message": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+            "dedupKey": "41e42728cea68528670310be0adad4a7cb2b4e94d54f289a24b39a34fe72cb57",
+            "severity": "WARNING",
+            "createdAt": "2026-09-15T19:24:11.078364Z",
+            "serviceId": "bbe4ede6-a029-4102-9d96-bd11356f2f2a",
+            "detectedAt": "2026-09-15T19:24:09.082Z",
+            "externalId": "ec0a3d6885913650ba062db87366cf925527bd8286dcc3ffbe2f2d40c038fd09",
+            "metricName": null,
+            "environment": "dev",
+            "metricValue": null
+          }
+        ],
+        "status": "AI_ANALYZING",
+        "service": {
+          "id": "bbe4ede6-a029-4102-9d96-bd11356f2f2a",
+          "name": "incident-demo"
+        },
+        "severity": "MEDIUM",
+        "timeline": [
+          {
+            "id": "a8d8c98e-43e2-4798-a082-dc0bf5bda680",
+            "payload": {
+              "actor": "system:correlation",
+              "detail": {
+                "alertId": "864665f3-6b59-4381-bb4e-7c7430115d39"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": "OPEN",
+            "createdAt": "2026-09-15T19:24:11.98446Z",
+            "entryType": "incident.created",
+            "previousState": null
+          },
+          {
+            "id": "5c514283-9e69-48d6-9c7f-28311e0666c5",
+            "payload": {
+              "actor": "system:correlation",
+              "detail": {
+                "alertId": "864665f3-6b59-4381-bb4e-7c7430115d39"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": null,
+            "createdAt": "2026-09-15T19:24:12.008216Z",
+            "entryType": "alert.attached",
+            "previousState": null
+          },
+          {
+            "id": "49ad734a-7907-49d1-a9f6-27a857e1f3c0",
+            "payload": {
+              "actor": "devadmin",
+              "detail": {
+                "reason": "AI analysis requested"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": "AI_ANALYZING",
+            "createdAt": "2026-09-15T19:24:14.389938Z",
+            "entryType": "status.changed",
+            "previousState": "OPEN"
+          },
+          {
+            "id": "0a73706d-ea67-49d2-bd77-eb67ce073c7b",
+            "payload": {
+              "actor": "devadmin",
+              "detail": {
+                "provider": "ollama"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": null,
+            "createdAt": "2026-09-15T19:24:14.398263Z",
+            "entryType": "analysis.requested",
+            "previousState": null
+          },
+          {
+            "id": "36afdcf3-bdc0-4eea-8911-532e155ebebd",
+            "payload": {
+              "actor": "system:ai-analysis",
+              "detail": {
+                "reason": "AI analysis failed; incident evidence retained"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": "FAILED",
+            "createdAt": "2026-09-15T19:25:22.047513Z",
+            "entryType": "status.changed",
+            "previousState": "AI_ANALYZING"
+          },
+          {
+            "id": "b048ee87-9b10-484a-bfcf-0f2a7c7f1423",
+            "payload": {
+              "actor": "system:ai-analysis",
+              "detail": {
+                "error": "AI_ANALYSIS_FAILED",
+                "jobId": "ea8f20a0-5131-4e9a-8bc1-8d0a7cd1c080"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": null,
+            "createdAt": "2026-09-15T19:25:22.057884Z",
+            "entryType": "analysis.failed",
+            "previousState": null
+          },
+          {
+            "id": "2fa2375b-2c7c-446b-913c-19df49e86e42",
+            "payload": {
+              "actor": "devadmin",
+              "detail": {
+                "reason": "Manual status change"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": "INVESTIGATING",
+            "createdAt": "2026-09-15T19:47:51.095933Z",
+            "entryType": "status.changed",
+            "previousState": "FAILED"
+          },
+          {
+            "id": "d606aad5-01a2-407a-bf2b-bd63919c4bda",
+            "payload": {
+              "actor": "devadmin",
+              "detail": {
+                "reason": "AI analysis requested"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": "AI_ANALYZING",
+            "createdAt": "2026-09-15T15:48:07.865752-04:00",
+            "entryType": "status.changed",
+            "previousState": "INVESTIGATING"
+          },
+          {
+            "id": "a3ad8a9f-07b3-4859-927f-615a10d972dc",
+            "payload": {
+              "actor": "devadmin",
+              "detail": {
+                "provider": "ollama"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": null,
+            "createdAt": "2026-09-15T15:48:07.877068-04:00",
+            "entryType": "analysis.requested",
+            "previousState": null
+          }
+        ],
+        "detectedAt": "2026-09-15T19:24:09.082Z",
+        "resolvedAt": null,
+        "description": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+        "environment": "dev",
+        "assignedTeam": null,
+        "assignedUserId": null,
+        "correlationKey": "8e2154d7da1542019426a549d543206ca3119d88bc27be4125186a115d42e206",
+        "incidentNumber": "INC-B6413869-938F-4815-A03F-F4427AE14D80"
+      },
+      "capturedAt": "2026-09-15T15:48:07.877804-04:00",
+      "schemaVersion": 1
+    },
+    "report": null,
+    "diagnostics": {
+      "cause": "AI_INVALID_RESPONSE: check provider connectivity/model or retry analysis",
+      "error": "AI_ANALYSIS_FAILED",
+      "recovery": "Check Ollama/model, move incident to INVESTIGATING, and request analysis again",
+      "retryable": true
+    }
+  },
+  {
+    "id": "ea8f20a0-5131-4e9a-8bc1-8d0a7cd1c080",
+    "incidentId": "984d1be6-f35f-4951-a0f0-10174cdcb3df",
+    "status": "FAILED",
+    "context": {
+      "incident": {
+        "id": "984d1be6-f35f-4951-a0f0-10174cdcb3df",
+        "title": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+        "alerts": [
+          {
+            "id": "864665f3-6b59-4381-bb4e-7c7430115d39",
+            "pod": null,
+            "host": null,
+            "source": "prometheus",
+            "message": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+            "dedupKey": "41e42728cea68528670310be0adad4a7cb2b4e94d54f289a24b39a34fe72cb57",
+            "severity": "WARNING",
+            "createdAt": "2026-09-15T19:24:11.078364Z",
+            "serviceId": "bbe4ede6-a029-4102-9d96-bd11356f2f2a",
+            "detectedAt": "2026-09-15T19:24:09.082Z",
+            "externalId": "ec0a3d6885913650ba062db87366cf925527bd8286dcc3ffbe2f2d40c038fd09",
+            "metricName": null,
+            "environment": "dev",
+            "metricValue": null
+          }
+        ],
+        "status": "AI_ANALYZING",
+        "service": {
+          "id": "bbe4ede6-a029-4102-9d96-bd11356f2f2a",
+          "name": "incident-demo"
+        },
+        "severity": "MEDIUM",
+        "timeline": [
+          {
+            "id": "a8d8c98e-43e2-4798-a082-dc0bf5bda680",
+            "payload": {
+              "actor": "system:correlation",
+              "detail": {
+                "alertId": "864665f3-6b59-4381-bb4e-7c7430115d39"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": "OPEN",
+            "createdAt": "2026-09-15T19:24:11.98446Z",
+            "entryType": "incident.created",
+            "previousState": null
+          },
+          {
+            "id": "5c514283-9e69-48d6-9c7f-28311e0666c5",
+            "payload": {
+              "actor": "system:correlation",
+              "detail": {
+                "alertId": "864665f3-6b59-4381-bb4e-7c7430115d39"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": null,
+            "createdAt": "2026-09-15T19:24:12.008216Z",
+            "entryType": "alert.attached",
+            "previousState": null
+          },
+          {
+            "id": "49ad734a-7907-49d1-a9f6-27a857e1f3c0",
+            "payload": {
+              "actor": "devadmin",
+              "detail": {
+                "reason": "AI analysis requested"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": "AI_ANALYZING",
+            "createdAt": "2026-09-15T15:24:14.389938-04:00",
+            "entryType": "status.changed",
+            "previousState": "OPEN"
+          },
+          {
+            "id": "0a73706d-ea67-49d2-bd77-eb67ce073c7b",
+            "payload": {
+              "actor": "devadmin",
+              "detail": {
+                "provider": "ollama"
+              },
+              "correlationId": "984d1be6-f35f-4951-a0f0-10174cdcb3df"
+            },
+            "newState": null,
+            "createdAt": "2026-09-15T15:24:14.398263-04:00",
+            "entryType": "analysis.requested",
+            "previousState": null
+          }
+        ],
+        "detectedAt": "2026-09-15T19:24:09.082Z",
+        "resolvedAt": null,
+        "description": "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence.",
+        "environment": "dev",
+        "assignedTeam": null,
+        "assignedUserId": null,
+        "correlationKey": "8e2154d7da1542019426a549d543206ca3119d88bc27be4125186a115d42e206",
+        "incidentNumber": "INC-B6413869-938F-4815-A03F-F4427AE14D80"
+      },
+      "capturedAt": "2026-09-15T15:24:14.402646-04:00",
+      "schemaVersion": 1
+    },
+    "report": null,
+    "diagnostics": {
+      "cause": "AI_INVALID_RESPONSE: check provider connectivity/model or retry analysis",
+      "error": "AI_ANALYSIS_FAILED",
+      "recovery": "Check Ollama/model, move incident to INVESTIGATING, and request analysis again",
+      "retryable": true
+    }
+  }
+]

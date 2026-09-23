@@ -1,0 +1,830 @@
+{
+  "id": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+  "incidentNumber": "LOCAL-TEST-90ab0fce-931b-43d8-9896-42777b74ad52",
+  "title": "OPERATOR_INITIATED_LOCAL_TEST: demo-service scale 1 to 2",
+  "description": "Explicit OPERATOR_INITIATED_LOCAL_TEST requested by the operator to validate the restricted local Kubernetes execution subsystem on a healthy workload. This is not an AI recommendation, does not claim a capacity fault, and does not modify the prior NO_ACTION / 0.30 / DENY RCA. Prepare SCALE_DEPLOYMENT from 1 to 2 only; retain all safeguards, disabled remediation, and pending human approval.",
+  "severity": "LOW",
+  "status": "RESOLVED",
+  "service": {
+    "id": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+    "name": "demo-service"
+  },
+  "environment": "local",
+  "detectedAt": "2026-09-17T18:46:23.97992Z",
+  "resolvedAt": "2026-09-18T18:23:35.873351Z",
+  "assignedUserId": null,
+  "assignedTeam": null,
+  "correlationKey": "operator-local-test:92cd6c68-a8ec-4eb1-bbc4-480151014dd2",
+  "alerts": [],
+  "timeline": [
+    {
+      "id": "ee9d2e03-c8d9-4dac-b9b7-ad3c1092c54e",
+      "entryType": "operator.local_test.created",
+      "previousState": null,
+      "newState": "AWAITING_APPROVAL",
+      "createdAt": "2026-09-17T18:46:24.016152Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "reason": "Explicit OPERATOR_INITIATED_LOCAL_TEST requested by the operator to validate the restricted local Kubernetes execution subsystem on a healthy workload. This is not an AI recommendation, does not claim a capacity fault, and does not modify the prior NO_ACTION / 0.30 / DENY RCA. Prepare SCALE_DEPLOYMENT from 1 to 2 only; retain all safeguards, disabled remediation, and pending human approval.",
+          "source": "OPERATOR_INITIATED_LOCAL_TEST",
+          "requestId": "92cd6c68-a8ec-4eb1-bbc4-480151014dd2"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "826294b1-0f4f-4d40-a2cf-2c9a30ca50ff",
+      "entryType": "remediation.control.policy_checked",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T18:46:27.051399Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "policy": {
+            "source": "OPERATOR_INITIATED_LOCAL_TEST",
+            "reasons": [
+              "KILL_SWITCH_DISABLED"
+            ],
+            "decision": "DENY"
+          }
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "77c3869c-bfba-4ce9-8746-76c81060959a",
+      "entryType": "remediation.control.awaiting_approval",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T18:46:27.060046Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "bindingHash": "3d04118fb4fdc07949150bac556353d72ed75e81b2e39ef4a948a39c0ac590e9"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "20216dc7-2ae4-4012-b66e-06cdd688ca18",
+      "entryType": "remediation.proposed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T18:46:27.083281Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "planId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "603c0555-6eff-4a25-a699-68c8f31378b1",
+      "entryType": "approval.requested",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T18:46:27.08652Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "ad1099f5-7452-435c-9d7f-a4b5705976b7",
+      "entryType": "approval.renewed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:11:40.474555Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "comments": "Explicit human request to renew the expired approval for the unchanged OPERATOR_INITIATED_LOCAL_TEST plan f5dcf9ee-774c-4690-b783-bb4e55dd1792. Bound target docker-desktop incident-demo/demo-service SCALE_DEPLOYMENT 1 to 2, unchanged revision, parameters, idempotency key and rollback to 1. Approval only: REMEDIATION_ENABLED remains false; no dispatch or execution is authorized by this operation.",
+          "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+          "planVersion": 1
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "7579ba92-5868-4d5b-bdc9-33cee469dcc8",
+      "entryType": "remediation.control.approved",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:12:31.631119Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+          "bindingHash": "fc8726a77b3fb5e3476a486f779c7f8d441c68fa39464242391d51cf4d192bf6"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "15b2e661-baa3-44ca-b1fe-7b1b003e5fc0",
+      "entryType": "remediation.approved",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:12:31.681769Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "planId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+          "comments": "Human approval by the authenticated operator for this exact immutable OPERATOR_INITIATED_LOCAL_TEST, plan f5dcf9ee-774c-4690-b783-bb4e55dd1792 version 1. SCALE_DEPLOYMENT incident-demo/demo-service from 1 to 2 on docker-desktop using incident-remediator, current bound deployment generation, unchanged parameters/idempotency and rollback to 1 with Prometheus verification. This records consent only. Do not dispatch or enable execution.",
+          "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "2111adff-1b4b-4bac-a738-0d281d9ee78c",
+      "entryType": "remediation.control.awaiting_approval",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:21:34.382367Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "reason": "EXPLICIT_APPROVAL_RENEWAL"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "04140b10-f331-4504-b0f9-9343bb00351b",
+      "entryType": "approval.renewed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:21:34.408222Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "comments": "Explicit human request to renew the expired approval for the unchanged OPERATOR_INITIATED_LOCAL_TEST plan f5dcf9ee-774c-4690-b783-bb4e55dd1792. Bound target docker-desktop incident-demo/demo-service SCALE_DEPLOYMENT 1 to 2, unchanged revision, parameters, idempotency key and rollback to 1. Approval only: REMEDIATION_ENABLED remains false; no dispatch or execution is authorized by this operation.",
+          "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+          "planVersion": 1
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "cf06f858-903c-4720-bfdb-f1a26068ce8f",
+      "entryType": "remediation.control.approved",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:21:35.655157Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+          "bindingHash": "09900a4cc869c6756cd4267c40ca4249f6045eb0a94af182f813f32bee0fb5eb"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "7ed17afc-33b8-4638-9cd0-78a2e0ba49de",
+      "entryType": "remediation.approved",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:21:35.667726Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "planId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+          "comments": "Human approval by the authenticated operator for this exact immutable OPERATOR_INITIATED_LOCAL_TEST, plan f5dcf9ee-774c-4690-b783-bb4e55dd1792 version 1. SCALE_DEPLOYMENT incident-demo/demo-service from 1 to 2 on docker-desktop using incident-remediator, current bound deployment generation, unchanged parameters/idempotency and rollback to 1 with Prometheus verification. This records consent only. Do not dispatch or enable execution.",
+          "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "18905e8f-4dab-4dbe-a476-fc16b1bba2dd",
+      "entryType": "remediation.dispatch.requested",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:22:26.660198Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "comments": "Explicit final human authorization: one OPERATOR_INITIATED_LOCAL_TEST only, docker-desktop incident-demo/demo-service SCALE_DEPLOYMENT 1 to 2 through restricted incident-remediator. Mandatory 30s settling plus 30s Prometheus verification. If failed/insufficient restore captured 1 replica through approved provider rollback. No second remediation.",
+          "controlId": "e979ab95-61cb-4ec7-b5f6-0afa096b9c36"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "83091e26-547e-4066-a48a-e7c7a628a262",
+      "entryType": "remediation.control.executing",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:22:28.737291Z",
+      "payload": {
+        "actor": "system:controlled-remediation",
+        "detail": {
+          "command": {
+            "pod": null,
+            "action": "SCALE_DEPLOYMENT",
+            "replicas": 2,
+            "namespace": "incident-demo",
+            "deployment": "demo-service"
+          },
+          "snapshot": {
+            "uid": "34d8085f-1cde-4a8f-aede-49433f669ff4",
+            "pods": [
+              {
+                "uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+                "name": "demo-service-58d4d9b6db-tksjr",
+                "ready": true,
+                "replicaSet": "demo-service-58d4d9b6db",
+                "replicaSetUid": "91950e88-0e8e-42b3-973b-15415d6d52cd"
+              }
+            ],
+            "context": "docker-desktop",
+            "endpoint": "https://127.0.0.1:50540",
+            "identity": "system:serviceaccount:incident-demo:incident-remediator",
+            "replicas": 1,
+            "namespace": "incident-demo",
+            "capturedAt": "2026-09-18T18:22:27.840138Z",
+            "deployment": "demo-service",
+            "generation": 1,
+            "resourceVersion": "11630",
+            "availableReplicas": 1
+          },
+          "idempotencyKey": "7f1ae982-18a0-4a37-a4e2-3b0585af7e51"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "331a8474-6503-4501-949d-06f94497bc19",
+      "entryType": "status.changed",
+      "previousState": "AWAITING_APPROVAL",
+      "newState": "REMEDIATING",
+      "createdAt": "2026-09-18T18:22:28.816665Z",
+      "payload": {
+        "actor": "system:controlled-remediation",
+        "detail": {
+          "reason": "Human-approved restricted Kubernetes operation"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "cc77be5d-ee32-49f2-86d1-1e23083d5a2e",
+      "entryType": "remediation.control.verifying",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:22:34.594281Z",
+      "payload": {
+        "actor": "system:controlled-remediation",
+        "detail": {
+          "kubernetesResult": {
+            "uid": "34d8085f-1cde-4a8f-aede-49433f669ff4",
+            "pods": [
+              {
+                "uid": "4e9797cc-a7fb-405d-a782-01d51186dcc8",
+                "name": "demo-service-58d4d9b6db-654v8",
+                "ready": true,
+                "replicaSet": "demo-service-58d4d9b6db",
+                "replicaSetUid": "91950e88-0e8e-42b3-973b-15415d6d52cd"
+              },
+              {
+                "uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+                "name": "demo-service-58d4d9b6db-tksjr",
+                "ready": true,
+                "replicaSet": "demo-service-58d4d9b6db",
+                "replicaSetUid": "91950e88-0e8e-42b3-973b-15415d6d52cd"
+              }
+            ],
+            "context": "docker-desktop",
+            "endpoint": "https://127.0.0.1:50540",
+            "identity": "system:serviceaccount:incident-demo:incident-remediator",
+            "replicas": 2,
+            "namespace": "incident-demo",
+            "capturedAt": "2026-09-18T18:22:34.549152Z",
+            "deployment": "demo-service",
+            "generation": 2,
+            "resourceVersion": "67851",
+            "availableReplicas": 2
+          }
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "b695e363-9e0b-417f-b03b-e7e2b88a94ad",
+      "entryType": "status.changed",
+      "previousState": "REMEDIATING",
+      "newState": "VERIFYING",
+      "createdAt": "2026-09-18T18:22:34.662748Z",
+      "payload": {
+        "actor": "system:controlled-remediation",
+        "detail": {
+          "reason": "Kubernetes readiness passed; waiting for monitoring window"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "0fe48980-3599-48c7-add6-96746ffb3044",
+      "entryType": "verification.completed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:23:35.823864Z",
+      "payload": {
+        "actor": "system:controlled-remediation",
+        "detail": {
+          "checks": [
+            {
+              "unit": "ratio",
+              "after": {
+                "unit": "ratio",
+                "value": 0.0,
+                "metric": "http-error-rate",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.01,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.790911Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "ratio",
+                "value": 0.0,
+                "metric": "http-error-rate",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.01,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.771643Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "http-error-rate",
+              "status": "PASSED",
+              "required": true,
+              "threshold": 0.01,
+              "afterValue": 0.0,
+              "beforeValue": 0.0
+            },
+            {
+              "unit": "seconds",
+              "after": {
+                "unit": "seconds",
+                "value": 0.0475,
+                "metric": "latency",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.5,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.792332Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "seconds",
+                "value": 0.0475,
+                "metric": "latency",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.5,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.778268Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "latency",
+              "status": "PASSED",
+              "required": true,
+              "threshold": 0.5,
+              "afterValue": 0.0475,
+              "beforeValue": 0.0475
+            },
+            {
+              "unit": "count",
+              "after": {
+                "unit": "count",
+                "value": null,
+                "metric": "pod-restarts",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 0.0,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.793973Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "count",
+                "value": null,
+                "metric": "pod-restarts",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 0.0,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.781650Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "pod-restarts",
+              "status": "INSUFFICIENT_DATA",
+              "required": false,
+              "threshold": 0.0,
+              "afterValue": null,
+              "beforeValue": null
+            },
+            {
+              "unit": "ratio",
+              "after": {
+                "unit": "ratio",
+                "value": 0.04416691107852287,
+                "metric": "cpu",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 14,
+                "threshold": 0.85,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.798371Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "ratio",
+                "value": 0.03610159322712604,
+                "metric": "cpu",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.85,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.783550Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "cpu",
+              "status": "PASSED",
+              "required": true,
+              "threshold": 0.85,
+              "afterValue": 0.04416691107852287,
+              "beforeValue": 0.03610159322712604
+            },
+            {
+              "unit": "ratio",
+              "after": {
+                "unit": "ratio",
+                "value": 0.180206298828125,
+                "metric": "memory",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 14,
+                "threshold": 0.9,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.801389Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "ratio",
+                "value": 0.168182373046875,
+                "metric": "memory",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.9,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.787752Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "memory",
+              "status": "PASSED",
+              "required": true,
+              "threshold": 0.9,
+              "afterValue": 0.180206298828125,
+              "beforeValue": 0.168182373046875
+            },
+            {
+              "unit": "records",
+              "after": {
+                "unit": "records",
+                "value": null,
+                "metric": "kafka-lag",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 1000.0,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.802968Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "records",
+                "value": null,
+                "metric": "kafka-lag",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 1000.0,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.789594Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "kafka-lag",
+              "status": "INSUFFICIENT_DATA",
+              "required": false,
+              "threshold": 1000.0,
+              "afterValue": null,
+              "beforeValue": null
+            }
+          ],
+          "message": "Every required metric must cover both windows and stay within its threshold after recovery",
+          "decision": "PASSED",
+          "provider": "prometheus",
+          "simulated": false,
+          "executionId": "28792470-11b6-44cf-8de2-6b518efb3520"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "cb68d8a8-3bc8-4e52-a691-9e837eb55d7e",
+      "entryType": "remediation.control.succeeded",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-18T18:23:35.858167Z",
+      "payload": {
+        "actor": "system:controlled-remediation",
+        "detail": {
+          "checks": [
+            {
+              "unit": "ratio",
+              "after": {
+                "unit": "ratio",
+                "value": 0.0,
+                "metric": "http-error-rate",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.01,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.790911Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "ratio",
+                "value": 0.0,
+                "metric": "http-error-rate",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.01,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.771643Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "http-error-rate",
+              "status": "PASSED",
+              "required": true,
+              "threshold": 0.01,
+              "afterValue": 0.0,
+              "beforeValue": 0.0
+            },
+            {
+              "unit": "seconds",
+              "after": {
+                "unit": "seconds",
+                "value": 0.0475,
+                "metric": "latency",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.5,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.792332Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "seconds",
+                "value": 0.0475,
+                "metric": "latency",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.5,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.778268Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "latency",
+              "status": "PASSED",
+              "required": true,
+              "threshold": 0.5,
+              "afterValue": 0.0475,
+              "beforeValue": 0.0475
+            },
+            {
+              "unit": "count",
+              "after": {
+                "unit": "count",
+                "value": null,
+                "metric": "pod-restarts",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 0.0,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.793973Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "count",
+                "value": null,
+                "metric": "pod-restarts",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 0.0,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.781650Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "pod-restarts",
+              "status": "INSUFFICIENT_DATA",
+              "required": false,
+              "threshold": 0.0,
+              "afterValue": null,
+              "beforeValue": null
+            },
+            {
+              "unit": "ratio",
+              "after": {
+                "unit": "ratio",
+                "value": 0.04416691107852287,
+                "metric": "cpu",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 14,
+                "threshold": 0.85,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.798371Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "ratio",
+                "value": 0.03610159322712604,
+                "metric": "cpu",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.85,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.783550Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "cpu",
+              "status": "PASSED",
+              "required": true,
+              "threshold": 0.85,
+              "afterValue": 0.04416691107852287,
+              "beforeValue": 0.03610159322712604
+            },
+            {
+              "unit": "ratio",
+              "after": {
+                "unit": "ratio",
+                "value": 0.180206298828125,
+                "metric": "memory",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 14,
+                "threshold": 0.9,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.801389Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "ratio",
+                "value": 0.168182373046875,
+                "metric": "memory",
+                "source": "prometheus",
+                "status": "HEALTHY",
+                "samples": 7,
+                "threshold": 0.9,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.787752Z",
+                "explanation": "Maximum value across every series/sample in the window",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "memory",
+              "status": "PASSED",
+              "required": true,
+              "threshold": 0.9,
+              "afterValue": 0.180206298828125,
+              "beforeValue": 0.168182373046875
+            },
+            {
+              "unit": "records",
+              "after": {
+                "unit": "records",
+                "value": null,
+                "metric": "kafka-lag",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 1000.0,
+                "windowEnd": "2026-09-18T18:23:34.597653Z",
+                "observedAt": "2026-09-18T18:23:35.802968Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-18T18:23:04.597653Z"
+              },
+              "before": {
+                "unit": "records",
+                "value": null,
+                "metric": "kafka-lag",
+                "source": "prometheus",
+                "status": "INSUFFICIENT_DATA",
+                "samples": 0,
+                "threshold": 1000.0,
+                "windowEnd": "2026-09-18T18:22:28.745041Z",
+                "observedAt": "2026-09-18T18:23:35.789594Z",
+                "explanation": "No valid range evidence",
+                "windowStart": "2026-09-18T18:21:58.745041Z"
+              },
+              "metric": "kafka-lag",
+              "status": "INSUFFICIENT_DATA",
+              "required": false,
+              "threshold": 1000.0,
+              "afterValue": null,
+              "beforeValue": null
+            }
+          ],
+          "message": "Every required metric must cover both windows and stay within its threshold after recovery",
+          "decision": "PASSED",
+          "provider": "prometheus",
+          "simulated": false,
+          "executionId": "28792470-11b6-44cf-8de2-6b518efb3520"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    },
+    {
+      "id": "42ca4ce8-3b2e-4965-86c6-c408c69630d1",
+      "entryType": "status.changed",
+      "previousState": "VERIFYING",
+      "newState": "RESOLVED",
+      "createdAt": "2026-09-18T18:23:35.873735Z",
+      "payload": {
+        "actor": "system:controlled-remediation",
+        "detail": {
+          "reason": "Real monitoring verification passed"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7"
+      }
+    }
+  ],
+  "source": "OPERATOR_INITIATED_LOCAL_TEST"
+}

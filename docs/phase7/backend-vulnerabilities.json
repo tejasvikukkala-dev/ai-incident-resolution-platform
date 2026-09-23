@@ -1,0 +1,192 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2026-09-23T17:21:40.126294551Z",
+  "ArtifactName": "incident-backend:phase7",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "ubuntu",
+      "Name": "24.04"
+    },
+    "ImageID": "sha256:f69bfbe9015cd86ab74d1c26dd5809cd41949e37642f8a3e4d5c33c3369bf48b",
+    "DiffIDs": [
+      "sha256:8edaba05454265cd17270d38ec146446c640d1d25637413c3da64a3eff296c36",
+      "sha256:9a1eeedcb3d453e48f4307879e2869e6707fabb615c67ea003419e707e651d82",
+      "sha256:fca41ac794125265e0262a124e937da96d47a39dfd4a69faf524e3d478aa554b",
+      "sha256:e32036c6b250cd70e9f3e74d2e3d6c61eabb52057b7236b7f6d13329b5800e29",
+      "sha256:fbaf58474fbf10c75e34a518e5d1e4e642b5a33169b4ad72bdeb92c77ca8ef2f",
+      "sha256:9319539e43793c8fdf46ab91ac7613c4b83c2ed624bf931566bc54749599c4c2",
+      "sha256:9985ef86acfb5bcfafcef55deb7a609ad9a419d4f6fc3295a27a6c987065905f",
+      "sha256:ca4ae5c5cac335c165fe1468a34663dbd1608908281393bc51b717a00aa3b11b"
+    ],
+    "RepoTags": [
+      "incident-backend:phase7"
+    ],
+    "RepoDigests": [
+      "incident-backend@sha256:f69bfbe9015cd86ab74d1c26dd5809cd41949e37642f8a3e4d5c33c3369bf48b"
+    ],
+    "ImageConfig": {
+      "architecture": "arm64",
+      "created": "2026-09-23T17:20:26.650551128Z",
+      "history": [
+        {
+          "created": "2026-09-11T11:53:33Z",
+          "created_by": "/bin/sh -c #(nop)  ARG RELEASE",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-11T11:53:33Z",
+          "created_by": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-11T11:53:33Z",
+          "created_by": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-11T11:53:37Z",
+          "created_by": "/bin/sh -c #(nop) ADD file:ff1ce8d2ee022926eb353ff9248358531fbe1661ef12d8784e68fbc52738ed34 in / "
+        },
+        {
+          "created": "2026-09-11T11:53:37Z",
+          "created_by": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-16T03:16:58Z",
+          "created_by": "ENV JAVA_HOME=/opt/java/openjdk",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-16T03:16:58Z",
+          "created_by": "ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-16T03:16:58Z",
+          "created_by": "ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-16T03:16:58Z",
+          "created_by": "RUN /bin/sh -c set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo \"en_US.UTF-8 UTF-8\" \u003e\u003e /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-09-16T03:16:58Z",
+          "created_by": "ENV JAVA_VERSION=jdk-17.0.20+8",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-16T03:17:01Z",
+          "created_by": "RUN /bin/sh -c set -eux;     ARCH=\"$(dpkg --print-architecture)\";     case \"${ARCH}\" in        amd64)          ESUM='ef491a51a46ef90cc47fbc4abb219fde32483ff91be5ec66ddc896df43524b27';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20%2B8/OpenJDK17U-jre_x64_linux_hotspot_17.0.20_8.tar.gz';          ;;        arm64)          ESUM='9d14a95e07c44bc48666625162baf40db9da4dcb192bfc3e43047790693061a2';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20%2B8/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.20_8.tar.gz';          ;;        armhf)          ESUM='b3b1c5aa21111d9000a855008b0f08ca3f7cdd4d9ba99e2b9f0750eb82e261e5';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20%2B8/OpenJDK17U-jre_arm_linux_hotspot_17.0.20_8.tar.gz';          ;;        ppc64el)          ESUM='cb3d0280a1be22db89ec81058471a8c694ea35b33d4bfc23d52c55f6be2a34f7';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20%2B8/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.20_8.tar.gz';          ;;        riscv64)          ESUM='9c018e609c1f851018f053bb634e14473e8c0b6532aae400a105aa4d52c84d42';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20%2B8/OpenJDK17U-jre_riscv64_linux_hotspot_17.0.20_8.tar.gz';          ;;        s390x)          ESUM='6effd0a45b0ea7ee9fccc861e7bd4dcb92a6096e7cea3ed22484231c1be82736';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20%2B8/OpenJDK17U-jre_s390x_linux_hotspot_17.0.20_8.tar.gz';          ;;        *)          echo \"Unsupported arch: ${ARCH}\";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME=\"$(mktemp -d)\";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf \"${GNUPGHOME}\" /tmp/openjdk.tar.gz.sig;     echo \"${ESUM} */tmp/openjdk.tar.gz\" | sha256sum -c -;     mkdir -p \"$JAVA_HOME\";     tar --extract         --file /tmp/openjdk.tar.gz         --directory \"$JAVA_HOME\"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find \"$JAVA_HOME/lib\" -name '*.so' -exec dirname '{}' ';' | sort -u \u003e /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-09-16T03:17:01Z",
+          "created_by": "RUN /bin/sh -c set -eux;     echo \"Verifying install ...\";     echo \"java --version\"; java --version;     echo \"Complete.\" # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-09-16T03:17:01Z",
+          "created_by": "COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-09-16T03:17:01Z",
+          "created_by": "ENTRYPOINT [\"/__cacert_entrypoint.sh\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-23T17:03:15Z",
+          "created_by": "RUN /bin/sh -c groupadd --gid 65532 app \u0026\u0026 useradd --uid 65532 --gid app --no-create-home --shell /usr/sbin/nologin app # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-09-23T17:03:15Z",
+          "created_by": "WORKDIR /app",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-09-23T17:20:26Z",
+          "created_by": "COPY --chown=65532:65532 /workspace/target/incident-resolution-0.1.0-SNAPSHOT.jar /app/application.jar # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-09-23T17:20:26Z",
+          "created_by": "USER 65532:65532",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-23T17:20:26Z",
+          "created_by": "EXPOSE [8080/tcp]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-09-23T17:20:26Z",
+          "created_by": "ENTRYPOINT [\"java\" \"-XX:MaxRAMPercentage=70\" \"-jar\" \"/app/application.jar\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:8edaba05454265cd17270d38ec146446c640d1d25637413c3da64a3eff296c36",
+          "sha256:9a1eeedcb3d453e48f4307879e2869e6707fabb615c67ea003419e707e651d82",
+          "sha256:fca41ac794125265e0262a124e937da96d47a39dfd4a69faf524e3d478aa554b",
+          "sha256:e32036c6b250cd70e9f3e74d2e3d6c61eabb52057b7236b7f6d13329b5800e29",
+          "sha256:fbaf58474fbf10c75e34a518e5d1e4e642b5a33169b4ad72bdeb92c77ca8ef2f",
+          "sha256:9319539e43793c8fdf46ab91ac7613c4b83c2ed624bf931566bc54749599c4c2",
+          "sha256:9985ef86acfb5bcfafcef55deb7a609ad9a419d4f6fc3295a27a6c987065905f",
+          "sha256:ca4ae5c5cac335c165fe1468a34663dbd1608908281393bc51b717a00aa3b11b"
+        ]
+      },
+      "config": {
+        "Entrypoint": [
+          "java",
+          "-XX:MaxRAMPercentage=70",
+          "-jar",
+          "/app/application.jar"
+        ],
+        "Env": [
+          "PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "JAVA_HOME=/opt/java/openjdk",
+          "LANG=en_US.UTF-8",
+          "LANGUAGE=en_US:en",
+          "LC_ALL=en_US.UTF-8",
+          "JAVA_VERSION=jdk-17.0.20+8"
+        ],
+        "Labels": {
+          "org.opencontainers.image.version": "24.04"
+        },
+        "User": "65532:65532",
+        "WorkingDir": "/app",
+        "ExposedPorts": {
+          "8080": {}
+        }
+      }
+    }
+  },
+  "Results": [
+    {
+      "Target": "incident-backend:phase7 (ubuntu 24.04)",
+      "Class": "os-pkgs",
+      "Type": "ubuntu"
+    },
+    {
+      "Target": "Java",
+      "Class": "lang-pkgs",
+      "Type": "jar"
+    }
+  ]
+}

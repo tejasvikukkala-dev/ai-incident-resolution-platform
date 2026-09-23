@@ -1,0 +1,2786 @@
+[
+  {
+    "at": "2026-09-17T15:17:36.829481+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658256.834,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658256.835,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658256.837,
+            "0.03739395959730766"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658256.838,
+            "0.170013427734375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658256.84,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:17:46.844899+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658266.846,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658266.848,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658266.85,
+            "0.04725861724115138"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658266.852,
+            "0.1702880859375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658266.854,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:17:56.860974+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658276.863,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658276.865,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658276.866,
+            "0.20290632708847522"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658276.868,
+            "0.170013427734375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658276.869,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:18:06.873996+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658286.874,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658286.876,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658286.879,
+            "0.2860554666666606"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658286.88,
+            "0.170806884765625"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658286.882,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:18:16.887151+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658296.888,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658296.89,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658296.893,
+            "0.28153210214013724"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658296.894,
+            "0.170013427734375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658296.896,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:18:26.905564+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658306.906,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658306.908,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658306.909,
+            "0.3867045333333408"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658306.91,
+            "0.171051025390625"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658306.911,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:18:36.913975+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658316.914,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658316.917,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658316.918,
+            "0.44137119999999563"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658316.92,
+            "0.170013427734375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658316.921,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:18:46.923872+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658326.924,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658326.926,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658326.927,
+            "0.42240959999999933"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658326.929,
+            "0.170013427734375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658326.93,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:18:56.938793+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658336.939,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658336.941,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658336.943,
+            "0.7175978666666651"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658336.945,
+            "0.170196533203125"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658336.947,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:19:06.950925+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658346.951,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658346.953,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658346.955,
+            "0.8272885333333306"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658346.956,
+            "0.170135498046875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658346.957,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:19:16.962738+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658356.962,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658356.964,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658356.966,
+            "0.8374142276151681"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658356.967,
+            "0.17059326171875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658356.969,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:19:26.976623+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658366.975,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658366.977,
+            "0.04752006759611322"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658366.978,
+            "0.8429901333333191"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658366.98,
+            "0.170166015625"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658366.982,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:19:36.989793+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658376.991,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658376.993,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658376.994,
+            "0.8202312000000044"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658376.997,
+            "0.170013427734375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658376.999,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:19:47.002503+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658387.003,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658387.005,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658387.005,
+            "0.8178688174909953"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658387.007,
+            "0.170379638671875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658387.008,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:19:57.012682+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658397.013,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658397.015,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658397.017,
+            "0.8385299646690242"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658397.018,
+            "0.170562744140625"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658397.019,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:20:07.028673+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658407.028,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658407.029,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658407.031,
+            "0.8085167999999915"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658407.032,
+            "0.170013427734375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658407.034,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:20:17.043542+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658417.043,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658417.046,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658417.047,
+            "0.786073471564776"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658417.049,
+            "0.170013427734375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658417.051,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:20:27.056367+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658427.056,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658427.06,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658427.063,
+            "0.7590605333333467"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658427.065,
+            "0.170013427734375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658427.069,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:20:37.078421+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658437.079,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658437.081,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658437.082,
+            "0.8161576105073649"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658437.084,
+            "0.17095947265625"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658437.085,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:20:47.094233+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658447.095,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658447.096,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658447.098,
+            "0.8231088594093704"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658447.099,
+            "0.17059326171875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658447.101,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:20:57.108314+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658457.109,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658457.111,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658457.112,
+            "0.7852774184945802"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658457.114,
+            "0.170806884765625"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658457.115,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:21:07.121635+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658467.124,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658467.126,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658467.128,
+            "0.814470831388756"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658467.13,
+            "0.17010498046875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658467.132,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:21:17.137326+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658477.138,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658477.139,
+            "0.04750000000000001"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658477.141,
+            "0.7600018667911123"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658477.142,
+            "0.170379638671875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658477.144,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:21:27.148561+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658487.149,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658487.151,
+            "0.047541539134237"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658487.153,
+            "0.8310492305642367"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658487.154,
+            "0.17059326171875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658487.155,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:21:37.165523+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658497.168,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658497.17,
+            "0.04754150283966799"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658497.172,
+            "0.8330207319512004"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658497.173,
+            "0.1702880859375"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658497.174,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:21:47.181438+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658507.182,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658507.185,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658507.187,
+            "0.884024798346777"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658507.188,
+            "0.169891357421875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658507.189,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:21:57.197862+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658517.204,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658517.207,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658517.209,
+            "0.8078669333333437"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658517.211,
+            "0.169891357421875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658517.212,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:22:07.224043+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658527.235,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658527.246,
+            "0.04753566066066066"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658527.25,
+            "0.7999045333333318"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658527.252,
+            "0.16998291015625"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658527.255,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:22:17.261419+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658537.271,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658537.281,
+            "0.047499999999999994"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658537.285,
+            "0.7998909333333358"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658537.287,
+            "0.169891357421875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658537.288,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:22:27.299533+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658547.317,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658547.33,
+            "0.047519007603041216"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658547.335,
+            "0.8746287999999973"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658547.342,
+            "0.169921875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658547.35,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:22:37.363443+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658557.37,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658557.374,
+            "0.047576278963064926"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658557.375,
+            "0.8002719818678877"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658557.377,
+            "0.169891357421875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658557.379,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "at": "2026-09-17T15:22:47.396412+00:00",
+    "metrics": {
+      "incident:http_error_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:http_error_ratio",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658567.401,
+            "0"
+          ]
+        }
+      ],
+      "incident:http_latency_p95_seconds": [
+        {
+          "metric": {
+            "__name__": "incident:http_latency_p95_seconds",
+            "environment": "local",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658567.406,
+            "0.0475"
+          ]
+        }
+      ],
+      "incident:cpu_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:cpu_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658567.409,
+            "0.20082693333333737"
+          ]
+        }
+      ],
+      "incident:memory_utilization_ratio": [
+        {
+          "metric": {
+            "__name__": "incident:memory_utilization_ratio",
+            "cluster": "docker-desktop",
+            "deployment": "demo-service",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "namespace": "incident-demo",
+            "pod": "demo-service-58d4d9b6db-tksjr",
+            "pod_uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658567.411,
+            "0.169891357421875"
+          ]
+        }
+      ],
+      "incident_demo_ready_pods": [
+        {
+          "metric": {
+            "__name__": "incident_demo_ready_pods",
+            "cluster": "docker-desktop",
+            "environment": "local",
+            "instance": "host.docker.internal:18091",
+            "job": "kubernetes-demo-service",
+            "service": "demo-service"
+          },
+          "value": [
+            1789658567.413,
+            "1"
+          ]
+        }
+      ]
+    }
+  }
+]

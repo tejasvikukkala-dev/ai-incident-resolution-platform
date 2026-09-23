@@ -1,0 +1,20 @@
+{
+  "surefire": {
+    "tests": 149,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "failsafe": {
+    "tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "tests": 13,
+    "passed": 13,
+    "build": "passed",
+    "warning": "Existing bundle >500kB"
+  }
+}

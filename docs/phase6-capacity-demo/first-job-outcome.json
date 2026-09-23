@@ -1,0 +1,4 @@
+{
+  "status": "NO_MEASURED_THRESHOLD_BREACH",
+  "message": "No incident or RCA fabricated; bounded load did not establish degradation."
+}

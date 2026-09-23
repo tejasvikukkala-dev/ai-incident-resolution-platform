@@ -1,0 +1,364 @@
+{
+  "rule_files": [
+    "rules.yml"
+  ],
+  "evaluation_interval": "5s",
+  "tests": [
+    {
+      "name": "healthy",
+      "interval": "5s",
+      "input_series": [
+        {
+          "series": "up{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_ready_pods{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_owned_pods{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_workload_desired_replicas{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_workload_available_replicas{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_generation_observed{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "process_cpu_seconds_total{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "0+0.5x18"
+        },
+        {
+          "series": "process_cpu_limit_cores{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "0.25+0x18"
+        },
+        {
+          "series": "process_resident_memory_bytes{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "33554432+0x18"
+        },
+        {
+          "series": "process_memory_limit_bytes{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "134217728+0x18"
+        },
+        {
+          "series": "http_server_requests_seconds_count{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",status=\"200\"}",
+          "values": "0+10x18"
+        },
+        {
+          "series": "http_server_requests_seconds_count{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",status=\"500\"}",
+          "values": "0+0x18"
+        },
+        {
+          "series": "http_server_requests_seconds_bucket{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",le=\"0.05\"}",
+          "values": "0+10x18"
+        },
+        {
+          "series": "http_server_requests_seconds_bucket{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",le=\"+Inf\"}",
+          "values": "0+10x18"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "expr": "incident:http_error_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": [
+            {
+              "labels": "incident:http_error_ratio{service=\"demo-service\",environment=\"local\"}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "incident:http_latency_p95_seconds{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": [
+            {
+              "labels": "incident:http_latency_p95_seconds{service=\"demo-service\",environment=\"local\"}",
+              "value": 0.0475
+            }
+          ]
+        },
+        {
+          "expr": "incident:cpu_utilization_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": [
+            {
+              "labels": "incident:cpu_utilization_ratio{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+              "value": 0.4
+            }
+          ]
+        },
+        {
+          "expr": "incident:memory_utilization_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": [
+            {
+              "labels": "incident:memory_utilization_ratio{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+              "value": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "missing-target",
+      "interval": "5s",
+      "input_series": [
+        {
+          "series": "up{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "0+0x18"
+        },
+        {
+          "series": "incident_demo_ready_pods{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_owned_pods{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_workload_desired_replicas{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_workload_available_replicas{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_generation_observed{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "process_cpu_seconds_total{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "0+0.5x18"
+        },
+        {
+          "series": "process_cpu_limit_cores{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "0.25+0x18"
+        },
+        {
+          "series": "process_resident_memory_bytes{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "33554432+0x18"
+        },
+        {
+          "series": "process_memory_limit_bytes{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "134217728+0x18"
+        },
+        {
+          "series": "http_server_requests_seconds_count{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",status=\"200\"}",
+          "values": "0+10x18"
+        },
+        {
+          "series": "http_server_requests_seconds_count{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",status=\"500\"}",
+          "values": "0+0x18"
+        },
+        {
+          "series": "http_server_requests_seconds_bucket{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",le=\"0.05\"}",
+          "values": "0+10x18"
+        },
+        {
+          "series": "http_server_requests_seconds_bucket{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",le=\"+Inf\"}",
+          "values": "0+10x18"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "expr": "incident:http_error_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        },
+        {
+          "expr": "incident:http_latency_p95_seconds{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        },
+        {
+          "expr": "incident:cpu_utilization_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        },
+        {
+          "expr": "incident:memory_utilization_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        }
+      ]
+    },
+    {
+      "name": "partial-replicas",
+      "interval": "5s",
+      "input_series": [
+        {
+          "series": "up{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_ready_pods{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_owned_pods{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_workload_desired_replicas{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "2+0x18"
+        },
+        {
+          "series": "incident_demo_workload_available_replicas{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_generation_observed{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "process_cpu_seconds_total{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "0+0.5x18"
+        },
+        {
+          "series": "process_cpu_limit_cores{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "0.25+0x18"
+        },
+        {
+          "series": "process_resident_memory_bytes{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "33554432+0x18"
+        },
+        {
+          "series": "process_memory_limit_bytes{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "134217728+0x18"
+        },
+        {
+          "series": "http_server_requests_seconds_count{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",status=\"200\"}",
+          "values": "0+10x18"
+        },
+        {
+          "series": "http_server_requests_seconds_count{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",status=\"500\"}",
+          "values": "0+0x18"
+        },
+        {
+          "series": "http_server_requests_seconds_bucket{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",le=\"0.05\"}",
+          "values": "0+10x18"
+        },
+        {
+          "series": "http_server_requests_seconds_bucket{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",le=\"+Inf\"}",
+          "values": "0+10x18"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "expr": "incident:http_error_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        },
+        {
+          "expr": "incident:http_latency_p95_seconds{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        },
+        {
+          "expr": "incident:cpu_utilization_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        },
+        {
+          "expr": "incident:memory_utilization_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        }
+      ]
+    },
+    {
+      "name": "not-ready",
+      "interval": "5s",
+      "input_series": [
+        {
+          "series": "up{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_ready_pods{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "0+0x18"
+        },
+        {
+          "series": "incident_demo_owned_pods{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_workload_desired_replicas{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_workload_available_replicas{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "incident_demo_generation_observed{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\"}",
+          "values": "1+0x18"
+        },
+        {
+          "series": "process_cpu_seconds_total{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "0+0.5x18"
+        },
+        {
+          "series": "process_cpu_limit_cores{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "0.25+0x18"
+        },
+        {
+          "series": "process_resident_memory_bytes{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "33554432+0x18"
+        },
+        {
+          "series": "process_memory_limit_bytes{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\"}",
+          "values": "134217728+0x18"
+        },
+        {
+          "series": "http_server_requests_seconds_count{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",status=\"200\"}",
+          "values": "0+10x18"
+        },
+        {
+          "series": "http_server_requests_seconds_count{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",status=\"500\"}",
+          "values": "0+0x18"
+        },
+        {
+          "series": "http_server_requests_seconds_bucket{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",le=\"0.05\"}",
+          "values": "0+10x18"
+        },
+        {
+          "series": "http_server_requests_seconds_bucket{job=\"kubernetes-demo-service\",service=\"demo-service\",environment=\"local\",pod=\"demo-pod\",le=\"+Inf\"}",
+          "values": "0+10x18"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "expr": "incident:http_error_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        },
+        {
+          "expr": "incident:http_latency_p95_seconds{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        },
+        {
+          "expr": "incident:cpu_utilization_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        },
+        {
+          "expr": "incident:memory_utilization_ratio{service=\"demo-service\",environment=\"local\"}",
+          "eval_time": "1m",
+          "exp_samples": []
+        }
+      ]
+    }
+  ]
+}

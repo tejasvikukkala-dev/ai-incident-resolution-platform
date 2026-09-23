@@ -1,0 +1,68 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "phase6-capacity-load-v2",
+    "namespace": "incident-demo",
+    "labels": {
+      "app.kubernetes.io/managed-by": "incident-platform-local-demo"
+    }
+  },
+  "spec": {
+    "activeDeadlineSeconds": 300,
+    "backoffLimit": 0,
+    "ttlSecondsAfterFinished": 600,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "phase6-capacity-load"
+        }
+      },
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 65534,
+          "runAsGroup": 65534,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "containers": [
+          {
+            "name": "load",
+            "image": "python:3.12.10-alpine",
+            "imagePullPolicy": "Never",
+            "command": [
+              "python",
+              "-B",
+              "-u",
+              "-c",
+              "import http.client,threading,time,json\nstop=threading.Event();lock=threading.Lock();counts={};start=time.monotonic()\ndef client():\n while not stop.is_set():\n  begin=time.monotonic();elapsed=begin-start;rate=100 if elapsed<30 else 200 if elapsed<60 else 600;status='transport-error'\n  try:\n   c=http.client.HTTPConnection('demo-service.incident-demo.svc.cluster.local',8090,timeout=2);c.request('GET','/work');r=c.getresponse();r.read();status=str(r.status);c.close()\n  except Exception:pass\n  with lock:counts[status]=counts.get(status,0)+1\n  stop.wait(max(0,16/rate-(time.monotonic()-begin)))\nthreads=[threading.Thread(target=client,daemon=True) for _ in range(16)]\nfor t in threads:t.start()\ntry:\n for i in range(29):time.sleep(10);print(json.dumps({'elapsed':round(time.monotonic()-start),'counts':dict(counts)}),flush=True)\nfinally:stop.set()\n"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "16Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "64Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "61c531a5-700d-4019-a433-4d8f8023cbb6",
+  "incidentNumber": "INC-1CF94AE1-6BFB-4A4E-BA3B-D305BAC1EE2F",
+  "title": "Measured threshold breach during bounded external HTTP load on local demo-service: {\"incident:cpu_utilization_ratio\": 0.850541502766855}. One replica, CPU limit 0.25 cores, memory limit 128Mi. Load ramps 100/200/600 requests per second through the Service, max 16 clients and 300 seconds. Normal /work endpoint, no injected errors or degraded mode. No workload mutation. Determine cause and any justified action independently from current evidence; traffic is distributed through the Kubernetes Servi",
+  "description": "Measured threshold breach during bounded external HTTP load on local demo-service: {\"incident:cpu_utilization_ratio\": 0.850541502766855}. One replica, CPU limit 0.25 cores, memory limit 128Mi. Load ramps 100/200/600 requests per second through the Service, max 16 clients and 300 seconds. Normal /work endpoint, no injected errors or degraded mode. No workload mutation. Determine cause and any justified action independently from current evidence; traffic is distributed through the Kubernetes Service; scaling benefit remains a hypothesis until tested.",
+  "severity": "MEDIUM",
+  "status": "ROOT_CAUSE_IDENTIFIED",
+  "service": {
+    "id": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+    "name": "demo-service"
+  },
+  "environment": "local",
+  "detectedAt": "2026-09-17T16:57:27.031808Z",
+  "resolvedAt": null,
+  "assignedUserId": null,
+  "assignedTeam": null,
+  "correlationKey": "5c0e2f7ec93313f56877ebea4abeecab2d5b905ae1c2590fe07f4fa48efed701",
+  "alerts": [
+    {
+      "id": "7a3dcb05-b849-44d6-9d85-6a8d0eae8860",
+      "source": "phase6-local-load-prometheus",
+      "externalId": "29ee3a37-71fc-4573-98cf-10d89059fe40",
+      "serviceId": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+      "environment": "local",
+      "severity": "WARNING",
+      "message": "Measured threshold breach during bounded external HTTP load on local demo-service: {\"incident:cpu_utilization_ratio\": 0.850541502766855}. One replica, CPU limit 0.25 cores, memory limit 128Mi. Load ramps 100/200/600 requests per second through the Service, max 16 clients and 300 seconds. Normal /work endpoint, no injected errors or degraded mode. No workload mutation. Determine cause and any justified action independently from current evidence; traffic is distributed through the Kubernetes Service; scaling benefit remains a hypothesis until tested.",
+      "detectedAt": "2026-09-17T16:57:27.031808Z",
+      "dedupKey": "91bc47c9dcad2b684c1c95f3bb8fef8b755f803dc563e5c55d2bcbc424a61000",
+      "createdAt": "2026-09-17T16:57:27.881039Z",
+      "host": null,
+      "pod": null,
+      "metricName": null,
+      "metricValue": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": "60bc7d74-8648-4934-805d-38e6c0b4b9f1",
+      "entryType": "incident.created",
+      "previousState": null,
+      "newState": "OPEN",
+      "createdAt": "2026-09-17T16:57:29.039604Z",
+      "payload": {
+        "actor": "system:correlation",
+        "detail": {
+          "alertId": "7a3dcb05-b849-44d6-9d85-6a8d0eae8860"
+        },
+        "correlationId": "61c531a5-700d-4019-a433-4d8f8023cbb6"
+      }
+    },
+    {
+      "id": "d7bb6988-3f15-4e14-b9bc-b2860ab5484d",
+      "entryType": "alert.attached",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T16:57:29.063555Z",
+      "payload": {
+        "actor": "system:correlation",
+        "detail": {
+          "alertId": "7a3dcb05-b849-44d6-9d85-6a8d0eae8860"
+        },
+        "correlationId": "61c531a5-700d-4019-a433-4d8f8023cbb6"
+      }
+    },
+    {
+      "id": "667e5667-44f6-4131-a3df-94ecfc805b81",
+      "entryType": "status.changed",
+      "previousState": "OPEN",
+      "newState": "AI_ANALYZING",
+      "createdAt": "2026-09-17T16:57:30.263975Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "reason": "AI analysis requested"
+        },
+        "correlationId": "61c531a5-700d-4019-a433-4d8f8023cbb6"
+      }
+    },
+    {
+      "id": "2e53ebd2-327a-4dd3-a21f-07b1216f0cc7",
+      "entryType": "analysis.requested",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T16:57:30.269052Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "provider": "ollama"
+        },
+        "correlationId": "61c531a5-700d-4019-a433-4d8f8023cbb6"
+      }
+    },
+    {
+      "id": "82b54485-c241-4562-8d40-6f072a5056f4",
+      "entryType": "status.changed",
+      "previousState": "AI_ANALYZING",
+      "newState": "ROOT_CAUSE_IDENTIFIED",
+      "createdAt": "2026-09-17T16:58:21.644652Z",
+      "payload": {
+        "actor": "system:ai-analysis",
+        "detail": {
+          "reason": "Advisory RCA generated; human review required"
+        },
+        "correlationId": "61c531a5-700d-4019-a433-4d8f8023cbb6"
+      }
+    },
+    {
+      "id": "1306ddf7-5a17-4c83-9aea-e21a41db336e",
+      "entryType": "analysis.completed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T16:58:21.650099Z",
+      "payload": {
+        "actor": "system:ai-analysis",
+        "detail": {
+          "jobId": "af57d247-879e-484d-9400-3f615c711e50",
+          "reportId": "8e35d6a7-03d7-43e6-9cd3-bc4a3e9146a9",
+          "confidence": 0.3
+        },
+        "correlationId": "61c531a5-700d-4019-a433-4d8f8023cbb6"
+      }
+    }
+  ]
+}

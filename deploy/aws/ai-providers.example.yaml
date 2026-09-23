@@ -1,0 +1,23 @@
+# Configuration design only. Only Ollama is an implemented runtime AIProvider today.
+# Hosted selections MUST remain disabled until their adapters and privacy review are completed.
+providers:
+  ollama:
+    implemented: true
+    environment: [AI_PROVIDER, AI_MODEL, OLLAMA_BASE_URL]
+    credentials: none
+  openai:
+    implemented: false
+    enabled: false
+    environment: [AI_PROVIDER, AI_MODEL]
+    secretReference: OPENAI_API_KEY
+  anthropic:
+    implemented: false
+    enabled: false
+    environment: [AI_PROVIDER, AI_MODEL]
+    secretReference: ANTHROPIC_API_KEY
+  gemini:
+    implemented: false
+    enabled: false
+    environment: [AI_PROVIDER, AI_MODEL]
+    secretReference: GEMINI_API_KEY
+# These references never belong in frontend VITE_* or ConfigMaps.

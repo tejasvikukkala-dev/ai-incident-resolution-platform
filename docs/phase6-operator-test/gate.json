@@ -1,0 +1,44 @@
+{
+  "capturedAt": "2026-09-17T18:46:27.912896+00:00",
+  "source": "OPERATOR_INITIATED_LOCAL_TEST",
+  "incidentId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+  "planId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+  "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+  "approvalStatus": "PENDING",
+  "policy": {
+    "source": "OPERATOR_INITIATED_LOCAL_TEST",
+    "reasons": [
+      "KILL_SWITCH_DISABLED"
+    ],
+    "decision": "DENY"
+  },
+  "idempotencyKey": "7f1ae982-18a0-4a37-a4e2-3b0585af7e51",
+  "lockKey": "remediation:workload:docker-desktop:incident-demo:demo-service",
+  "lockAcquired": false,
+  "remediationExecuted": false,
+  "configurationEnabled": false,
+  "planningSnapshot": {
+    "uid": "34d8085f-1cde-4a8f-aede-49433f669ff4",
+    "pods": [
+      {
+        "uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+        "name": "demo-service-58d4d9b6db-tksjr",
+        "ready": true,
+        "replicaSet": "demo-service-58d4d9b6db",
+        "replicaSetUid": "91950e88-0e8e-42b3-973b-15415d6d52cd"
+      }
+    ],
+    "context": "docker-desktop",
+    "endpoint": "https://127.0.0.1:50540",
+    "identity": "system:serviceaccount:incident-demo:incident-remediator",
+    "replicas": 1,
+    "namespace": "incident-demo",
+    "capturedAt": "2026-09-17T18:46:26.910222Z",
+    "deployment": "demo-service",
+    "generation": 1,
+    "resourceVersion": "11630",
+    "availableReplicas": 1
+  },
+  "preExecutionSnapshot": "Captured only inside the guarded executor; no execution has started.",
+  "approvalExpiresAt": "2026-09-17T18:51:26.930147Z"
+}

@@ -1,0 +1,22 @@
+groups:
+  - name: operational-recording
+    interval: 5s
+    rules:
+      - record: incident:kubernetes_demo_evidence_ready
+        expr: ((max by(service,environment)(incident_demo_ready_pods) == max by(service,environment)(incident_demo_workload_desired_replicas)) and (max by(service,environment)(incident_demo_owned_pods) == max by(service,environment)(incident_demo_workload_desired_replicas)) and (max by(service,environment)(incident_demo_workload_available_replicas) == max by(service,environment)(incident_demo_workload_desired_replicas)) and (max by(service,environment)(incident_demo_generation_observed) == 1) and (max by(service,environment)(up{job="kubernetes-demo-service"}) == 1)) > 0
+      - record: incident:http_error_ratio
+        expr: ((((sum by(service,environment)(rate(http_server_requests_seconds_count{status=~"5.."}[20s])) or (0 * sum by(service,environment)(rate(http_server_requests_seconds_count[20s])))) / clamp_min(sum by(service,environment)(rate(http_server_requests_seconds_count[20s])),0.001)) and on(service,environment) (max by(service,environment)(up == 1))) unless on(service,environment) up{job="kubernetes-demo-service"}) or ((sum by(service,environment)(rate(http_server_requests_seconds_count{job="kubernetes-demo-service",status=~"5.."}[20s])) / clamp_min(sum by(service,environment)(rate(http_server_requests_seconds_count{job="kubernetes-demo-service"}[20s])),0.001)) and on(service,environment) incident:kubernetes_demo_evidence_ready)
+      - record: incident:http_latency_p95_seconds
+        expr: (((histogram_quantile(0.95,sum by(service,environment,le)(rate(http_server_requests_seconds_bucket[20s])))) and on(service,environment) (max by(service,environment)(up == 1))) unless on(service,environment) up{job="kubernetes-demo-service"}) or ((histogram_quantile(0.95,sum by(service,environment,le)(rate(http_server_requests_seconds_bucket{job="kubernetes-demo-service"}[20s])))) and on(service,environment) incident:kubernetes_demo_evidence_ready)
+      - record: incident:cpu_utilization_ratio
+        expr: (((process_cpu_usage or rate(process_cpu_seconds_total[20s])) and on(service,environment) (max by(service,environment)(up == 1))) unless on(service,environment) up{job="kubernetes-demo-service"}) or ((rate(process_cpu_seconds_total{job="kubernetes-demo-service"}[20s]) / process_cpu_limit_cores{job="kubernetes-demo-service"}) and on(service,environment) incident:kubernetes_demo_evidence_ready)
+      - record: incident:memory_utilization_ratio
+        expr: ((((sum by(service,environment)(jvm_memory_used_bytes{area="heap"}) / clamp_min(sum by(service,environment)(jvm_memory_max_bytes{area="heap"}),1)) or (process_resident_memory_bytes / process_memory_limit_bytes)) and on(service,environment) (max by(service,environment)(up == 1))) unless on(service,environment) up{job="kubernetes-demo-service"}) or ((process_resident_memory_bytes{job="kubernetes-demo-service"} / process_memory_limit_bytes{job="kubernetes-demo-service"}) and on(service,environment) incident:kubernetes_demo_evidence_ready)
+  - name: local-demo
+    rules:
+      - alert: DemoHttpErrors
+        expr: incident:http_error_ratio{service="incident-demo",environment="dev"} > 0.1
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: "Synthetic local demo HTTP error rate is above 10%; inspect measured evidence."

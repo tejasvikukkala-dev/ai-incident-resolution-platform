@@ -1,0 +1,16 @@
+{
+  "id": "af45dc11-7597-457b-9c7e-558c71b4e111",
+  "source": "operator-local-test",
+  "externalId": "phase6-preparation-112ca518-032f-4209-b03a-d8c3c75b9c9f",
+  "serviceId": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+  "environment": "local",
+  "severity": "INFO",
+  "message": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+  "detectedAt": "2026-09-17T01:17:38.223716Z",
+  "dedupKey": "b3eaed01fbb72b83909cfcc7716f9616e4ed5c6bfe0a3685c4fa3314097dfb42",
+  "createdAt": "2026-09-16T21:17:39.627322-04:00",
+  "host": null,
+  "pod": null,
+  "metricName": null,
+  "metricValue": null
+}

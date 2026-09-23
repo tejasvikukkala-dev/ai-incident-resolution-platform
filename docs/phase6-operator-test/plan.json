@@ -1,0 +1,35 @@
+{
+  "id": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+  "incidentId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+  "title": "OPERATOR_INITIATED_LOCAL_TEST: controlled scale 1 to 2",
+  "description": "Explicit OPERATOR_INITIATED_LOCAL_TEST requested by the operator to validate the restricted local Kubernetes execution subsystem on a healthy workload. This is not an AI recommendation, does not claim a capacity fault, and does not modify the prior NO_ACTION / 0.30 / DENY RCA. Prepare SCALE_DEPLOYMENT from 1 to 2 only; retain all safeguards, disabled remediation, and pending human approval.",
+  "riskLevel": "MEDIUM",
+  "requiresApproval": true,
+  "status": "PENDING",
+  "expectedResult": "Two ready replicas and all required Prometheus checks within unchanged thresholds; restore captured replica count if verification fails.",
+  "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+  "approvalStatus": "PENDING",
+  "steps": [
+    {
+      "id": "a49f0e41-1937-495c-bf87-012ecbdcc88e",
+      "stepOrder": 1,
+      "actionType": "SCALE_DEPLOYMENT",
+      "target": "demo-service",
+      "parameters": {
+        "deployment": "demo-service",
+        "namespace": "incident-demo",
+        "replicas": "2"
+      },
+      "rollbackInformation": {
+        "actionType": "SCALE_DEPLOYMENT",
+        "parameters": {
+          "deployment": "demo-service",
+          "namespace": "incident-demo",
+          "replicas": "1"
+        }
+      },
+      "timeoutSeconds": 60
+    }
+  ],
+  "source": "OPERATOR_INITIATED_LOCAL_TEST"
+}

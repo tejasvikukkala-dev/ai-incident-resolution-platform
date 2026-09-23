@@ -1,0 +1,5 @@
+{
+  "idempotencyKey": "7f1ae982-18a0-4a37-a4e2-3b0585af7e51",
+  "confirmedBinding": "09900a4cc869c6756cd4267c40ca4249f6045eb0a94af182f813f32bee0fb5eb",
+  "comments": "Explicit final human authorization: one OPERATOR_INITIATED_LOCAL_TEST only, docker-desktop incident-demo/demo-service SCALE_DEPLOYMENT 1 to 2 through restricted incident-remediator. Mandatory 30s settling plus 30s Prometheus verification. If failed/insufficient restore captured 1 replica through approved provider rollback. No second remediation."
+}

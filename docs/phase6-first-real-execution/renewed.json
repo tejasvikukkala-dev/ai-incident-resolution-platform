@@ -1,0 +1,22 @@
+{
+  "id": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+  "incidentId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+  "remediationPlanId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+  "status": "PENDING",
+  "requestedBy": "fe851f46-9696-407f-8262-dc48ca5e3a26",
+  "approverUserId": null,
+  "comments": null,
+  "requestedAt": "2026-09-18T14:21:34.391448-04:00",
+  "resolvedAt": null,
+  "workflowSnapshot": {
+    "mode": "KUBERNETES",
+    "source": "OPERATOR_INITIATED_LOCAL_TEST",
+    "renewedBy": "devadmin",
+    "riskLevel": "MEDIUM",
+    "bindingHash": "09900a4cc869c6756cd4267c40ca4249f6045eb0a94af182f813f32bee0fb5eb",
+    "planVersion": 1,
+    "requestedBy": "devadmin",
+    "bindingVersion": 2,
+    "approvalExpiresAt": "2026-09-18T18:26:34.366594Z"
+  }
+}

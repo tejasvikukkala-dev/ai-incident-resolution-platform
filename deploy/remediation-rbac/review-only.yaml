@@ -1,0 +1,34 @@
+# REVIEW ONLY. Not applied by chart or CI. Replace all REVIEW_* values in a future approved design.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: incident-remediator, namespace: REVIEW_NAMESPACE}
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: incident-remediator, namespace: REVIEW_NAMESPACE}
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [pods]
+    resourceNames: [REVIEW_EXACT_POD_NAME]
+    verbs: [delete]
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [REVIEW_DEPLOYMENT]
+    verbs: [get]
+  - apiGroups: [apps]
+    resources: [replicasets]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [deployments/scale]
+    resourceNames: [REVIEW_DEPLOYMENT]
+    verbs: [get, update, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: incident-remediator, namespace: REVIEW_NAMESPACE}
+subjects: [{kind: ServiceAccount, name: incident-remediator, namespace: REVIEW_NAMESPACE}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: incident-remediator}

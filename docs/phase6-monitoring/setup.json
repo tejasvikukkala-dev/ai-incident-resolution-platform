@@ -1,0 +1,95 @@
+{
+  "context": "docker-desktop",
+  "endpoint": "https://127.0.0.1:50540",
+  "monitoringIdentity": "system:serviceaccount:incident-demo:incident-monitor",
+  "checks": [
+    {
+      "verb": "get",
+      "resource": "pods",
+      "namespace": "incident-demo",
+      "allowed": true
+    },
+    {
+      "verb": "list",
+      "resource": "pods",
+      "namespace": "incident-demo",
+      "allowed": true
+    },
+    {
+      "verb": "get",
+      "resource": "pods/proxy",
+      "namespace": "incident-demo",
+      "allowed": true
+    },
+    {
+      "verb": "get",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "incident-demo",
+      "allowed": true
+    },
+    {
+      "verb": "get",
+      "resource": "replicasets.apps",
+      "namespace": "incident-demo",
+      "allowed": true
+    },
+    {
+      "verb": "get",
+      "resource": "secrets",
+      "namespace": "incident-demo",
+      "allowed": false
+    },
+    {
+      "verb": "delete",
+      "resource": "pods",
+      "namespace": "incident-demo",
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "pods/exec",
+      "namespace": "incident-demo",
+      "allowed": false
+    },
+    {
+      "verb": "update",
+      "resource": "deployments.apps/scale",
+      "namespace": "incident-demo",
+      "allowed": false
+    },
+    {
+      "verb": "patch",
+      "resource": "deployments.apps",
+      "namespace": "incident-demo",
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "rolebindings.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "allowed": false
+    },
+    {
+      "verb": "create",
+      "resource": "namespaces",
+      "namespace": "incident-demo",
+      "allowed": false
+    },
+    {
+      "verb": "get",
+      "resource": "pods",
+      "namespace": "default",
+      "allowed": false
+    },
+    {
+      "verb": "*",
+      "resource": "*",
+      "namespace": "incident-demo",
+      "allowed": false
+    }
+  ],
+  "credentialExpiresAt": "2026-09-18T19:04:36+00:00",
+  "deploymentUid": "34d8085f-1cde-4a8f-aede-49433f669ff4",
+  "replicas": 1,
+  "workloadSpecUnchanged": true
+}

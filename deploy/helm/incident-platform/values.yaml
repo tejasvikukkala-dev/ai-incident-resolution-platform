@@ -1,0 +1,52 @@
+backend:
+  image: example.invalid/incident-backend:replace-with-approved-digest
+  replicas: 2
+  resources:
+    requests: {cpu: 500m, memory: 768Mi}
+    limits: {cpu: "2", memory: 2Gi}
+frontend:
+  image: example.invalid/incident-frontend:replace-with-approved-digest
+  replicas: 2
+  resources:
+    requests: {cpu: 100m, memory: 64Mi}
+    limits: {cpu: 500m, memory: 128Mi}
+imagePullSecrets: []
+serviceAccount:
+  annotations: {} # Optional reviewed IAM role annotation; never a remediation RoleBinding.
+secrets:
+  existingSecret: incident-platform-secrets # Created out-of-band, NOT by Helm.
+  csi:
+    enabled: false
+    secretProviderClass: incident-platform
+config:
+  DB_URL: "jdbc:postgresql://replace-rds-endpoint:5432/incidentdb?sslmode=verify-full&sslrootcert=/run/secrets/app/rds-ca.pem"
+  REDIS_HOST: replace-elasticache-endpoint
+  REDIS_PORT: "6379"
+  KAFKA_BOOTSTRAP_SERVERS: replace-msk-endpoint:9096
+  OIDC_ISSUER_URI: https://identity.example.invalid/realms/operations
+  OIDC_JWK_SET_URI: https://identity.example.invalid/realms/operations/protocol/openid-connect/certs
+  OIDC_AUDIENCE: incident-platform-api
+  OLLAMA_BASE_URL: http://private-model.ai.svc.cluster.local:11434
+  PROMETHEUS_BASE_URL: http://prometheus.monitoring.svc.cluster.local:9090
+  GRAFANA_URL: https://grafana.example.invalid
+  OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://otel-collector.monitoring.svc.cluster.local:4318/v1/traces
+  AI_PROVIDER: ollama
+  AI_MODEL: qwen3:4b-instruct
+  EMBEDDING_MODEL: nomic-embed-text:v1.5
+  EMBEDDING_DIMENSIONS: "768"
+  OPERATIONAL_EVIDENCE_ENABLED: "true"
+  DB_POOL_SIZE: "10"
+ingress:
+  enabled: false
+  className: alb
+  host: incidents.example.invalid
+  certificateArn: ""
+  scheme: internal
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 4
+  cpuUtilization: 70
+pdb:
+  enabled: true
+  minAvailable: 1

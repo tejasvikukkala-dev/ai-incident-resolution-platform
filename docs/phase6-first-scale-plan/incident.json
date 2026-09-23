@@ -1,0 +1,124 @@
+{
+  "id": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0",
+  "incidentNumber": "INC-7FAA7918-3BD1-4E99-A6B3-444679B36739",
+  "title": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+  "description": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+  "severity": "LOW",
+  "status": "ROOT_CAUSE_IDENTIFIED",
+  "service": {
+    "id": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+    "name": "demo-service"
+  },
+  "environment": "local",
+  "detectedAt": "2026-09-17T01:17:38.223716Z",
+  "resolvedAt": null,
+  "assignedUserId": null,
+  "assignedTeam": null,
+  "correlationKey": "40b34d701a71dccabe0ac92927bee21eb4308ccfba7c3882d2c1c583695bd155",
+  "alerts": [
+    {
+      "id": "af45dc11-7597-457b-9c7e-558c71b4e111",
+      "source": "operator-local-test",
+      "externalId": "phase6-preparation-112ca518-032f-4209-b03a-d8c3c75b9c9f",
+      "serviceId": "1b6c6fff-a698-44e0-8b98-e6e245bbbff6",
+      "environment": "local",
+      "severity": "INFO",
+      "message": "LOCAL TEST PREPARATION ONLY: operator requested a future bounded scale test from 1 to 2 replicas. Current workload is healthy. No outage or capacity shortage has been observed. Assess supplied current metrics honestly; do not invent a fault or justify scaling without evidence. Execution disabled pending separate human approval.",
+      "detectedAt": "2026-09-17T01:17:38.223716Z",
+      "dedupKey": "b3eaed01fbb72b83909cfcc7716f9616e4ed5c6bfe0a3685c4fa3314097dfb42",
+      "createdAt": "2026-09-17T01:17:39.627322Z",
+      "host": null,
+      "pod": null,
+      "metricName": null,
+      "metricValue": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": "3048b6e4-6662-4a41-b2fd-0988df527d08",
+      "entryType": "incident.created",
+      "previousState": null,
+      "newState": "OPEN",
+      "createdAt": "2026-09-17T01:17:40.928393Z",
+      "payload": {
+        "actor": "system:correlation",
+        "detail": {
+          "alertId": "af45dc11-7597-457b-9c7e-558c71b4e111"
+        },
+        "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+      }
+    },
+    {
+      "id": "432595e6-8349-4a3b-b52a-edfacc0a3819",
+      "entryType": "alert.attached",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T01:17:40.957443Z",
+      "payload": {
+        "actor": "system:correlation",
+        "detail": {
+          "alertId": "af45dc11-7597-457b-9c7e-558c71b4e111"
+        },
+        "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+      }
+    },
+    {
+      "id": "bfd32dcb-6a87-4aaf-ac6a-a5d94237fd1c",
+      "entryType": "status.changed",
+      "previousState": "OPEN",
+      "newState": "AI_ANALYZING",
+      "createdAt": "2026-09-17T01:18:35.680385Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "reason": "AI analysis requested"
+        },
+        "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+      }
+    },
+    {
+      "id": "666b60c0-41ef-4161-be7f-aab9179a9d0c",
+      "entryType": "analysis.requested",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T01:18:35.702425Z",
+      "payload": {
+        "actor": "devadmin",
+        "detail": {
+          "provider": "ollama"
+        },
+        "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+      }
+    },
+    {
+      "id": "383960bc-23b4-49b9-a2cc-7c22f743bfcd",
+      "entryType": "status.changed",
+      "previousState": "AI_ANALYZING",
+      "newState": "ROOT_CAUSE_IDENTIFIED",
+      "createdAt": "2026-09-17T01:19:08.189145Z",
+      "payload": {
+        "actor": "system:ai-analysis",
+        "detail": {
+          "reason": "Advisory RCA generated; human review required"
+        },
+        "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+      }
+    },
+    {
+      "id": "19622a9b-ee56-464c-aafa-cb6774ce505e",
+      "entryType": "analysis.completed",
+      "previousState": null,
+      "newState": null,
+      "createdAt": "2026-09-17T01:19:08.193092Z",
+      "payload": {
+        "actor": "system:ai-analysis",
+        "detail": {
+          "jobId": "cd0ebfb5-3c3a-4f3a-8de3-1d9077cd43ae",
+          "reportId": "8aacc504-2bb8-4004-a725-47a174066bef",
+          "confidence": 0.2
+        },
+        "correlationId": "2a38feeb-f4a6-4af7-bdc0-984bb934aad0"
+      }
+    }
+  ]
+}

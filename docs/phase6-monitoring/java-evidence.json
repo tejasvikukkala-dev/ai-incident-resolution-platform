@@ -1,0 +1,49 @@
+[ {
+  "metric" : "http-error-rate",
+  "value" : 0.0,
+  "unit" : "ratio",
+  "windowStart" : 1789596628.000000000,
+  "windowEnd" : 1789596658.000000000,
+  "observedAt" : 1789596659.124095000,
+  "source" : "prometheus",
+  "threshold" : 0.01,
+  "status" : "HEALTHY",
+  "samples" : 7,
+  "explanation" : "Maximum value across every series/sample in the window"
+}, {
+  "metric" : "latency",
+  "value" : 0.04750000000000001,
+  "unit" : "seconds",
+  "windowStart" : 1789596628.000000000,
+  "windowEnd" : 1789596658.000000000,
+  "observedAt" : 1789596659.128097000,
+  "source" : "prometheus",
+  "threshold" : 0.5,
+  "status" : "HEALTHY",
+  "samples" : 7,
+  "explanation" : "Maximum value across every series/sample in the window"
+}, {
+  "metric" : "cpu",
+  "value" : 0.04613946666666682,
+  "unit" : "ratio",
+  "windowStart" : 1789596628.000000000,
+  "windowEnd" : 1789596658.000000000,
+  "observedAt" : 1789596659.131641000,
+  "source" : "prometheus",
+  "threshold" : 0.85,
+  "status" : "HEALTHY",
+  "samples" : 7,
+  "explanation" : "Maximum value across every series/sample in the window"
+}, {
+  "metric" : "memory",
+  "value" : 0.174530029296875,
+  "unit" : "ratio",
+  "windowStart" : 1789596628.000000000,
+  "windowEnd" : 1789596658.000000000,
+  "observedAt" : 1789596659.135586000,
+  "source" : "prometheus",
+  "threshold" : 0.9,
+  "status" : "HEALTHY",
+  "samples" : 7,
+  "explanation" : "Maximum value across every series/sample in the window"
+} ]

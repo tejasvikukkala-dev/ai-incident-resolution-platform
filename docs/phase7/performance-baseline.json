@@ -1,0 +1,21 @@
+{
+  "scope" : "Isolated Testcontainers, serial requests, includes HTTP/auth overhead; not a production capacity benchmark",
+  "recordedAt" : "2026-09-23T17:21:41.062102Z",
+  "results" : {
+    "alert-ingestion" : {
+      "meanMs" : 436.992775,
+      "p95Ms" : 589.610708,
+      "requests" : 5
+    },
+    "incident-retrieval" : {
+      "meanMs" : 150.72532489999998,
+      "p95Ms" : 199.309667,
+      "requests" : 10
+    },
+    "incident-search" : {
+      "meanMs" : 114.2116959,
+      "p95Ms" : 151.570167,
+      "requests" : 10
+    }
+  }
+}

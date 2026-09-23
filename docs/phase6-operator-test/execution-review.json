@@ -1,0 +1,112 @@
+{
+  "mode": "REAL_KUBERNETES_EXECUTION",
+  "control": {
+    "id": "e979ab95-61cb-4ec7-b5f6-0afa096b9c36",
+    "planId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+    "incidentId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+    "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+    "executionId": null,
+    "idempotencyKey": "7f1ae982-18a0-4a37-a4e2-3b0585af7e51",
+    "state": "AWAITING_APPROVAL",
+    "environment": "local",
+    "workloadKey": "docker-desktop:incident-demo:demo-service",
+    "command": {
+      "pod": null,
+      "action": "SCALE_DEPLOYMENT",
+      "replicas": 2,
+      "namespace": "incident-demo",
+      "deployment": "demo-service"
+    },
+    "approvedSnapshot": {
+      "uid": "34d8085f-1cde-4a8f-aede-49433f669ff4",
+      "pods": [
+        {
+          "uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+          "name": "demo-service-58d4d9b6db-tksjr",
+          "ready": true,
+          "replicaSet": "demo-service-58d4d9b6db",
+          "replicaSetUid": "91950e88-0e8e-42b3-973b-15415d6d52cd"
+        }
+      ],
+      "context": "docker-desktop",
+      "endpoint": "https://127.0.0.1:50540",
+      "identity": "system:serviceaccount:incident-demo:incident-remediator",
+      "replicas": 1,
+      "namespace": "incident-demo",
+      "capturedAt": "2026-09-17T18:46:26.910222Z",
+      "deployment": "demo-service",
+      "generation": 1,
+      "resourceVersion": "11630",
+      "availableReplicas": 1
+    },
+    "preSnapshot": null,
+    "postSnapshot": null,
+    "bindingHash": "3d04118fb4fdc07949150bac556353d72ed75e81b2e39ef4a948a39c0ac590e9",
+    "approvalExpiresAt": "2026-09-17T18:51:26.930147Z",
+    "operationStartedAt": null,
+    "dueAt": null,
+    "rollbackStartedAt": null,
+    "rollbackDueAt": null,
+    "verification": null,
+    "rollbackResult": null,
+    "policy": {
+      "source": "OPERATOR_INITIATED_LOCAL_TEST",
+      "reasons": [
+        "KILL_SWITCH_DISABLED"
+      ],
+      "decision": "DENY"
+    },
+    "failureCode": null,
+    "releaseSafe": true,
+    "source": "OPERATOR_INITIATED_LOCAL_TEST"
+  },
+  "criteria": {
+    "settlingSeconds": 30,
+    "provider": "prometheus",
+    "missingData": "INSUFFICIENT_DATA; never resolve",
+    "baseUrl": "http://127.0.0.1:9090",
+    "windowSeconds": 30,
+    "checks": {
+      "cpu": {
+        "query": "incident:cpu_utilization_ratio{service=\"{service}\",environment=\"{environment}\"}",
+        "required": true,
+        "unit": "ratio",
+        "threshold": 0.85
+      },
+      "http-error-rate": {
+        "query": "incident:http_error_ratio{service=\"{service}\",environment=\"{environment}\"}",
+        "required": true,
+        "unit": "ratio",
+        "threshold": 0.01
+      },
+      "kafka-lag": {
+        "query": "incident:kafka_consumer_lag{service=\"{service}\",environment=\"{environment}\"}",
+        "required": false,
+        "unit": "records",
+        "threshold": 1000.0
+      },
+      "latency": {
+        "query": "incident:http_latency_p95_seconds{service=\"{service}\",environment=\"{environment}\"}",
+        "required": true,
+        "unit": "seconds",
+        "threshold": 0.5
+      },
+      "memory": {
+        "query": "incident:memory_utilization_ratio{service=\"{service}\",environment=\"{environment}\"}",
+        "required": true,
+        "unit": "ratio",
+        "threshold": 0.9
+      },
+      "pod-restarts": {
+        "query": "incident:pod_restarts_5m{service=\"{service}\",environment=\"{environment}\"}",
+        "required": false,
+        "unit": "count",
+        "threshold": 0.0
+      }
+    }
+  },
+  "source": "OPERATOR_INITIATED_LOCAL_TEST",
+  "confidenceApplicable": false,
+  "enabled": false,
+  "rollback": "Restore captured replicas only if workload revision is unchanged; verify rollback with Prometheus"
+}

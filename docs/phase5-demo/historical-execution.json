@@ -1,0 +1,240 @@
+{
+  "id": "8092cf89-c032-4493-98fc-e01bfcc0d5c0",
+  "incidentId": "5eb39663-5c0b-442b-b85a-78df614dc8a9",
+  "remediationPlanId": "520cda02-a849-411a-92eb-7b7586c0197b",
+  "status": "SUCCEEDED",
+  "executorType": "DRY_RUN",
+  "startedAt": "2026-09-15T19:57:28.536741Z",
+  "completedAt": "2026-09-15T19:57:28.570796Z",
+  "verificationStatus": "PASSED",
+  "verifiedAt": "2026-09-15T19:58:29.675589Z",
+  "logs": {
+    "steps": [
+      {
+        "result": "SIMULATED_SUCCESS",
+        "target": "incident-demo",
+        "actionType": "NO_ACTION"
+      }
+    ],
+    "simulated": true
+  },
+  "verificationDetails": {
+    "checks": [
+      {
+        "unit": "ratio",
+        "after": {
+          "unit": "ratio",
+          "value": 0.0,
+          "metric": "http-error-rate",
+          "source": "prometheus",
+          "status": "HEALTHY",
+          "samples": 7,
+          "threshold": 0.01,
+          "windowEnd": "2026-09-15T19:58:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.656319Z",
+          "explanation": "Maximum value across every series/sample in the window",
+          "windowStart": "2026-09-15T19:57:58.536741Z"
+        },
+        "before": {
+          "unit": "ratio",
+          "value": 0.33333333333333337,
+          "metric": "http-error-rate",
+          "source": "prometheus",
+          "status": "BREACHED",
+          "samples": 7,
+          "threshold": 0.01,
+          "windowEnd": "2026-09-15T19:57:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.628876Z",
+          "explanation": "Maximum value across every series/sample in the window",
+          "windowStart": "2026-09-15T19:56:58.536741Z"
+        },
+        "metric": "http-error-rate",
+        "status": "PASSED",
+        "required": true,
+        "threshold": 0.01,
+        "afterValue": 0.0,
+        "beforeValue": 0.33333333333333337
+      },
+      {
+        "unit": "seconds",
+        "after": {
+          "unit": "seconds",
+          "value": 0.04750000000000001,
+          "metric": "latency",
+          "source": "prometheus",
+          "status": "HEALTHY",
+          "samples": 7,
+          "threshold": 0.5,
+          "windowEnd": "2026-09-15T19:58:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.661004Z",
+          "explanation": "Maximum value across every series/sample in the window",
+          "windowStart": "2026-09-15T19:57:58.536741Z"
+        },
+        "before": {
+          "unit": "seconds",
+          "value": 0.24250000000000002,
+          "metric": "latency",
+          "source": "prometheus",
+          "status": "HEALTHY",
+          "samples": 7,
+          "threshold": 0.5,
+          "windowEnd": "2026-09-15T19:57:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.635515Z",
+          "explanation": "Maximum value across every series/sample in the window",
+          "windowStart": "2026-09-15T19:56:58.536741Z"
+        },
+        "metric": "latency",
+        "status": "PASSED",
+        "required": true,
+        "threshold": 0.5,
+        "afterValue": 0.04750000000000001,
+        "beforeValue": 0.24250000000000002
+      },
+      {
+        "unit": "count",
+        "after": {
+          "unit": "count",
+          "value": null,
+          "metric": "pod-restarts",
+          "source": "prometheus",
+          "status": "INSUFFICIENT_DATA",
+          "samples": 0,
+          "threshold": 0.0,
+          "windowEnd": "2026-09-15T19:58:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.665777Z",
+          "explanation": "No valid range evidence",
+          "windowStart": "2026-09-15T19:57:58.536741Z"
+        },
+        "before": {
+          "unit": "count",
+          "value": null,
+          "metric": "pod-restarts",
+          "source": "prometheus",
+          "status": "INSUFFICIENT_DATA",
+          "samples": 0,
+          "threshold": 0.0,
+          "windowEnd": "2026-09-15T19:57:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.638400Z",
+          "explanation": "No valid range evidence",
+          "windowStart": "2026-09-15T19:56:58.536741Z"
+        },
+        "metric": "pod-restarts",
+        "status": "INSUFFICIENT_DATA",
+        "required": false,
+        "threshold": 0.0,
+        "afterValue": null,
+        "beforeValue": null
+      },
+      {
+        "unit": "ratio",
+        "after": {
+          "unit": "ratio",
+          "value": 0.013072999999999032,
+          "metric": "cpu",
+          "source": "prometheus",
+          "status": "HEALTHY",
+          "samples": 7,
+          "threshold": 0.85,
+          "windowEnd": "2026-09-15T19:58:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.668565Z",
+          "explanation": "Maximum value across every series/sample in the window",
+          "windowStart": "2026-09-15T19:57:58.536741Z"
+        },
+        "before": {
+          "unit": "ratio",
+          "value": 0.006869808679421385,
+          "metric": "cpu",
+          "source": "prometheus",
+          "status": "HEALTHY",
+          "samples": 7,
+          "threshold": 0.85,
+          "windowEnd": "2026-09-15T19:57:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.641109Z",
+          "explanation": "Maximum value across every series/sample in the window",
+          "windowStart": "2026-09-15T19:56:58.536741Z"
+        },
+        "metric": "cpu",
+        "status": "PASSED",
+        "required": true,
+        "threshold": 0.85,
+        "afterValue": 0.013072999999999032,
+        "beforeValue": 0.006869808679421385
+      },
+      {
+        "unit": "ratio",
+        "after": {
+          "unit": "ratio",
+          "value": 0.180877685546875,
+          "metric": "memory",
+          "source": "prometheus",
+          "status": "HEALTHY",
+          "samples": 7,
+          "threshold": 0.9,
+          "windowEnd": "2026-09-15T19:58:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.670962Z",
+          "explanation": "Maximum value across every series/sample in the window",
+          "windowStart": "2026-09-15T19:57:58.536741Z"
+        },
+        "before": {
+          "unit": "ratio",
+          "value": 0.18096923828125,
+          "metric": "memory",
+          "source": "prometheus",
+          "status": "HEALTHY",
+          "samples": 7,
+          "threshold": 0.9,
+          "windowEnd": "2026-09-15T19:57:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.643150Z",
+          "explanation": "Maximum value across every series/sample in the window",
+          "windowStart": "2026-09-15T19:56:58.536741Z"
+        },
+        "metric": "memory",
+        "status": "PASSED",
+        "required": true,
+        "threshold": 0.9,
+        "afterValue": 0.180877685546875,
+        "beforeValue": 0.18096923828125
+      },
+      {
+        "unit": "records",
+        "after": {
+          "unit": "records",
+          "value": null,
+          "metric": "kafka-lag",
+          "source": "prometheus",
+          "status": "INSUFFICIENT_DATA",
+          "samples": 0,
+          "threshold": 1000.0,
+          "windowEnd": "2026-09-15T19:58:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.674626Z",
+          "explanation": "No valid range evidence",
+          "windowStart": "2026-09-15T19:57:58.536741Z"
+        },
+        "before": {
+          "unit": "records",
+          "value": null,
+          "metric": "kafka-lag",
+          "source": "prometheus",
+          "status": "INSUFFICIENT_DATA",
+          "samples": 0,
+          "threshold": 1000.0,
+          "windowEnd": "2026-09-15T19:57:28.536741Z",
+          "observedAt": "2026-09-15T19:58:29.648803Z",
+          "explanation": "No valid range evidence",
+          "windowStart": "2026-09-15T19:56:58.536741Z"
+        },
+        "metric": "kafka-lag",
+        "status": "INSUFFICIENT_DATA",
+        "required": false,
+        "threshold": 1000.0,
+        "afterValue": null,
+        "beforeValue": null
+      }
+    ],
+    "message": "Every required metric must cover both windows and stay within its threshold after recovery; executor remains DRY_RUN",
+    "decision": "PASSED",
+    "provider": "prometheus",
+    "simulated": false,
+    "executionId": "8092cf89-c032-4493-98fc-e01bfcc0d5c0"
+  }
+}

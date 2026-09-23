@@ -1,0 +1,162 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "incident-remediator",
+        "namespace": "incident-demo",
+        "labels": {
+          "app.kubernetes.io/managed-by": "incident-platform-local-demo"
+        }
+      },
+      "automountServiceAccountToken": false
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "demo-service-code",
+        "namespace": "incident-demo",
+        "labels": {
+          "app.kubernetes.io/managed-by": "incident-platform-local-demo"
+        }
+      },
+      "data": {
+        "server.py": "\"\"\"Local-only bounded synthetic HTTP workload. No user-supplied code or commands.\"\"\"\nimport json,time,threading,urllib.request,resource,os\nfrom http.server import ThreadingHTTPServer,BaseHTTPRequestHandler\nlock=threading.Lock();mode='healthy';counts={'200':0,'500':0};buckets={v:0 for v in [.05,.1,.25,.5,1.0]};total=0.0;sequence=0\nclass Handler(BaseHTTPRequestHandler):\n def log_message(self,*args):pass\n def do_POST(self):\n  global mode\n  if self.path!='/mode':self.send_error(404);return\n  length=int(self.headers.get('Content-Length',0))\n  if length>100:self.send_error(413);return\n  try:value=json.loads(self.rfile.read(length))['mode'];assert value in ['healthy','degraded']\n  except Exception:self.send_error(400);return\n  with lock:mode=value\n  self.send_response(200);self.end_headers();self.wfile.write(json.dumps({'mode':mode,'synthetic':True}).encode())\n def do_GET(self):\n  global sequence,total\n  if self.path=='/health':self.send_response(200);self.end_headers();self.wfile.write(b'UP');return\n  if self.path=='/metrics':\n   with lock:\n    lines=[f'http_server_requests_seconds_count{{status=\"{k}\"}} {v}' for k,v in counts.items()]\n    lines += [f'http_server_requests_seconds_bucket{{le=\"{k}\"}} {v}' for k,v in buckets.items()]\n    lines += [f'http_server_requests_seconds_bucket{{le=\"+Inf\"}} {sum(counts.values())}',f'http_server_requests_seconds_sum {total}']\n   usage=resource.getrusage(resource.RUSAGE_SELF);rss=int(open('/proc/self/statm').read().split()[1])*os.sysconf('SC_PAGE_SIZE')\n   lines += [f'process_cpu_seconds_total {usage.ru_utime+usage.ru_stime}',f'process_resident_memory_bytes {rss}','process_memory_limit_bytes 134217728']\n   self.send_response(200);self.send_header('Content-Type','text/plain; version=0.0.4');self.end_headers();self.wfile.write(('\\n'.join(lines)+'\\n').encode());return\n  if self.path!='/work':self.send_error(404);return\n  start=time.monotonic()\n  with lock:sequence+=1;bad=mode=='degraded';failure=bad and sequence%3==0\n  time.sleep(.2 if bad else .005)\n  status='500' if failure else '200';elapsed=time.monotonic()-start\n  with lock:\n   counts[status]+=1;total+=elapsed\n   for bound in buckets:\n    if elapsed<=bound:buckets[bound]+=1\n  self.send_response(int(status));self.end_headers();self.wfile.write(b'Synthetic local workload')\ndef traffic():\n while True:\n  try:urllib.request.urlopen('http://127.0.0.1:8090/work',timeout=2).read()\n  except Exception:pass\n  time.sleep(.25)\nthreading.Thread(target=traffic,daemon=True).start();ThreadingHTTPServer(('0.0.0.0',8090),Handler).serve_forever()\n"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "demo-service",
+        "namespace": "incident-demo",
+        "labels": {
+          "app.kubernetes.io/managed-by": "incident-platform-local-demo"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "demo-service"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "demo-service",
+              "app.kubernetes.io/managed-by": "incident-platform-local-demo"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 65534,
+              "runAsGroup": 65534,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "demo",
+                "image": "python:3.12.10-alpine",
+                "imagePullPolicy": "IfNotPresent",
+                "command": [
+                  "python",
+                  "-B",
+                  "/app/server.py"
+                ],
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8090
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "32Mi"
+                  },
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "128Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health",
+                    "port": "http"
+                  },
+                  "initialDelaySeconds": 2,
+                  "periodSeconds": 3
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health",
+                    "port": "http"
+                  },
+                  "initialDelaySeconds": 10,
+                  "periodSeconds": 10
+                },
+                "volumeMounts": [
+                  {
+                    "name": "code",
+                    "mountPath": "/app",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "code",
+                "configMap": {
+                  "name": "demo-service-code"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "demo-service",
+        "namespace": "incident-demo",
+        "labels": {
+          "app.kubernetes.io/managed-by": "incident-platform-local-demo"
+        }
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "demo-service"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 8090,
+            "targetPort": "http"
+          }
+        ]
+      }
+    }
+  ]
+}

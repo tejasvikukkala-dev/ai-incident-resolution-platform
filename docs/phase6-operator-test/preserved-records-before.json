@@ -1,0 +1,38 @@
+{
+  "incidents": {
+    "rows": 3,
+    "sha256": "94855798477ee85c9b677d6ca6cece266fe4e677d28c25f317f9ff572c307e33"
+  },
+  "rca_reports": {
+    "rows": 3,
+    "sha256": "82e51cade83bce085064376a6363900d424c99c5658cb00a2c8c8815cafe9ea3"
+  },
+  "analysis_jobs": {
+    "rows": 3,
+    "sha256": "fa44414240a38d523bf9903fa10d091244534b87b11b25ebdaeb48ef6b27b2a1"
+  },
+  "ai_grounding_attempts": {
+    "rows": 1,
+    "sha256": "2f0573953bfe4c13e2a677ac9da6b37f2a8b39b37e07f02efbee4eb74bd564cf"
+  },
+  "remediation_plans": {
+    "rows": 1,
+    "sha256": "75eb5d12103839c57fcfc963950af4498fcd004811b1a206144755637ca4937e"
+  },
+  "approval_requests": {
+    "rows": 1,
+    "sha256": "5715e87acd0ccdc1927b18680c8198133838f85444ca562530cf91c8fcab44b8"
+  },
+  "controlled_remediations": {
+    "rows": 1,
+    "sha256": "5cb26d460312b185edc0d088bc5db4b228b567db721bccf6454b6faa7f095a70"
+  },
+  "incident_timeline": {
+    "rows": 23,
+    "sha256": "93d30553b59de00f0d0144c902c074bc75784fd0073f5e8bb0cf89f10e1329e2"
+  },
+  "audit_entries": {
+    "rows": 24,
+    "sha256": "e3c60e0987e383e48debe4685d95f6dfce37dc5c55d9905a24a61367c7b1dc54"
+  }
+}

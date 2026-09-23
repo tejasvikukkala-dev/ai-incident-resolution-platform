@@ -1,0 +1,85 @@
+[
+  {
+    "id": "eab58ec9-8982-4047-b2e9-e7346b828fb4",
+    "incident_id": "61c531a5-700d-4019-a433-4d8f8023cbb6",
+    "attempt_number": 1,
+    "status": "GROUNDED",
+    "evidence_manifest": [
+      {
+        "unit": "ratio",
+        "value": 0.850541502766855,
+        "metric": "cpu",
+        "source": "prometheus",
+        "required": true,
+        "threshold": 0.85,
+        "windowEnd": "2026-09-17T16:57:31.027981Z",
+        "observedAt": "2026-09-17T16:57:31.045741Z",
+        "windowStart": "2026-09-17T16:57:01.027981Z",
+        "availability": true
+      },
+      {
+        "unit": "ratio",
+        "value": 0.0,
+        "metric": "http-error-rate",
+        "source": "prometheus",
+        "required": true,
+        "threshold": 0.01,
+        "windowEnd": "2026-09-17T16:57:31.027981Z",
+        "observedAt": "2026-09-17T16:57:31.034535Z",
+        "windowStart": "2026-09-17T16:57:01.027981Z",
+        "availability": true
+      },
+      {
+        "unit": "records",
+        "value": null,
+        "metric": "kafka-lag",
+        "source": "prometheus",
+        "required": false,
+        "threshold": 1000.0,
+        "windowEnd": "2026-09-17T16:57:31.027981Z",
+        "observedAt": "2026-09-17T16:57:31.050226Z",
+        "windowStart": "2026-09-17T16:57:01.027981Z",
+        "availability": false
+      },
+      {
+        "unit": "seconds",
+        "value": 0.0475,
+        "metric": "latency",
+        "source": "prometheus",
+        "required": true,
+        "threshold": 0.5,
+        "windowEnd": "2026-09-17T16:57:31.027981Z",
+        "observedAt": "2026-09-17T16:57:31.037437Z",
+        "windowStart": "2026-09-17T16:57:01.027981Z",
+        "availability": true
+      },
+      {
+        "unit": "ratio",
+        "value": 0.16925048828125,
+        "metric": "memory",
+        "source": "prometheus",
+        "required": true,
+        "threshold": 0.9,
+        "windowEnd": "2026-09-17T16:57:31.027981Z",
+        "observedAt": "2026-09-17T16:57:31.048328Z",
+        "windowStart": "2026-09-17T16:57:01.027981Z",
+        "availability": true
+      },
+      {
+        "unit": "count",
+        "value": null,
+        "metric": "pod-restarts",
+        "source": "prometheus",
+        "required": false,
+        "threshold": 0.0,
+        "windowEnd": "2026-09-17T16:57:31.027981Z",
+        "observedAt": "2026-09-17T16:57:31.043141Z",
+        "windowStart": "2026-09-17T16:57:01.027981Z",
+        "availability": false
+      }
+    ],
+    "raw_model_result": "{\n  \"additionalDataRequired\": [\n    \"kafka-lag metric samples over the same time window for validation of consumer processing capacity\",\n    \"pod-restarts history for the past 30 seconds to assess instability\",\n    \"service-level logs for the /work endpoint during the load ramp\"\n  ],\n  \"confidenceScore\": 0.3,\n  \"evidenceAssessment\": [\n    {\n      \"interpretation\": \"WITHIN_THRESHOLD\",\n      \"metric\": \"http-error-rate\",\n      \"observedValue\": 0,\n      \"supplied\": true\n    },\n    {\n      \"interpretation\": \"WITHIN_THRESHOLD\",\n      \"metric\": \"latency\",\n      \"observedValue\": 0.0475,\n      \"supplied\": true\n    },\n    {\n      \"interpretation\": \"ABOVE_THRESHOLD\",\n      \"metric\": \"cpu\",\n      \"observedValue\": 0.850541502766855,\n      \"supplied\": true\n    },\n    {\n      \"interpretation\": \"WITHIN_THRESHOLD\",\n      \"metric\": \"memory\",\n      \"observedValue\": 0.16925048828125,\n      \"supplied\": true\n    },\n    {\n      \"interpretation\": \"MISSING\",\n      \"metric\": \"kafka-lag\",\n      \"observedValue\": null,\n      \"supplied\": false\n    },\n    {\n      \"interpretation\": \"MISSING\",\n      \"metric\": \"pod-restarts\",\n      \"observedValue\": null,\n      \"supplied\": false\n    }\n  ],\n  \"incidentSummary\": \"CPU utilization breached threshold at 0.85 during a load ramp, while HTTP error rate and latency remained stable. Kafka lag and pod restarts are unavailable. No evidence of consumer exhaustion or instability. Root cause undetermined.\",\n  \"probableRootCause\": \"Undetermined. Hypothesis: CPU limit mismatch or inefficient processing in a single replica under high load; no evidence of consumer lag or pod instability.\",\n  \"reasoningSummary\": \"CPU utilization exceeded threshold despite low CPU limit (0.25 cores) and no observed errors or latency degradation. Kafka lag and pod restarts are unavailable. Historical similarities suggest consumer exhaustion, but no current evidence supports it. No actionable metric breach beyond CPU.\",\n  \"recommendedActions\": [\n    {\n      \"actionType\": \"NO_ACTION\",\n      \"parameters\": {},\n      \"reason\": \"No actionable metric breach beyond CPU utilization. No evidence of pod instability, consumer lag, or service degradation. Kafka and pod restart data unavailable. Action not justified without further evidence.\"\n    }\n  ],\n  \"riskAssessment\": \"LOW\",\n  \"supportingEvidence\": [\n    \"metric:cpu:61c531a5-700d-4019-a433-4d8f8023cbb6\",\n    \"metric:http-error-rate:61c531a5-700d-4019-a433-4d8f8023cbb6\",\n    \"metric:latency:61c531a5-700d-4019-a433-4d8f8023cbb6\",\n    \"metric:memory:61c531a5-700d-4019-a433-4d8f8023cbb6\",\n    \"alert:7a3dcb05-b849-44d6-9d85-6a8d0eae8860\",\n    \"timeline:667e5667-44f6-4131-a3df-94ecfc805b81\"\n  ]\n}",
+    "violations": [],
+    "created_at": "2026-09-17T16:58:21.466168+00:00"
+  }
+]

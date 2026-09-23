@@ -1,0 +1,50 @@
+{
+  "approvedRunbooks": [],
+  "similarIncidents": [
+    {
+      "simulated": true,
+      "resolution": "Prometheus measured recovery within the configured window. Execution was dry-run; this does not establish that the recommended action caused recovery.",
+      "root_cause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+      "incident_id": "5eb39663-5c0b-442b-b85a-78df614dc8a9",
+      "incident_number": "INC-2379B72F-9C46-4DC9-9472-9F60CC3277F3",
+      "similarity_score": 0.8379813642457414,
+      "successfulRemediation": [
+        {
+          "status": "COMPLETED",
+          "target": "incident-demo",
+          "actionType": "NO_ACTION"
+        }
+      ]
+    },
+    {
+      "simulated": true,
+      "resolution": "Prometheus measured recovery within the configured window. Execution was dry-run; this does not establish that the recommended action caused recovery.",
+      "root_cause": "Undetermined. Hypothesis: Consumer processing capacity exhaustion due to single replica handling high load, based on historical similarity. No current evidence of lag or message throughput.",
+      "incident_id": "26258dc7-b181-4256-9541-f6104fad3a45",
+      "incident_number": "INC-6A74E5F0-18F9-40E2-A5F0-637455E170A8",
+      "similarity_score": 0.8235873895723103,
+      "successfulRemediation": [
+        {
+          "status": "COMPLETED",
+          "target": "incident-demo",
+          "actionType": "RESTART_SERVICE"
+        }
+      ]
+    },
+    {
+      "simulated": true,
+      "resolution": "Dry-run remediation and simulated verification passed; real recovery is unverified.",
+      "root_cause": "Insufficient consumer processing capacity due to single replica handling high message load, leading to lag accumulation and increased HTTP error rate, as seen in historical incidents with similar symptoms.",
+      "incident_id": "b55bfd7f-86f2-411f-9e2e-9ec4b1c8e290",
+      "incident_number": "INC-BB7FEEF6-D8A4-4A62-B1C9-509B3BE79E28",
+      "similarity_score": 0.8230396052932419,
+      "successfulRemediation": [
+        {
+          "status": "COMPLETED",
+          "target": "incident-demo",
+          "actionType": "RESTART_CONSUMER"
+        }
+      ]
+    }
+  ]
+}

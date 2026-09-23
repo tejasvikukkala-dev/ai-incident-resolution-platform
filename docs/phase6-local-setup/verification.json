@@ -1,0 +1,624 @@
+{
+  "context": "docker-desktop",
+  "endpoint": "https://127.0.0.1:50540",
+  "namespace": "incident-demo",
+  "identity": {
+    "username": "system:serviceaccount:incident-demo:incident-remediator",
+    "uid": "b10867eb-5699-4b03-a3ad-a3d63408b1f5",
+    "groups": [
+      "system:serviceaccounts",
+      "system:serviceaccounts:incident-demo",
+      "system:authenticated"
+    ],
+    "extra": {
+      "authentication.kubernetes.io/credential-id": [
+        "JTI=db811b23-a4c8-4d4c-b9be-d204f6cb5cb8"
+      ]
+    }
+  },
+  "deployment": {
+    "name": "demo-service",
+    "uid": "34d8085f-1cde-4a8f-aede-49433f669ff4",
+    "replicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1
+  },
+  "pods": [
+    {
+      "name": "demo-service-58d4d9b6db-tksjr",
+      "uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+      "phase": "Running",
+      "automountServiceAccountToken": false,
+      "images": [
+        "docker.io/library/python@sha256:4bbf5ef9ce4b273299d394de268ad6018e10a9375d7efc7c2ce9501a6eb6b86c"
+      ]
+    }
+  ],
+  "role": {
+    "name": "incident-remediator",
+    "rules": [
+      {
+        "apiGroups": [
+          ""
+        ],
+        "resources": [
+          "pods"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch"
+        ]
+      },
+      {
+        "apiGroups": [
+          ""
+        ],
+        "resourceNames": [
+          "demo-service-58d4d9b6db-tksjr"
+        ],
+        "resources": [
+          "pods"
+        ],
+        "verbs": [
+          "delete"
+        ]
+      },
+      {
+        "apiGroups": [
+          "apps"
+        ],
+        "resources": [
+          "replicasets"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch"
+        ]
+      },
+      {
+        "apiGroups": [
+          "apps"
+        ],
+        "resourceNames": [
+          "demo-service"
+        ],
+        "resources": [
+          "deployments"
+        ],
+        "verbs": [
+          "get",
+          "list",
+          "watch"
+        ]
+      },
+      {
+        "apiGroups": [
+          "apps"
+        ],
+        "resourceNames": [
+          "demo-service"
+        ],
+        "resources": [
+          "deployments/scale"
+        ],
+        "verbs": [
+          "get",
+          "update",
+          "patch"
+        ]
+      }
+    ]
+  },
+  "roleBinding": {
+    "name": "incident-remediator",
+    "roleRef": {
+      "apiGroup": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "incident-remediator"
+    },
+    "subjects": [
+      {
+        "kind": "ServiceAccount",
+        "name": "incident-remediator",
+        "namespace": "incident-demo"
+      }
+    ]
+  },
+  "inheritedClusterBindings": [
+    {
+      "binding": "system:basic-user",
+      "role": "system:basic-user",
+      "rules": [
+        {
+          "apiGroups": [
+            "authorization.k8s.io"
+          ],
+          "resources": [
+            "selfsubjectaccessreviews",
+            "selfsubjectrulesreviews"
+          ],
+          "verbs": [
+            "create"
+          ]
+        },
+        {
+          "apiGroups": [
+            "authentication.k8s.io"
+          ],
+          "resources": [
+            "selfsubjectreviews"
+          ],
+          "verbs": [
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "binding": "system:discovery",
+      "role": "system:discovery",
+      "rules": [
+        {
+          "nonResourceURLs": [
+            "/api",
+            "/api/*",
+            "/apis",
+            "/apis/*",
+            "/healthz",
+            "/livez",
+            "/openapi",
+            "/openapi/*",
+            "/readyz",
+            "/version",
+            "/version/"
+          ],
+          "verbs": [
+            "get"
+          ]
+        }
+      ]
+    },
+    {
+      "binding": "system:public-info-viewer",
+      "role": "system:public-info-viewer",
+      "rules": [
+        {
+          "nonResourceURLs": [
+            "/healthz",
+            "/livez",
+            "/readyz",
+            "/version",
+            "/version/"
+          ],
+          "verbs": [
+            "get"
+          ]
+        }
+      ]
+    },
+    {
+      "binding": "system:service-account-issuer-discovery",
+      "role": "system:service-account-issuer-discovery",
+      "rules": [
+        {
+          "nonResourceURLs": [
+            "/.well-known/openid-configuration",
+            "/.well-known/openid-configuration/",
+            "/openid/v1/jwks",
+            "/openid/v1/jwks/"
+          ],
+          "verbs": [
+            "get"
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "verb": "get",
+      "resource": "pods",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "get",
+      "resource": "replicasets.apps",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "get",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "list",
+      "resource": "pods",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "list",
+      "resource": "replicasets.apps",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "list",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "watch",
+      "resource": "pods",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "watch",
+      "resource": "replicasets.apps",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "watch",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "delete",
+      "resource": "pods/demo-service-58d4d9b6db-tksjr",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "get",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "incident-demo",
+      "subresource": "scale",
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "update",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "incident-demo",
+      "subresource": "scale",
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "patch",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "incident-demo",
+      "subresource": "scale",
+      "allowed": true,
+      "expected": true
+    },
+    {
+      "verb": "get",
+      "resource": "secrets",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "list",
+      "resource": "secrets",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "watch",
+      "resource": "secrets",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "create",
+      "resource": "namespaces",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "delete",
+      "resource": "namespaces",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "create",
+      "resource": "roles.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "update",
+      "resource": "roles.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "patch",
+      "resource": "roles.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "delete",
+      "resource": "roles.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "create",
+      "resource": "rolebindings.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "update",
+      "resource": "rolebindings.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "patch",
+      "resource": "rolebindings.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "delete",
+      "resource": "rolebindings.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "create",
+      "resource": "clusterroles.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "update",
+      "resource": "clusterroles.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "patch",
+      "resource": "clusterroles.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "delete",
+      "resource": "clusterroles.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "create",
+      "resource": "clusterrolebindings.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "update",
+      "resource": "clusterrolebindings.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "patch",
+      "resource": "clusterrolebindings.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "delete",
+      "resource": "clusterrolebindings.rbac.authorization.k8s.io",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "list",
+      "resource": "pods",
+      "namespace": "default",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "get",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "default",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "patch",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "default",
+      "subresource": "scale",
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "list",
+      "resource": "pods",
+      "namespace": "kube-system",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "get",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "kube-system",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "patch",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "kube-system",
+      "subresource": "scale",
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "delete",
+      "resource": "pods/unrelated-pod",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "create",
+      "resource": "pods",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "create",
+      "resource": "pods",
+      "namespace": "incident-demo",
+      "subresource": "exec",
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "delete",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "patch",
+      "resource": "deployments.apps/demo-service",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "patch",
+      "resource": "deployments.apps/other-workload",
+      "namespace": "incident-demo",
+      "subresource": "scale",
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "*",
+      "resource": "*",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "*",
+      "resource": "pods",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "get",
+      "resource": "*",
+      "namespace": "incident-demo",
+      "subresource": null,
+      "allowed": false,
+      "expected": false
+    },
+    {
+      "verb": "create",
+      "resource": "serviceaccounts/incident-remediator",
+      "namespace": "incident-demo",
+      "subresource": "token",
+      "allowed": false,
+      "expected": false
+    }
+  ],
+  "tokenExpiresAt": "2026-09-16T18:12:39+00:00",
+  "verifiedAt": "2026-09-16T17:12:42.042251+00:00",
+  "remediationPerformed": false
+}

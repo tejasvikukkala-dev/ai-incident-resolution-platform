@@ -1,0 +1,14 @@
+# Isolated tests supply Testcontainers endpoints through DynamicPropertySource.
+app:
+  remediation:
+    provider: simulated
+    enabled: false
+  verification:
+    provider: simulated
+spring:
+  kafka:
+    listener:
+      auto-startup: false
+management:
+  tracing:
+    enabled: false

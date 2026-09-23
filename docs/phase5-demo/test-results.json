@@ -1,0 +1,14 @@
+{
+  "backend": {
+    "tests": 87,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "frontend": {
+    "passed": 9,
+    "failed": 0
+  },
+  "frontendBuild": "PASSED; existing >500 kB chunk advisory",
+  "backendBuild": "PASSED"
+}

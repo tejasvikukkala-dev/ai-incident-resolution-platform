@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+data:
+  SPRING_PROFILES_ACTIVE: prod
+  REMEDIATION_PROVIDER: simulated
+  REMEDIATION_ENABLED: "false"
+  KAFKA_CREATE_TOPICS: "false"
+{{- range $key, $value := .Values.config }}
+{{- if has $key (list "REMEDIATION_ENABLED" "REMEDIATION_PROVIDER" "SPRING_PROFILES_ACTIVE" "KAFKA_CREATE_TOPICS") }}
+{{- fail "Safety-critical configuration cannot be overridden in values.config" }}
+{{- end }}
+  {{ $key }}: {{ $value | quote }}
+{{- end }}

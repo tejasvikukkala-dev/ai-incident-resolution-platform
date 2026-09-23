@@ -1,0 +1,16 @@
+{
+  "remediationControl": {
+    "configurationEnabled": false,
+    "productionEnabled": false,
+    "realExecutionEnabled": false,
+    "emergencyStop": true,
+    "provider": "simulated"
+  },
+  "actuatorHealth": "UP",
+  "proposedReplicas": 2,
+  "humanApproval": "No real plan or approval request created; no approval granted",
+  "remediationExecuted": false,
+  "currentContext": "docker-desktop",
+  "deploymentAndServiceUnchanged": true,
+  "currentReplicas": 1
+}

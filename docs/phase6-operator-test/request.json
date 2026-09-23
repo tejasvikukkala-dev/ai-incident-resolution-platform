@@ -1,0 +1,4 @@
+{
+  "requestId": "92cd6c68-a8ec-4eb1-bbc4-480151014dd2",
+  "reason": "Explicit OPERATOR_INITIATED_LOCAL_TEST requested by the operator to validate the restricted local Kubernetes execution subsystem on a healthy workload. This is not an AI recommendation, does not claim a capacity fault, and does not modify the prior NO_ACTION / 0.30 / DENY RCA. Prepare SCALE_DEPLOYMENT from 1 to 2 only; retain all safeguards, disabled remediation, and pending human approval."
+}

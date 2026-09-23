@@ -1,0 +1,6 @@
+# Normalize text in Git; use platform-appropriate working-tree line endings.
+* text=auto
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.sh text eol=lf
+mvnw text eol=lf

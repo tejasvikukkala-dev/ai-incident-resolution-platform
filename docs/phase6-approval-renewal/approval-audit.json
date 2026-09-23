@@ -1,0 +1,59 @@
+[
+  {
+    "id": "7ac3615e-f892-41f4-ac62-fe8ba8fea2d8",
+    "timestamp": "2026-09-18T14:12:31.683633-04:00",
+    "actor": "devadmin",
+    "action": "remediation.approved",
+    "entityType": "approval",
+    "entityId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+    "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+    "metadata": {
+      "planId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+      "source": "OPERATOR_INITIATED_LOCAL_TEST",
+      "binding": {
+        "mode": "KUBERNETES",
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "decidedBy": "devadmin",
+        "renewedBy": "devadmin",
+        "riskLevel": "MEDIUM",
+        "bindingHash": "fc8726a77b3fb5e3476a486f779c7f8d441c68fa39464242391d51cf4d192bf6",
+        "planVersion": 1,
+        "requestedBy": "devadmin",
+        "bindingVersion": 2,
+        "approvalExpiresAt": "2026-09-18T18:16:40.353917Z"
+      },
+      "comments": "Human approval by the authenticated operator for this exact immutable OPERATOR_INITIATED_LOCAL_TEST, plan f5dcf9ee-774c-4690-b783-bb4e55dd1792 version 1. SCALE_DEPLOYMENT incident-demo/demo-service from 1 to 2 on docker-desktop using incident-remediator, current bound deployment generation, unchanged parameters/idempotency and rollback to 1 with Prometheus verification. This records consent only. Do not dispatch or enable execution.",
+      "planVersion": 1,
+      "executionDispatched": false
+    }
+  },
+  {
+    "id": "27162149-e646-4d3c-a0ac-c7aa4599f63f",
+    "timestamp": "2026-09-18T14:12:31.623422-04:00",
+    "actor": "devadmin",
+    "action": "remediation.control.approved",
+    "entityType": "execution_request",
+    "entityId": "e979ab95-61cb-4ec7-b5f6-0afa096b9c36",
+    "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+    "metadata": {
+      "source": "OPERATOR_INITIATED_LOCAL_TEST",
+      "approvalId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+      "bindingHash": "fc8726a77b3fb5e3476a486f779c7f8d441c68fa39464242391d51cf4d192bf6"
+    }
+  },
+  {
+    "id": "74e6125a-3e7b-4878-a96e-53a82afb4eb7",
+    "timestamp": "2026-09-18T14:11:40.456657-04:00",
+    "actor": "devadmin",
+    "action": "approval.renewed",
+    "entityType": "approval",
+    "entityId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+    "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+    "metadata": {
+      "source": "OPERATOR_INITIATED_LOCAL_TEST",
+      "comments": "Explicit human request to renew the expired approval for the unchanged OPERATOR_INITIATED_LOCAL_TEST plan f5dcf9ee-774c-4690-b783-bb4e55dd1792. Bound target docker-desktop incident-demo/demo-service SCALE_DEPLOYMENT 1 to 2, unchanged revision, parameters, idempotency key and rollback to 1. Approval only: REMEDIATION_ENABLED remains false; no dispatch or execution is authorized by this operation.",
+      "planVersion": 1,
+      "executionDispatched": false
+    }
+  }
+]

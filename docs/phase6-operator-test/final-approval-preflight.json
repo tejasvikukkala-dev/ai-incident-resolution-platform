@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-09-17T18:51:57.487289+00:00",
+  "checks": {
+    "contextExactlyDockerDesktop": true,
+    "endpointPinnedLocal": true,
+    "restrictedIdentity": true,
+    "targetExact": true,
+    "currentReplicasExactlyOne": true,
+    "requestedReplicasExactlyTwo": true,
+    "parametersAndBindingUnchanged": true,
+    "revisionUnchanged": true,
+    "approvalBindingUnexpired": false,
+    "noExecutionStarted": true,
+    "disabled": true
+  },
+  "snapshot": {
+    "context": "docker-desktop",
+    "endpoint": "https://127.0.0.1:50540",
+    "identity": "system:serviceaccount:incident-demo:incident-remediator",
+    "namespace": "incident-demo",
+    "deployment": "demo-service",
+    "uid": "34d8085f-1cde-4a8f-aede-49433f669ff4",
+    "resourceVersion": "11630",
+    "generation": 1,
+    "replicas": 1,
+    "availableReplicas": 1,
+    "pods": [
+      {
+        "name": "demo-service-58d4d9b6db-tksjr",
+        "uid": "0653fd3a-d6f0-4e3c-8564-fa88b731841b",
+        "replicaSet": "demo-service-58d4d9b6db",
+        "replicaSetUid": "91950e88-0e8e-42b3-973b-15415d6d52cd",
+        "ready": true
+      }
+    ],
+    "capturedAt": 1789671117.307974
+  },
+  "approvalExpiresAt": "2026-09-17T18:51:26.930147Z",
+  "approvalWorkflowState": "AWAITING_APPROVAL",
+  "control": {
+    "configurationEnabled": false,
+    "productionEnabled": false,
+    "realExecutionEnabled": false,
+    "emergencyStop": true,
+    "provider": "kubernetes"
+  },
+  "executed": false
+}

@@ -1,0 +1,99 @@
+{
+  "content": [
+    {
+      "id": "d4ae7f08-5dd0-4e10-962e-753fa2f9e619",
+      "timestamp": "2026-09-17T14:46:27.102193-04:00",
+      "actor": "devadmin",
+      "action": "approval.requested",
+      "entityType": "approval",
+      "entityId": "a88efd40-924d-4402-b4b7-cc4f1d64b731",
+      "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+      "metadata": {
+        "planId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+        "source": "OPERATOR_INITIATED_LOCAL_TEST"
+      }
+    },
+    {
+      "id": "53a4c9c3-5b78-4561-b21f-31178de0b7b4",
+      "timestamp": "2026-09-17T14:46:27.089202-04:00",
+      "actor": "devadmin",
+      "action": "remediation.proposed",
+      "entityType": "remediation_plan",
+      "entityId": "f5dcf9ee-774c-4690-b783-bb4e55dd1792",
+      "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+      "metadata": {
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "simulated": false
+      }
+    },
+    {
+      "id": "1a524663-2584-4eda-baa1-2f974d42d002",
+      "timestamp": "2026-09-17T14:46:27.058597-04:00",
+      "actor": "devadmin",
+      "action": "remediation.control.awaiting_approval",
+      "entityType": "execution_request",
+      "entityId": "e979ab95-61cb-4ec7-b5f6-0afa096b9c36",
+      "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+      "metadata": {
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "bindingHash": "3d04118fb4fdc07949150bac556353d72ed75e81b2e39ef4a948a39c0ac590e9"
+      }
+    },
+    {
+      "id": "08b6f568-bba5-40a7-9ec2-6ec6ee0219a9",
+      "timestamp": "2026-09-17T14:46:27.045777-04:00",
+      "actor": "devadmin",
+      "action": "remediation.control.policy_checked",
+      "entityType": "execution_request",
+      "entityId": "e979ab95-61cb-4ec7-b5f6-0afa096b9c36",
+      "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+      "metadata": {
+        "policy": {
+          "source": "OPERATOR_INITIATED_LOCAL_TEST",
+          "reasons": [
+            "KILL_SWITCH_DISABLED"
+          ],
+          "decision": "DENY"
+        },
+        "source": "OPERATOR_INITIATED_LOCAL_TEST"
+      }
+    },
+    {
+      "id": "87a7a849-950e-409d-a6ce-5cd908c6e2bf",
+      "timestamp": "2026-09-17T14:46:27.035138-04:00",
+      "actor": "devadmin",
+      "action": "remediation.control.requested",
+      "entityType": "execution_request",
+      "entityId": "e979ab95-61cb-4ec7-b5f6-0afa096b9c36",
+      "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+      "metadata": {
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "command": {
+          "pod": null,
+          "action": "SCALE_DEPLOYMENT",
+          "replicas": 2,
+          "namespace": "incident-demo",
+          "deployment": "demo-service"
+        },
+        "idempotencyKey": "7f1ae982-18a0-4a37-a4e2-3b0585af7e51"
+      }
+    },
+    {
+      "id": "9a245029-eb1d-42e1-ac63-c07cf6e5eeb1",
+      "timestamp": "2026-09-17T14:46:24.024923-04:00",
+      "actor": "devadmin",
+      "action": "operator.local_test.created",
+      "entityType": "incident",
+      "entityId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+      "correlationId": "a5d4668f-2b2d-4255-b828-4b089f611ab7",
+      "metadata": {
+        "source": "OPERATOR_INITIATED_LOCAL_TEST",
+        "requestId": "92cd6c68-a8ec-4eb1-bbc4-480151014dd2"
+      }
+    }
+  ],
+  "page": 0,
+  "size": 100,
+  "totalElements": 6,
+  "totalPages": 1
+}

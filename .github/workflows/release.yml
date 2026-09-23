@@ -39,7 +39,7 @@ jobs:
         with: {image-ref: 'incident-backend:release', severity: 'HIGH,CRITICAL', exit-code: '1'}
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with: {image-ref: 'incident-frontend:release', severity: 'HIGH,CRITICAL', exit-code: '1'}
-      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with: {role-to-assume: '${{ vars.RELEASE_ROLE_ARN }}', aws-region: '${{ vars.AWS_REGION }}'}
       - uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2
         id: ecr

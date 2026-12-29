@@ -26,7 +26,7 @@ jobs:
       - run: python3 scripts/phase7/check-packaging.py
       - uses: azure/setup-helm@b9e51907a09c216f16ebe8536097933489208112 # v4.3.0
         with: {version: v3.17.3}
-      - run: helm lint deploy/helm/incident-platform && helm template incident deploy/helm/incident-platform > rendered.yaml
+      - run: sh scripts/check-cloud-chart.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

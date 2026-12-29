@@ -11,6 +11,10 @@ production deployment, certification or autonomous operational safety.
 No paid AWS resources were created, no external cluster was accessed and no real Kubernetes remediation was
 performed during Phase 7. Applied Flyway migrations V1–V9 remain unchanged. Execution stays disabled by default.
 
+Phase 8 isolates Kafka delivery retries by aggregate, requires current evidence in AI citations,
+and gives diagnostic code a read-only view of execution history. The release workflow checks
+Helm configuration before image publication. Human approval and explicit dispatch remain separate.
+
 ## Architecture and features
 
 Spring Boot contains modular REST, incident, correlation, analysis, knowledge, approval, execution and audit
@@ -35,15 +39,17 @@ The relational schema includes identities/services, alerts/incidents/association
 remediation plans/steps, approvals/history, execution records/controls, audit, outbox/inbox, knowledge/vectors,
 generated documents, AI telemetry/grounding attempts, deployment/dependency data and operator-test provenance.
 Production startup validates schema only; reviewed additive migrations run separately. Backups must preserve
-vectors, schema history, deduplication and execution fences together. No destructive or new schema migration
-was required by Phase 7. [Database and DR](docs/operations/DATABASE-AND-DR.md).
+vectors, schema history, deduplication and execution fences together. V10 adds a partial index over pending outbox rows by aggregate and sequence.
+Review the index build lock budget before rollout. [Database and DR](docs/operations/DATABASE-AND-DR.md).
 
 ## Kafka architecture
 
 One domain-events topic and its DLT carry strongly typed event envelopes. Outbox transactions protect event
 publication; inbox/database constraints handle duplicate deliveries. Producers use acks=all/idempotence; consumer
 retries are bounded before DLT. Production topic auto-creation is disabled, with configurable partition/replica
-counts and external MSK TLS/SCRAM configuration. Exactly-once infrastructure execution is not assumed.
+counts and external MSK TLS/SCRAM configuration. The dispatcher locks one pending row per transaction.
+A delayed event fences its own aggregate while other aggregates remain eligible. Retry delays use
+exponential backoff with jitter and a five-minute ceiling. Consumers can still see duplicates.
 [Event design](docs/architecture/events.md).
 
 ## AI / RAG and safety
@@ -82,17 +88,39 @@ Production collector/CloudWatch/compatible Prometheus integration is a documente
 
 ## Testing and packaging
 
-**Final results: 219 backend tests passed, 1 optional live-AI skipped; 19 frontend tests passed. Both builds and images passed. Final image scans: 0 high / 0 critical findings in each image; npm audit: 0 findings.**
+### Phase 8 local verification
 
-Functional verification and performance artifacts are in [test-results.json](docs/phase7/test-results.json) and
-[performance-baseline.json](docs/phase7/performance-baseline.json). Normal tests mock AI/Kubernetes and use isolated
-PostgreSQL/Redis/Kafka containers. No real remediation was executed for regression. The live AI test is optional.
-Container images are multi-stage, non-root, and read-only-compatible; backend missing-secret startup fails closed.
-Helm defaults and CSI/Ingress variants were rendered offline without a cluster connection.
+**233 backend tests and 19 frontend tests passed.** Maven verified a fresh copy of the source
+with the integration profile. The [recorded results](docs/phase8/test-results.json) summarize
+the Surefire, Failsafe and Vitest reports.
 
-The first backend scan exposed inherited dependency/runtime vulnerabilities. The original scan is preserved;
-the patched build is rescanned rather than silently suppressing results. See [security review](docs/phase7/QUALITY-REVIEW.md)
-for the final scan status, exact counts and remaining release gates. Functional success alone is not security clearance.
+| Suite | Passed | Failures | Errors | Skipped |
+| --- | ---: | ---: | ---: | ---: |
+| Backend unit and web | 188 | 0 | 0 | 1 |
+| Foundation integration | 15 | 0 | 0 | 0 |
+| Controlled remediation integration | 29 | 0 | 0 | 0 |
+| Outbox ordering and inbox rollback integration | 1 | 0 | 0 | 0 |
+| Frontend | 19 | 0 | 0 | 0 |
+| **Total** | **252** | **0** | **0** | **1** |
+
+The optional live AI test was the only skip. The integration suite used disposable PostgreSQL
+with pgvector, Kafka and Redis. Flyway applied V1–V10. The new outbox test verified that a delayed
+event blocks its own aggregate while another can proceed, and that a rolled-back inbox insert
+allows redelivery. The controlled execution tests mocked the Kubernetes provider.
+
+Both builds passed. Vite reported a chunk above 500 kB after minification. The frontend count
+covers Vitest. Browser scenarios and live model accuracy were outside this run.
+Docker Compose configuration passed for all profiles. Helm 3.17.3 passed strict lint, default
+and internal HTTPS ingress rendering, a combined CSI and ingress render, and negative override
+checks. No cloud resources or real Kubernetes actions were used.
+
+### Historical baseline and release limits
+
+[Phase 7](docs/phase7/test-results.json) recorded 219 backend passes and 19 frontend passes.
+Phase 8 added 13 passing unit and web cases and one passing integration case.
+The [performance baseline](docs/phase7/performance-baseline.json), image builds, image scans and
+npm audit are historical. Repeat security checks against release artifacts before publication.
+See the [Phase 7 security review](docs/phase7/QUALITY-REVIEW.md) for previous findings.
 
 ## AWS, CI/CD and secrets
 
@@ -125,6 +153,6 @@ No production adoption, MTTR savings or business performance claims are fabricat
 - Scanner results and image/action digests require continuous review; no vulnerability suppressions were added.
 - OIDC tokens are memory-only with explicit reauthentication; silent renewal/IdP-wide logout are not implemented.
 - Existing screenshots are historical captures and the frontend retains a bundle-size warning.
-- This workspace has no Git history to certify; run full-history scanning before publication after import.
+- Run a full-history secret scan before public release. Working-tree checks cover only current files.
 
-See the [file manifest](docs/phase7/FILES-CHANGED.md) for every created/modified project file.
+The [Phase 7 file manifest](docs/phase7/FILES-CHANGED.md) covers the previous release.

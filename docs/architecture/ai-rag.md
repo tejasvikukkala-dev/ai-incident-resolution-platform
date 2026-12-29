@@ -31,3 +31,17 @@ grounding, telemetry and approval boundaries; require data-residency review and 
 sending operational data off-network. Private model hosting remains the default; no hosted AI call is made in Phase 7.
 
 **AI is advisory. Policy + human approval + execution controls authorize actions.**
+
+## Offline evaluation
+
+Run `./mvnw -Dtest=EvidenceGroundingTest,EvidenceWindowTest,AiSafetyTest test`.
+The fixtures exercise the validator with supplied and missing telemetry, contradictory
+measurements, historical citations and malformed responses. Each expected acceptance
+or refusal must match. A history-only answer cannot justify action on the current incident.
+The first and latest 29 timeline entries and alerts share the same selection rule as their
+citation catalog. Free text is redacted before embedding and truncation. Redaction is
+best effort and does not remove previously stored data.
+
+These tests measure validation behavior. To assess diagnostic accuracy separately, freeze
+a labeled set of incidents, record model and prompt versions, and score correct diagnoses
+over all cases, reporting abstentions separately. Never execute evaluation recommendations.

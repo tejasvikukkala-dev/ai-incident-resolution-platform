@@ -1,13 +1,19 @@
-# Incident Resolution Platform
+# AI-Powered Incident Resolution Platform
 
-An AI-assisted incident management platform that connects operational evidence, historical incident memory,
-human review and controlled remediation. Built with Spring Boot, React, Kafka, PostgreSQL/pgvector and local Ollama.
+A Spring Boot and React application that groups alerts into incidents, checks AI-generated diagnoses
+against operational evidence, and lets operators review and verify a proposed fix.
 
-**AI is advisory. Policy + human approval + execution controls authorize actions.**
+[Dashboard](#screenshots) · [Run locally](#local-setup) · [Design decisions](docs/architecture/system-overview.md) · [Tests](#tests-and-packaging) · [AWS target](#production-readiness-and-aws)
 
-Monitoring can detect an outage while leaving engineers to correlate alerts, inspect recent changes, determine
-cause and verify a safe fix. This project implements that workflow with evidence validation and auditable safety
-boundaries. It does not let an LLM run shell commands or control Kubernetes directly.
+## A two-minute code tour
+
+| Engineering question | Where to look |
+| --- | --- |
+| How does an alert become an incident after a broker outage? | [Delivery guarantees](docs/architecture/events.md) and [correlation](src/main/java/com/incidentresolution/correlation/service/CorrelationServiceImpl.java) |
+| What happens when the model contradicts telemetry? | [Evidence checks](src/main/java/com/incidentresolution/ai/service/RcaValidator.java) and [grounding tests](src/test/java/com/incidentresolution/EvidenceGroundingTest.java) |
+| Can approval alone change a workload? | [Execution controls](docs/architecture/remediation.md) and [recorded local run](docs/phase6-first-real-execution/README.md) |
+
+**Deployment status** — Local demonstration with simulated remediation by default. AWS deployment is a design and packaging target.
 
 ## What is implemented
 
@@ -136,19 +142,23 @@ old plans or bypassing current replicas/revision/expiry.
 (cd frontend && npm test && npm run build)
 python3 scripts/phase7/check-packaging.py
 sh scripts/phase7/performance.sh
-helm lint deploy/helm/incident-platform
-helm template incident deploy/helm/incident-platform > /tmp/incident-review.yaml
+sh scripts/check-cloud-chart.sh
 ```
 
-Current verification: **219 backend tests passed, 1 optional live-AI test skipped; 19 frontend tests passed**.
-Backend/frontend builds and local container builds passed. Helm rendered/linted offline. See
-[test evidence](docs/phase7/test-results.json) and [performance baseline](docs/phase7/performance-baseline.json).
-No regression test performs a real Kubernetes remediation. Container scans can still block release independently
-of functional tests; consult the [final report](FINAL-PROJECT-REPORT.md).
+**Phase 8 local verification** — [233 backend tests passed](docs/phase8/test-results.json)
+(188 unit and web tests, 45 Docker integration tests). The optional live AI test was skipped.
+All 19 frontend tests passed. Both builds succeeded, with zero test failures or errors.
+Docker Compose configuration and offline Helm 3.17.3 checks passed, including CSI and HTTPS ingress rendering.
+
+See [AI evaluation](docs/architecture/ai-rag.md#offline-evaluation),
+[Kafka outage triage](docs/architecture/events.md#outage-triage) and [V10 rollout](docs/operations/DATABASE-AND-DR.md).
+The [Phase 7 baseline](docs/phase7/test-results.json) recorded 219 backend and 19 frontend passes.
+The [performance baseline](docs/phase7/performance-baseline.json) and container scans are also from Phase 7.
+See the [final report](FINAL-PROJECT-REPORT.md) for remaining release checks.
 
 ## Production readiness and AWS
 
-[Production setup](docs/operations/PRODUCTION-SETUP.md), [Helm chart](deploy/helm/incident-platform/README.md),
+[Offline AWS rehearsal](deploy/aws/offline-review.md) · [Production setup](docs/operations/PRODUCTION-SETUP.md), [Helm chart](deploy/helm/incident-platform/README.md),
 [AWS/IAM/secrets artifacts](deploy/aws/README.md), [CI/security gates](docs/operations/SECURITY-AND-CI.md),
 [database/DR](docs/operations/DATABASE-AND-DR.md), [messaging/resilience](docs/operations/MESSAGING-CACHE-RESILIENCE.md).
 
@@ -166,6 +176,7 @@ prerequisites must be independently reviewed before deployment.
 5. Operational evidence, deployment context and observability.
 6. Controlled local Kubernetes execution, grounding and approval/dispatch safety improvements.
 7. Production architecture, packaging, security configuration, regression and portfolio documentation.
+8. Per-aggregate outbox retries, AI evidence checks, execution boundary tests and offline chart validation.
 
 Remaining work: fresh vulnerability remediation/release scans, enterprise onboarding and real IdP validation,
 approved cloud staging/restore rehearsals, hosted AI adapters, measured capacity tuning, network/rate-limit policy,

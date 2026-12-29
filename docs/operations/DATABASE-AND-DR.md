@@ -1,7 +1,9 @@
 # Database migration, backup and disaster recovery
 
+V10 adds a partial index for pending aggregate order. Schedule the index build during a low-write window before rolling out the dispatcher.
+
 V1–V9 are already applied and unchanged; their SHA-256 inventory is in `docs/phase7/migration-checksums.json`.
-New schema changes must use V10+ additive expand/contract migrations. Production app startup runs Hibernate
+New schema changes must use V11+ additive expand/contract migrations. Production app startup runs Hibernate
 validate and Flyway is disabled. A separate least-privilege migration identity runs the exact release SQL after
 backup/rehearsal; the application identity needs DML and sequence privileges only, not schema ownership or extension
 creation. RDS extension support/version/parameter groups must be validated first; bootstrap pgcrypto/pgvector with

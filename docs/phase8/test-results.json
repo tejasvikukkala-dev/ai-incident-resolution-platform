@@ -1,0 +1,37 @@
+{
+  "surefire": {
+    "tests": 189,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 188,
+    "skippedClasses": [
+      "com.incidentresolution.LiveAiTest"
+    ]
+  },
+  "failsafe": {
+    "tests": 45,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 45,
+    "skippedClasses": [],
+    "suites": {
+      "com.incidentresolution.FoundationIT": 15,
+      "com.incidentresolution.remediationexecution.control.ControlledRemediationIT": 29,
+      "com.incidentresolution.messaging.outbox.OutboxOrderIT": 1
+    }
+  },
+  "frontend": {
+    "tests": 19,
+    "passed": 19,
+    "failures": 0,
+    "skipped": 0,
+    "build": "passed"
+  },
+  "backendBuild": "Fresh source copy, Maven -Pintegration verify passed",
+  "helm": "3.17.3 lint, default and internal HTTPS ingress, CSI rendering and negative overrides passed",
+  "compose": "All profiles validated with synthetic settings",
+  "realKubernetesActions": 0,
+  "awsResourcesCreated": 0
+}

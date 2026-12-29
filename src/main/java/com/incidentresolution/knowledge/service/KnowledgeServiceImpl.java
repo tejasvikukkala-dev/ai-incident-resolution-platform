@@ -40,7 +40,7 @@ public class KnowledgeServiceImpl implements KnowledgeService {
         boolean measured=false;for(var record:records)if("prometheus".equals(record.path("verificationDetails").path("provider").asText())&&"PASSED".equals(record.path("verificationStatus").asText()))measured=true;
         String resolution=measured?"Prometheus measured recovery within the configured window. The execution record identifies whether the action was simulated or real; temporal correlation alone does not prove causation.":simulated?"Dry-run remediation and simulated verification passed; real recovery is unverified.":"Recorded verification passed.";
         String lessons="Review the evidence and obtain human approval. Historical similarity is not causal proof.";
-        String searchable=incident.title()+" Service: "+incident.service().name()+" Environment: "+incident.environment()+" Symptoms: "+incident.alerts().stream().map(a->a.message()).toList()+" Root cause: "+cause+" Resolution: "+resolution+" Remediation: "+successful;
+        String searchable=com.incidentresolution.ai.service.EvidenceSanitizer.redact(incident.title()+" Service: "+incident.service().name()+" Environment: "+incident.environment()+" Symptoms: "+incident.alerts().stream().map(a->a.message()).toList()+" Root cause: "+cause+" Resolution: "+resolution+" Remediation: "+successful);
         var symptoms=sanitizer.clean(incident.alerts().stream().map(a->Map.of("id",a.id(),"message",Objects.toString(a.message(),""))).toList());
         jdbc.update("""
             insert into incident_knowledge(incident_id,incident_number,incident_summary,symptoms,root_cause,resolution,successful_remediation,failed_remediation,affected_service,environment,severity,resolution_duration_seconds,lessons_learned,searchable_text,simulated,resolved_at)
@@ -67,6 +67,7 @@ public class KnowledgeServiceImpl implements KnowledgeService {
         if(rows.isEmpty())throw DomainException.notFound("Incident knowledge");try{return json.readTree(rows.get(0));}catch(Exception e){throw new IllegalStateException(e);}
     }
     public List<Map<String,Object>> similar(UUID id,String query) {
+        query = com.incidentresolution.ai.service.EvidenceSanitizer.redact(query);
         String bounded=query.substring(0,Math.min(query.length(),3500));String key=embeddings.provider()+embeddings.model()+embeddings.dimensions()+EmbeddingStore.hash(bounded);
         float[] vector=queryCache.get(key);if(vector==null){vector=embeddings.embed(bounded,true,id);queryCache.put(key,vector);}
         return jdbc.queryForList("""

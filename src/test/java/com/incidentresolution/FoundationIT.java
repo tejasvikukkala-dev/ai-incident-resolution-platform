@@ -84,7 +84,7 @@ class FoundationIT {
         var entity=alert("display-test",UUID.randomUUID().toString());entity.setHost("host-1");entity.setPod("pod-1");entity.setMetricName("lag");entity.setMetricValue(java.math.BigDecimal.TEN);
         var response=new com.incidentresolution.alert.mapper.AlertMapper().toResponse(entity);
         assertThat(response.host()).isEqualTo("host-1");assertThat(response.pod()).isEqualTo("pod-1");assertThat(response.metricName()).isEqualTo("lag");assertThat(response.metricValue()).isEqualTo(java.math.BigDecimal.TEN);
-        assertThat(flyway.info().current().getVersion().toString()).isEqualTo("9");
+        assertThat(flyway.info().current().getVersion().toString()).isEqualTo("10");
         assertThat(jdbc.queryForObject("select count(*) from roles", Integer.class)).isEqualTo(5);
         String externalId = UUID.randomUUID().toString();
         Alert first = alert("source-a", externalId);

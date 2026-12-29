@@ -6,7 +6,8 @@
     "frontend",
     "secrets",
     "hpa",
-    "ingress"
+    "ingress",
+    "config"
   ],
   "properties": {
     "backend": {
@@ -80,6 +81,102 @@
             "internal",
             "internet-facing"
           ]
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "DB_URL",
+        "REDIS_HOST",
+        "REDIS_PORT",
+        "KAFKA_BOOTSTRAP_SERVERS",
+        "OIDC_ISSUER_URI",
+        "OIDC_JWK_SET_URI",
+        "OIDC_AUDIENCE",
+        "OLLAMA_BASE_URL",
+        "PROMETHEUS_BASE_URL",
+        "GRAFANA_URL",
+        "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+        "AI_PROVIDER",
+        "AI_MODEL",
+        "EMBEDDING_MODEL",
+        "EMBEDDING_DIMENSIONS",
+        "OPERATIONAL_EVIDENCE_ENABLED",
+        "DB_POOL_SIZE"
+      ],
+      "properties": {
+        "DB_URL": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^jdbc:postgresql://[^?]+\\?([^&]+&)*sslmode=verify-full(&|$)"
+        },
+        "REDIS_HOST": {
+          "type": "string",
+          "minLength": 1
+        },
+        "REDIS_PORT": {
+          "type": "string",
+          "minLength": 1
+        },
+        "KAFKA_BOOTSTRAP_SERVERS": {
+          "type": "string",
+          "minLength": 1
+        },
+        "OIDC_ISSUER_URI": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://"
+        },
+        "OIDC_JWK_SET_URI": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://"
+        },
+        "OIDC_AUDIENCE": {
+          "type": "string",
+          "minLength": 1
+        },
+        "OLLAMA_BASE_URL": {
+          "type": "string",
+          "minLength": 1
+        },
+        "PROMETHEUS_BASE_URL": {
+          "type": "string",
+          "minLength": 1
+        },
+        "GRAFANA_URL": {
+          "type": "string",
+          "minLength": 1
+        },
+        "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT": {
+          "type": "string",
+          "minLength": 1
+        },
+        "AI_PROVIDER": {
+          "type": "string",
+          "minLength": 1
+        },
+        "AI_MODEL": {
+          "type": "string",
+          "minLength": 1
+        },
+        "EMBEDDING_MODEL": {
+          "type": "string",
+          "minLength": 1
+        },
+        "EMBEDDING_DIMENSIONS": {
+          "type": "string",
+          "minLength": 1
+        },
+        "OPERATIONAL_EVIDENCE_ENABLED": {
+          "type": "string",
+          "minLength": 1
+        },
+        "DB_POOL_SIZE": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }

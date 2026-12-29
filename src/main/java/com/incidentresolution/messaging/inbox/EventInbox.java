@@ -15,6 +15,10 @@ public class EventInbox {
     @Transactional(propagation = Propagation.MANDATORY)
     public boolean firstDelivery(String consumer, UUID eventId) {
         if(metrics!=null)metrics.counter("platform.kafka.consumed","consumer",consumer).increment();
-        return jdbc.update("insert into processed_events(consumer_name,event_id) values (?,?) on conflict do nothing", consumer, eventId) == 1;
+        boolean first = jdbc.update("insert into processed_events(consumer_name,event_id) values (?,?) on conflict do nothing", consumer, eventId) == 1;
+        if (!first && metrics != null) {
+            metrics.counter("platform.kafka.duplicates", "consumer", consumer).increment();
+        }
+        return first;
     }
 }

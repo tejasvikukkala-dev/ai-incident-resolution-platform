@@ -51,4 +51,31 @@ class EvidenceGroundingTest {
  @Test void secondInconsistencyFailsSafelyWithoutThirdCall(){var c=context();var bad=result(c).put("incidentSummary","Memory evidence unavailable");var client=mock(OllamaClient.class);assertThatThrownBy(()->provider(client,c,List.of(bad,bad)).analyzeIncident(c)).isInstanceOf(AiUnavailableException.class).hasMessageContaining("GROUNDING_FAILED");verify(client,times(2)).call(anyString(),anyString(),anyString(),any(),anyMap(),any());verify(client,times(2)).grounding(any(),anyString(),anyInt(),eq("GROUNDING_FAILED"),any(),eq(bad.toString()),any());}
  @Test void correctionCannotRaiseConfidence(){var c=context();var bad=result(c).put("incidentSummary","Memory evidence unavailable");var client=mock(OllamaClient.class);assertThatThrownBy(()->provider(client,c,List.of(bad,result(c).put("confidenceScore",0.8))).analyzeIncident(c)).isInstanceOf(AiUnavailableException.class).hasMessageContaining("GROUNDING_FAILED");}
  @Test void failedGroundingBlocksRemediationGate(){var jdbc=mock(org.springframework.jdbc.core.JdbcTemplate.class);UUID id=UUID.randomUUID();when(jdbc.queryForList(anyString(),eq(String.class),eq(id))).thenReturn(List.of("GROUNDING_FAILED"));assertThatThrownBy(()->new GroundingGate(jdbc).require(id)).isInstanceOf(com.incidentresolution.common.error.DomainException.class).hasMessageContaining("GROUNDING_FAILED");}
+
+    @ParameterizedTest
+    @ValueSource(strings = {"history:1", "alert:1,alert:1", "history:1,alert:1"})
+    void checksCurrentAndDistinctReferences(String references) {
+        var original = context();
+        var c = new AiContext(original.incidentId(), original.correlationId(),
+            original.currentIncidentEvidence(), original.historicalIncidentContext(),
+            Map.of("alert:1", "Current alert", "history:1", "Past incident"));
+        var response = result(c);
+        response.set("supportingEvidence", json.valueToTree(references.split(",")));
+        if (references.equals("history:1,alert:1")) {
+            assertThatCode(() -> validator.parse(response.toString(), c)).doesNotThrowAnyException();
+        } else {
+            assertThatThrownBy(() -> validator.parse(response.toString(), c))
+                .isInstanceOf(RcaValidator.GroundingException.class);
+        }
+    }
+
+    @Test
+    void rejectsAmbiguousJson() {
+        var c = context();
+        String valid = result(c).toString();
+        for (String invalid : List.of(valid + " {}", "{\"confidenceScore\":0.9," + valid.substring(1))) {
+            assertThatThrownBy(() -> validator.parse(invalid, c))
+                .isInstanceOf(RcaValidator.InvalidRcaException.class);
+        }
+    }
 }

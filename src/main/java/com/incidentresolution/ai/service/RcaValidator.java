@@ -11,7 +11,10 @@ public class RcaValidator {
     public RcaValidator(ObjectMapper json,SafeActionPolicy actions){this.json=json;this.actions=actions;}
     public RcaResult parse(String content,AiContext context) {
         try {
-            JsonNode tree=json.readTree(content);
+            JsonNode tree = json.reader()
+                .with(DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY)
+                .with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+                .readTree(content);
             if(!tree.isObject() || !tree.path("confidenceScore").isNumber())throw new IllegalArgumentException("Wrong RCA field types");
             for(String field:List.of("incidentSummary","probableRootCause","riskAssessment","reasoningSummary"))
                 if(!tree.path(field).isTextual())throw new IllegalArgumentException("Wrong text type");
@@ -28,6 +31,10 @@ public class RcaValidator {
                 throw new IllegalArgumentException("Confidence out of range");
             if(r.supportingEvidence()==null || r.supportingEvidence().isEmpty() || r.supportingEvidence().size()>30 || !context.evidenceCatalog().keySet().containsAll(r.supportingEvidence()))
                 throw new IllegalArgumentException("Unsupported evidence reference");
+            if (new HashSet<>(r.supportingEvidence()).size() != r.supportingEvidence().size()
+                    || r.supportingEvidence().stream().allMatch(ref -> ref.startsWith("history:"))) {
+                throw new GroundingException(List.of("Cite unique references including current evidence"));
+            }
             if(r.recommendedActions()==null || r.recommendedActions().isEmpty() || r.recommendedActions().size()>5) throw new IllegalArgumentException("Missing actions");
             for(var a:r.recommendedActions()){if(a==null)throw new IllegalArgumentException("Null action");text(a.reason());actions.validate(a.actionType(),a.parameters());
                 if("QUERIED".equals(context.currentIncidentEvidence().path("operationalContext").path("monitoringStatus").asText())){

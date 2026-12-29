@@ -21,7 +21,7 @@ public class OllamaAIProvider implements AIProvider {
         Never transfer historical metric values, service names, or action targets into current evidence.
         Action targets must occur in CURRENT INCIDENT EVIDENCE, never solely in historical records.
         Never claim unavailable logs/metrics were inspected. Lower confidence when evidence is insufficient and
-        populate additionalDataRequired. Cite only evidenceCatalog IDs in supportingEvidence. reasoningSummary
+        populate additionalDataRequired. Cite unique evidenceCatalog IDs in supportingEvidence, including at least one current (non-history) ID. reasoningSummary
         is a short evidence-based justification, not private chain of thought. Human approval is always required.
         Dry-run/simulated verification is NOT real operational recovery. Mention this limitation in generated documents.
         Never produce shell, kubectl, SSH, SQL commands or arbitrary scripts. Recommendations are structured actions only.
